@@ -1,0 +1,9 @@
+{
+  "id": "treatment",
+  "title": "Treatment mix",
+  "text": "Лучшие результаты дают комбинации: поведение + препараты + хирургия",
+  "source": "JAMA, 2024",
+  "icon": "⚙️",
+  "order": 15,
+  "status": "published"
+}

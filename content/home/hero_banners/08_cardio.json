@@ -1,0 +1,9 @@
+{
+  "id": "cardio",
+  "title": "Cardio benefit",
+  "text": "Снижение риска инфаркта на 20% независимо от веса",
+  "source": "The Lancet, 2025",
+  "icon": "❤️",
+  "order": 8,
+  "status": "published"
+}

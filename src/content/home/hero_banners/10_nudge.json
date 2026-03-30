@@ -1,0 +1,9 @@
+{
+  "id": "nudge",
+  "title": "Nudge экономика",
+  "text": "Персонализированные денежные стимулы повышают adherence",
+  "source": "arXiv, 2023",
+  "icon": "💰",
+  "order": 10,
+  "status": "published"
+}

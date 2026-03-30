@@ -381,7 +381,7 @@ deploy_prod() {
     local user="root"
     local path="/var/www/bmitech.ru"
     
-    echo -e "${YELLOW}🌐 Деплой на bmitech.ru...${NC}"
+    echo -e "${YELLOW}🌐 Деплой на bmitech.ru (prod)...${NC}"
     echo "Host: $user@$host"
     echo "Path: $path"
     
@@ -392,25 +392,18 @@ deploy_prod() {
     
     cd "$PROJECT_DIR"
     
+    # Build static
+    build_project
+    
     echo ""
-    echo -e "${CYAN}📁 Копируемые файлы:${NC}"
+    echo -e "${CYAN}📁 Копирование web/ на сервер...${NC}"
     echo "-------------------------------------------"
     
-    echo -e "${GREEN}→ src/${NC}"
-    scp -o StrictHostKeyChecking=no -r src "$user@$host:$path/" 2>/dev/null || true
+    # Clear old files on server
+    ssh $user@$host "rm -rf $path/*"
     
-    echo -e "${GREEN}→ content/${NC}"
-    scp -o StrictHostKeyChecking=no -r content "$user@$host:$path/" 2>/dev/null || true
-    
-    if [ -d "web" ]; then
-        echo -e "${GREEN}→ web/${NC}"
-        scp -o StrictHostKeyChecking=no -r web "$user@$host:$path/" 2>/dev/null || true
-    fi
-    
-    if [ -f "CNAME" ]; then
-        echo -e "${GREEN}→ CNAME${NC}"
-        scp -o StrictHostKeyChecking=no CNAME "$user@$host:$path/" 2>/dev/null || true
-    fi
+    # Copy web/ content to server root
+    scp -o StrictHostKeyChecking=no -r web/* "$user@$host:$path/" 2>/dev/null
     
     echo "-------------------------------------------"
     echo -e "${GREEN}✅ Файлы скопированы${NC}"
@@ -442,7 +435,7 @@ deploy_dev() {
     local user="root"
     local path="/var/www/dev.bmitech.ru"
     
-    echo -e "${YELLOW}📱 Деплой на dev.bmitech.ru...${NC}"
+    echo -e "${YELLOW}📱 Деплой на dev.bmitech.ru (dev)...${NC}"
     echo "Host: $user@$host"
     echo "Path: $path"
     
@@ -453,25 +446,18 @@ deploy_dev() {
     
     cd "$PROJECT_DIR"
     
+    # Build static
+    build_project
+    
     echo ""
-    echo -e "${CYAN}📁 Копируемые файлы:${NC}"
+    echo -e "${CYAN}📁 Копирование web/ на сервер...${NC}"
     echo "-------------------------------------------"
     
-    echo -e "${GREEN}→ src/${NC}"
-    scp -o StrictHostKeyChecking=no -r src "$user@$host:$path/" 2>/dev/null || true
+    # Clear old files on server
+    ssh $user@$host "rm -rf $path/*"
     
-    echo -e "${GREEN}→ content/${NC}"
-    scp -o StrictHostKeyChecking=no -r content "$user@$host:$path/" 2>/dev/null || true
-    
-    if [ -d "web" ]; then
-        echo -e "${GREEN}→ web/${NC}"
-        scp -o StrictHostKeyChecking=no -r web "$user@$host:$path/" 2>/dev/null || true
-    fi
-    
-    if [ -f "CNAME" ]; then
-        echo -e "${GREEN}→ CNAME${NC}"
-        scp -o StrictHostKeyChecking=no CNAME "$user@$host:$path/" 2>/dev/null || true
-    fi
+    # Copy web/ content to server root
+    scp -o StrictHostKeyChecking=no -r web/* "$user@$host:$path/" 2>/dev/null
     
     echo "-------------------------------------------"
     echo -e "${GREEN}✅ Файлы скопированы${NC}"

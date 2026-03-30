@@ -30,10 +30,37 @@ class CMSHandler(http.server.SimpleHTTPRequestHandler):
             block_id = parsed.path.split("/")[-1]
             self.handle_get_block(block_id)
             return
+        elif parsed.path == "/admin/api/banners":
+            self.handle_get_banners()
+            return
         elif self.path.startswith("/content/"):
             self.serve_content(self.path)
             return
         return super().do_GET()
+    
+    def handle_get_banners(self):
+        try:
+            banners_dir = CONTENT_DIR / "home" / "hero_banners"
+            banners = []
+            
+            if banners_dir.exists():
+                for file_path in banners_dir.glob("*.json"):
+                    try:
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            data = json.load(f)
+                            data['filename'] = file_path.name
+                            banners.append(data)
+                    except Exception as e:
+                        print(f"Error loading banner {file_path}: {e}")
+            
+            banners.sort(key=lambda x: x.get('order', 999))
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps(banners, ensure_ascii=False).encode())
+        except Exception as e:
+            self.send_error(500, str(e))
     
     def handle_get_blocks(self):
         try:
@@ -82,6 +109,7 @@ class CMSHandler(http.server.SimpleHTTPRequestHandler):
         try:
             blocks_map = {
                 'hero': 'home/hero.json',
+                'hero_banners': 'home/hero_banners',
                 'about': 'home/about.json',
                 'research': 'home/research.json',
                 'services': 'home/services.json',
@@ -154,7 +182,16 @@ class CMSHandler(http.server.SimpleHTTPRequestHandler):
             
             # block id -> file path
             block_id = body.get('id', '')
-            file_path = self.get_file_path(block_id)
+            
+            # Handle banner save
+            if block_id.startswith('banner_'):
+                filename = body.get('filename', '')
+                if not filename:
+                    self.send_error(400, "Filename required for banner")
+                    return
+                file_path = CONTENT_DIR / "home" / "hero_banners" / filename
+            else:
+                file_path = self.get_file_path(block_id)
             
             if not file_path:
                 self.send_error(403, "Access denied")

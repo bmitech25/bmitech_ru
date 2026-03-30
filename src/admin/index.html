@@ -40,6 +40,9 @@
             <a href="#" class="nav-item active" data-view="blocks">
               <span class="icon">📦</span> Блоки
             </a>
+            <a href="#" class="nav-item" data-view="banners">
+              <span class="icon">🎯</span> Баннеры
+            </a>
             <a href="#" class="nav-item" data-view="files">
               <span class="icon">📁</span> Файлы
             </a>
@@ -106,6 +109,58 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="admin-view hidden" id="banners-view">
+        <div class="banners-header">
+          <h3>🎯 Баннеры Hero</h3>
+          <button class="btn btn-primary" id="add-banner-btn">+ Добавить баннер</button>
+        </div>
+        <div class="banners-list" id="banners-list">
+          <!-- Banners loaded dynamically -->
+        </div>
+        <div class="banner-editor hidden" id="banner-editor">
+          <div class="editor-header">
+            <span class="editor-title" id="banner-editor-title">Редактор баннера</span>
+            <div class="editor-actions">
+              <button class="btn btn-secondary btn-sm" data-action="cancel-banner">Отмена</button>
+              <button class="btn btn-primary btn-sm" data-action="save-banner">💾 Сохранить</button>
+            </div>
+          </div>
+          <div class="banner-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Заголовок</label>
+                <input type="text" id="banner-title" class="form-input" placeholder="Исследования">
+              </div>
+              <div class="form-group">
+                <label>Иконка (emoji)</label>
+                <input type="text" id="banner-icon" class="form-input" placeholder="🔬" maxlength="4">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Текст баннера</label>
+              <textarea id="banner-text" class="form-textarea" rows="3" placeholder="Текст баннера..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Источник</label>
+                <input type="text" id="banner-source" class="form-input" placeholder="The Lancet, 2024">
+              </div>
+              <div class="form-group">
+                <label>Порядок</label>
+                <input type="number" id="banner-order" class="form-input" value="1" min="1">
+              </div>
+              <div class="form-group">
+                <label>Статус</label>
+                <select id="banner-status" class="form-select">
+                  <option value="published">Опубликовано</option>
+                  <option value="hide">Скрыто</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="admin-view hidden" id="files-view">

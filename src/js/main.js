@@ -142,6 +142,82 @@ class ContentRenderer {
     }
   }
 
+  // Render Hero Banners
+  async renderBanners() {
+    try {
+      const response = await fetch(this.loader.basePath + 'home/hero_banners/');
+      if (!response.ok) return;
+      
+      const html = await response.text();
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const links = doc.querySelectorAll('a[href$=".json"]');
+      
+      const banners = [];
+      for (const link of links) {
+        const filename = link.getAttribute('href');
+        const banner = await this.loader.load('home/hero_banners/' + filename);
+        if (banner && banner.status === 'published') {
+          banners.push(banner);
+        }
+      }
+      
+      if (banners.length === 0) return;
+      
+      banners.sort((a, b) => a.order - b.order);
+      
+      const track = document.getElementById('bannersTrack');
+      const nav = document.querySelector('.banners-nav');
+      
+      if (track) {
+        track.innerHTML = banners.map((banner, index) => `
+          <div class="banner-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
+            <div class="banner-icon">${banner.icon}</div>
+            <div class="banner-title">${banner.title}</div>
+            <div class="banner-text">${banner.text}</div>
+            <div class="banner-source">${banner.source}</div>
+          </div>
+        `).join('');
+      }
+      
+      if (nav) {
+        nav.innerHTML = banners.map((_, index) => `
+          <button class="banner-dot ${index === 0 ? 'active' : ''}" data-index="${index}" data-el-id="banner-dot-${index}"></button>
+        `).join('');
+        
+        nav.addEventListener('click', (e) => {
+          if (e.target.classList.contains('banner-dot')) {
+            const index = parseInt(e.target.dataset.index);
+            this.showBanner(index, banners.length);
+          }
+        });
+      }
+      
+      // Auto-rotate banners
+      let currentIndex = 0;
+      setInterval(() => {
+        currentIndex = (currentIndex + 1) % banners.length;
+        this.showBanner(currentIndex, banners.length);
+      }, 5000);
+      
+    } catch (e) {
+      console.log('Banners not loaded:', e.message);
+    }
+  }
+  
+  showBanner(index, total) {
+    const slides = document.querySelectorAll('.banner-slide');
+    const dots = document.querySelectorAll('.banner-dot');
+    
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+    });
+    
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+    });
+  }
+
   // Render About
   async renderAbout() {
     const data = await this.loader.load('home/about.json');
@@ -487,6 +563,7 @@ class ContentRenderer {
     await Promise.all([
       this.renderNavigation(),
       this.renderHero(),
+      this.renderBanners(),
       this.renderAbout(),
       this.renderResearch(),
       this.renderServices(),

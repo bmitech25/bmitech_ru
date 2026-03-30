@@ -192,6 +192,24 @@ class CMS {
       btn.addEventListener('click', () => this.deploy(btn.dataset.target));
     });
 
+    // Banner handlers
+    document.getElementById('add-banner-btn')?.addEventListener('click', () => {
+      this.currentBanner = null;
+      document.getElementById('banner-title').value = '';
+      document.getElementById('banner-icon').value = '';
+      document.getElementById('banner-text').value = '';
+      document.getElementById('banner-source').value = '';
+      document.getElementById('banner-order').value = this.banners.length + 1;
+      document.getElementById('banner-status').value = 'published';
+      document.getElementById('banner-editor-title').textContent = 'Новый баннер';
+      document.getElementById('banner-editor').classList.remove('hidden');
+      document.getElementById('banners-list').classList.add('hidden');
+      document.getElementById('add-banner-btn').classList.add('hidden');
+    });
+
+    document.querySelector('[data-action="save-banner"]')?.addEventListener('click', () => this.saveBanner());
+    document.querySelector('[data-action="cancel-banner"]')?.addEventListener('click', () => this.cancelBannerEdit());
+
     this.initUpload();
   }
 
@@ -206,10 +224,16 @@ class CMS {
 
     const titles = {
       'blocks': 'Управление блоками',
+      'banners': 'Баннеры Hero',
       'files': 'Файлы',
       'settings': 'Настройки',
       'deploy': 'Деплой'
     };
+
+    // Load banners when switching to banners view
+    if (view === 'banners') {
+      this.loadBanners();
+    }
   }
 
   openEditor(blockId) {
@@ -586,6 +610,125 @@ class CMS {
     } catch (e) {
       log(`❌ Ошибка: ${e.message}`, 'error');
       log(`💡 Для деплоя используйте: sh devops.sh → опция ${target === 'prod' ? '9' : '10'}`, 'info');
+    }
+  }
+
+  // Banner Management
+  async loadBanners() {
+    try {
+      const response = await fetch(API_BASE + '/banners');
+      const banners = await response.json();
+      
+      this.banners = banners;
+      this.renderBanners();
+    } catch (e) {
+      this.log('Ошибка загрузки баннеров: ' + e.message, 'error');
+    }
+  }
+
+  renderBanners() {
+    const container = document.getElementById('banners-list');
+    if (!container) return;
+    
+    container.innerHTML = this.banners.map(banner => `
+      <div class="banner-card ${banner.status === 'hide' ? 'disabled' : ''}" data-filename="${banner.filename}">
+        <div class="banner-card-header">
+          <span class="banner-icon">${banner.icon}</span>
+          <span class="banner-title">${banner.title}</span>
+          <span class="status-badge ${banner.status}">${banner.status === 'published' ? 'Опубликовано' : 'Скрыто'}</span>
+        </div>
+        <div class="banner-card-body">
+          <p>${banner.text.substring(0, 100)}...</p>
+        </div>
+        <div class="banner-card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="window.cms.editBanner('${banner.filename}')">✏️ Редактировать</button>
+          <button class="btn btn-danger btn-sm" onclick="window.cms.deleteBanner('${banner.filename}')">🗑️ Удалить</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  editBanner(filename) {
+    const banner = this.banners.find(b => b.filename === filename);
+    if (!banner) return;
+    
+    this.currentBanner = banner;
+    
+    document.getElementById('banner-title').value = banner.title;
+    document.getElementById('banner-icon').value = banner.icon;
+    document.getElementById('banner-text').value = banner.text;
+    document.getElementById('banner-source').value = banner.source;
+    document.getElementById('banner-order').value = banner.order;
+    document.getElementById('banner-status').value = banner.status;
+    
+    document.getElementById('banner-editor-title').textContent = 'Редактирование: ' + banner.title;
+    document.getElementById('banner-editor').classList.remove('hidden');
+    document.getElementById('banners-list').classList.add('hidden');
+    document.getElementById('add-banner-btn').classList.add('hidden');
+  }
+
+  async saveBanner() {
+    const data = {
+      id: 'banner_' + (this.currentBanner?.filename || 'new'),
+      filename: this.currentBanner?.filename || document.getElementById('banner-title').value.toLowerCase().replace(/\s+/g, '_') + '.json',
+      data: {
+        id: document.getElementById('banner-title').value.toLowerCase().replace(/\s+/g, '_'),
+        title: document.getElementById('banner-title').value,
+        text: document.getElementById('banner-text').value,
+        source: document.getElementById('banner-source').value,
+        icon: document.getElementById('banner-icon').value,
+        order: parseInt(document.getElementById('banner-order').value),
+        status: document.getElementById('banner-status').value
+      }
+    };
+    
+    try {
+      const response = await fetch(API_BASE + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      
+      if (response.ok) {
+        this.log('✅ Баннер сохранён', 'success');
+        this.cancelBannerEdit();
+        this.loadBanners();
+      }
+    } catch (e) {
+      this.log('Ошибка: ' + e.message, 'error');
+    }
+  }
+
+  cancelBannerEdit() {
+    this.currentBanner = null;
+    document.getElementById('banner-editor').classList.add('hidden');
+    document.getElementById('banners-list').classList.remove('hidden');
+    document.getElementById('add-banner-btn').classList.remove('hidden');
+  }
+
+  async deleteBanner(filename) {
+    if (!confirm('Удалить баннер?')) return;
+    
+    // For now, just hide it
+    const banner = this.banners.find(b => b.filename === filename);
+    if (banner) {
+      banner.status = 'hide';
+      const data = {
+        id: 'banner_' + filename,
+        filename: filename,
+        data: banner
+      };
+      
+      try {
+        await fetch(API_BASE + '/save', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        this.loadBanners();
+      } catch (e) {
+        this.log('Ошибка: ' + e.message, 'error');
+      }
     }
   }
 

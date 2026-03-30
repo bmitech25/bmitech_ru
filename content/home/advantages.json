@@ -1,0 +1,22 @@
+{
+  "section": {
+    "id": "advantages",
+    "title": "Преимущества",
+    "order": 7,
+    "status": "published"
+  },
+  "content": {
+    "heading": "Почему выбирают нас",
+    "items": [
+      { "id": "innovation", "number": "01", "title": "Инновационность", "description": "Используем передовые технологии и научные разработки" },
+      { "id": "science", "number": "02", "title": "Научная база", "description": "Решения основаны на исследованиях и подтверждены экспертами" },
+      { "id": "personalization", "number": "03", "title": "Персонализация", "description": "Индивидуальный подход к каждому пользователю" },
+      { "id": "support", "number": "04", "title": "Поддержка 24/7", "description": "Круглосуточная техническая поддержка пользователей" },
+      { "id": "security", "number": "05", "title": "Безопасность", "description": "Защита данных на уровне банковских стандартов" },
+      { "id": "price", "number": "06", "title": "Доступность", "description": "Оптимальное соотношение цены и качества услуг" }
+    ]
+  },
+  "seo": {
+    "visible": false
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+web/
+nul
+*.log
+*.db
+__pycache__/
+.DS_Store

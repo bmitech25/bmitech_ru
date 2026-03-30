@@ -1,0 +1,42 @@
+{
+  "section": {
+    "id": "services",
+    "title": "Услуги",
+    "order": 4,
+    "status": "published"
+  },
+  "content": {
+    "heading": "Наши услуги",
+    "items": [
+      {
+        "id": "dev",
+        "title": "Разработка ПО",
+        "description": "Полный цикл разработки программного обеспечения: от идеи до запуска",
+        "icon": "code",
+        "features": ["Веб-приложения", "Мобильные приложения", "API интеграции"],
+        "cta": { "text": "Подробнее", "link": "#contact" }
+      },
+      {
+        "id": "consulting",
+        "title": "IT-консалтинг",
+        "description": "Экспертные консультации по цифровой трансформации и оптимизации процессов",
+        "icon": "chart",
+        "features": ["Аудит IT-систем", "Архитектура решений", "Техническая экспертиза"],
+        "cta": { "text": "Подробнее", "link": "#contact" }
+      },
+      {
+        "id": "integration",
+        "title": "Интеграции",
+        "description": "Связь ваших систем с внешними сервисами и платформами",
+        "icon": "link",
+        "features": ["REST API", "Webhook", "CRM интеграции"],
+        "cta": { "text": "Подробнее", "link": "#contact" }
+      }
+    ]
+  },
+  "seo": {
+    "visible": true,
+    "title": "Услуги — BMITECH",
+    "description": "Разработка ПО, IT-консалтинг и интеграции от компании BMITECH"
+  }
+}

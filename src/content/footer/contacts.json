@@ -1,0 +1,11 @@
+{
+  "email": "info@bmitech.ru",
+  "phone": "+7 (980) 1717080",
+  "phoneFormatted": "+79801717080",
+  "address": "117218, г. Москва, ул Кржижановского, д. 29 к. 5",
+  "workHours": "Пн-Пт: 10:00-19:00",
+  "social": [
+    { "name": "Telegram", "link": "https://t.me/bmitech", "icon": "telegram" },
+    { "name": "VK", "link": "https://vk.com/bmitech", "icon": "vk" }
+  ]
+}

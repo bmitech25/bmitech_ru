@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS BMITECH - Админ-панель</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/admin/styles/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-logo">
+        <h2>BMITECH</h2>
+        <span>CMS</span>
+      </div>
+      <nav class="admin-nav">
+        <a href="#" class="nav-item active" data-view="blocks">
+          <span class="icon">📦</span> Блоки
+        </a>
+        <a href="#" class="nav-item" data-view="files">
+          <span class="icon">📁</span> Файлы
+        </a>
+        <a href="#" class="nav-item" data-view="settings">
+          <span class="icon">⚙️</span> Настройки
+        </a>
+        <a href="#" class="nav-item" data-view="deploy">
+          <span class="icon">🚀</span> Деплой
+        </a>
+      </nav>
+      <div class="admin-footer">
+        <a href="/" target="_blank" class="btn btn-sm">👁️ Preview</a>
+      </div>
+    </aside>
+
+    <main class="admin-content">
+      <header class="admin-header">
+        <div class="header-left">
+          <nav class="admin-nav-header">
+            <a href="#" class="nav-item active" data-view="blocks">
+              <span class="icon">📦</span> Блоки
+            </a>
+            <a href="#" class="nav-item" data-view="files">
+              <span class="icon">📁</span> Файлы
+            </a>
+            <a href="#" class="nav-item" data-view="settings">
+              <span class="icon">⚙️</span> Настройки
+            </a>
+            <a href="#" class="nav-item" data-view="deploy">
+              <span class="icon">🚀</span> Деплой
+            </a>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <a href="/" target="_blank" class="btn btn-secondary">👁️ Preview</a>
+          <button id="save-btn" class="btn btn-primary" disabled>💾 Сохранить</button>
+        </div>
+      </header>
+
+      <div class="admin-view" id="blocks-view">
+        <div class="log-panel" id="log-panel">
+          <div class="log-header">
+            <span>Лог</span>
+            <button class="log-clear" onclick="window.cms.clearLog()">Очистить</button>
+          </div>
+          <div class="log-content" id="log-content"></div>
+        </div>
+        <table class="crud-table" id="crud-table">
+          <thead>
+            <tr>
+              <th style="width: 400px;">
+                Список блоков
+                <div class="resizer"></div>
+              </th>
+              <th>
+                Редактор JSON
+                <div class="resizer"></div>
+              </th>
+              <th>Превью</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="blocks-sidebar">
+                <div class="blocks-list" id="blocks-list"></div>
+              </td>
+              <td class="editor-panel" id="editor-panel">
+                <div class="editor-empty">
+                  <p>Выберите блок для редактирования</p>
+                </div>
+              </td>
+              <td class="preview-panel" id="preview-panel">
+                <div class="preview-header">
+                  <span>Превью</span>
+                  <select class="preview-template-select" id="preview-template">
+                    <option value="default">По умолчанию</option>
+                    <option value="container">container</option>
+                    <option value="section">section</option>
+                    <option value="full">full-width</option>
+                  </select>
+                </div>
+                <div class="preview-content">
+                  <div class="preview-empty">Выберите блок для просмотра</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="admin-view hidden" id="files-view">
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-icon">📂</div>
+          <p>Перетащите файлы сюда или</p>
+          <input type="file" id="file-input" multiple accept="image/*,.svg,.png,.jpg,.jpeg,.webp">
+          <button class="btn btn-secondary">Выбрать файлы</button>
+        </div>
+        <div class="files-grid" id="files-list">
+          <!-- Файлы загружаются динамически -->
+        </div>
+      </div>
+
+      <div class="admin-view hidden" id="settings-view">
+        <div class="settings-section">
+          <h3>Основные настройки</h3>
+          <div class="form-group">
+            <label>Название сайта</label>
+            <input type="text" id="site-name" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>URL сайта</label>
+            <input type="text" id="site-url" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="site-email" class="form-input">
+          </div>
+          <div class="form-group">
+            <label>Телефон</label>
+            <input type="tel" id="site-phone" class="form-input">
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-view hidden" id="deploy-view">
+        <div class="deploy-section">
+          <h3>Деплой на сервер</h3>
+          <div class="deploy-targets">
+            <div class="deploy-card">
+              <h4>🌐 bmitech.ru</h4>
+              <p>Основной сайт (production)</p>
+              <button class="btn btn-primary" data-target="prod">Деплой</button>
+            </div>
+            <div class="deploy-card">
+              <h4>📱 dev.bmitech.ru</h4>
+              <p>Тестовый сервер (development)</p>
+              <button class="btn btn-secondary" data-target="dev">Деплой</button>
+            </div>
+          </div>
+          <div class="deploy-log" id="deploy-log">
+            <pre></pre>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/admin/js/app.js" type="module"></script>
+</body>
+</html>

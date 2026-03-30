@@ -1,0 +1,50 @@
+{
+  "component": "style-switcher",
+  "styles": [
+    {
+      "id": "tempus",
+      "name": "Tempus",
+      "description": "Корпоративный тёмный",
+      "colors": {
+        "bgPrimary": "#0D1117",
+        "bgSecondary": "#161B22",
+        "textPrimary": "#F0F6FC",
+        "textSecondary": "#8B949E",
+        "accent": "#58A6FF",
+        "border": "#30363D"
+      }
+    },
+    {
+      "id": "paige",
+      "name": "Paige",
+      "description": "Медицинский светлый",
+      "colors": {
+        "bgPrimary": "#FFFFFF",
+        "bgSecondary": "#F8F9FA",
+        "textPrimary": "#1A1A2E",
+        "textSecondary": "#6B7280",
+        "accent": "#6366F1",
+        "border": "#E5E7EB"
+      }
+    },
+    {
+      "id": "heartforce",
+      "name": "HeartForce",
+      "description": "Здравоохранение",
+      "colors": {
+        "bgPrimary": "#FFFFFF",
+        "bgSecondary": "#F0FDF4",
+        "textPrimary": "#111827",
+        "textSecondary": "#4B5563",
+        "accent": "#059669",
+        "border": "#D1D5DB"
+      }
+    }
+  ],
+  "settings": {
+    "position": "fixed",
+    "location": "top-right",
+    "showLabels": true,
+    "persist": true
+  }
+}

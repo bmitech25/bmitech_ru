@@ -1,0 +1,23 @@
+{
+  "global": {
+    "siteName": "BMITECH",
+    "siteDescription": "Инновационные решения для здорового образа жизни",
+    "locale": "ru_RU",
+    "type": "website"
+  },
+  "og": {
+    "image": "/assets/images/og-image.png",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "BMITECH — Инновации для ЗОЖ"
+  },
+  "analytics": {
+    "yandexMetrika": null,
+    "googleAnalytics": null
+  },
+  "verification": {
+    "yandex": null,
+    "google": null
+  },
+  "indexed": true
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таблица с изменяемой шириной</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        /* Основные стили таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            /* table-layout: fixed важен для корректной работы изменения ширины */
+            table-layout: fixed; 
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            overflow: hidden; /* Скрываем текст, если колонка слишком узкая */
+            white-space: nowrap; /* Запрещаем перенос строк для наглядности */
+        }
+
+        th {
+            background-color: #f4f4f4;
+            position: relative; /* Чтобы позиционировать "ручку" внутри */
+            user-select: none; /* Запрещаем выделение текста в заголовке */
+        }
+
+        /* Стиль для "ручки" изменения размера (невидимая полоска справа) */
+        .resizer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px; /* Ширина зоны захвата */
+            height: 100%;
+            cursor: col-resize; /* Курсор в виде стрелок */
+            background-color: transparent;
+            transition: background-color 0.2s;
+        }
+
+        /* Подсветка при наведении */
+        .resizer:hover, .resizing {
+            background-color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Пример таблицы (3 колонки)</h2>
+    <p>Потяните за правый край заголовка, чтобы изменить ширину.</p>
+
+    <table id="myTable">
+        <thead>
+            <tr>
+                <th>Список блоков <div class="resizer"></div></th>
+                <th>Редкатор JSON<div class="resizer"></div></th>
+                <th>Предпросмотре</th> <!-- У последней колонки обычно не делают ресайзер -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Список блоков со статусом</td>
+                <td>Форма редакрирования с кнопкой сохранит</td>
+                <td>html как на сайте</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // Функция для создания изменяемых колонок
+        function createResizableTable(table) {
+            const cols = table.querySelectorAll('th');
+            
+            // Проходим по всем заголовкам, кроме последнего (обычно последний не меняют)
+            for (let i = 0; i < cols.length - 1; i++) {
+                const col = cols[i];
+                const resizer = col.querySelector('.resizer');
+                createResizableColumn(col, resizer);
+            }
+        }
+
+        function createResizableColumn(col, resizer) {
+            let x = 0;
+            let w = 0;
+
+            const mouseDownHandler = function(e) {
+                // Получаем текущую позицию мыши по X
+                x = e.clientX;
+                
+                // Получаем текущую ширину колонки (вычисляем стили)
+                const styles = window.getComputedStyle(col);
+                w = parseInt(styles.width, 10);
+
+                // Добавляем слушатели движения и отпускания мыши на весь документ
+                document.addEventListener('mousemove', mouseMoveHandler);
+                document.addEventListener('mouseup', mouseUpHandler);
+                
+                // Добавляем класс для визуального эффекта
+                resizer.classList.add('resizing');
+            };
+
+            const mouseMoveHandler = function(e) {
+                // Насколько сдвинулась мышь
+                const dx = e.clientX - x;
+                
+                // Устанавливаем новую ширину
+                col.style.width = `${w + dx}px`;
+            };
+
+            const mouseUpHandler = function() {
+                // Удаляем слушатели
+                document.removeEventListener('mousemove', mouseMoveHandler);
+                document.removeEventListener('mouseup', mouseUpHandler);
+                
+                resizer.classList.remove('resizing');
+            };
+
+            // Вешаем событие нажатия на "ручку"
+            resizer.addEventListener('mousedown', mouseDownHandler);
+        }
+
+        // Инициализация после загрузки страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            createResizableTable(document.getElementById('myTable'));
+        });
+    </script>
+
+</body>
+</html>

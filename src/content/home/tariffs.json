@@ -1,0 +1,121 @@
+{
+  "section": {
+    "id": "tariffs",
+    "title": "Тарифы",
+    "order": 9,
+    "status": "hide"
+  },
+  "content": {
+    "heading": "Тарифные планы",
+    "subtitle": "Выберите оптимальный план для ваших задач",
+    "items": [
+      {
+        "id": "basic",
+        "name": "Базовый",
+        "price": 2990,
+        "period": "месяц",
+        "description": "Для личного использования",
+        "features": [
+          {
+            "text": "До 100 пользователей",
+            "included": true
+          },
+          {
+            "text": "Базовая аналитика",
+            "included": true
+          },
+          {
+            "text": "Email поддержка",
+            "included": true
+          },
+          {
+            "text": "API доступ",
+            "included": false
+          },
+          {
+            "text": "Приоритетная поддержка",
+            "included": false
+          }
+        ],
+        "cta": {
+          "text": "Начать",
+          "link": "#contact"
+        },
+        "popular": false
+      },
+      {
+        "id": "pro",
+        "name": "Профессиональный",
+        "price": 7990,
+        "period": "месяц",
+        "description": "Для малого бизнеса",
+        "features": [
+          {
+            "text": "До 1000 пользователей",
+            "included": true
+          },
+          {
+            "text": "Расширенная аналитика",
+            "included": true
+          },
+          {
+            "text": "Приоритетная поддержка",
+            "included": true
+          },
+          {
+            "text": "API доступ",
+            "included": true
+          },
+          {
+            "text": "Кастомные интеграции",
+            "included": false
+          }
+        ],
+        "cta": {
+          "text": "Начать",
+          "link": "#contact"
+        },
+        "popular": true
+      },
+      {
+        "id": "enterprise",
+        "name": "Корпоративный",
+        "price": null,
+        "period": "по запросу",
+        "description": "Для крупных компаний",
+        "features": [
+          {
+            "text": "Безлимит пользователей",
+            "included": true
+          },
+          {
+            "text": "Полная аналитика",
+            "included": true
+          },
+          {
+            "text": "Персональный менеджер",
+            "included": true
+          },
+          {
+            "text": "Полный API доступ",
+            "included": true
+          },
+          {
+            "text": "Кастомные интеграции",
+            "included": true
+          }
+        ],
+        "cta": {
+          "text": "Связаться",
+          "link": "#contact"
+        },
+        "popular": false
+      }
+    ]
+  },
+  "seo": {
+    "visible": true,
+    "title": "Тарифы — BMITECH",
+    "description": "Выберите подходящий тарифный план Нутричат"
+  }
+}

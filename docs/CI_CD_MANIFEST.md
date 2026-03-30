@@ -34,11 +34,30 @@ release: v0.3.0
 
 ### Version Bumping (Semantic Versioning)
 
-| Version | When |
-|---------|------|
-| `X.0.0` | Breaking changes |
-| `0.X.0` | New features |
-| `0.0.X` | Bug fixes |
+| Version | When | Example |
+|---------|------|---------|
+| `X.0.0` | Breaking changes | `v0.3.0` - удаление API |
+| `0.X.0` | New features | `v0.3.0` - добавление секции |
+| `0.0.X` | Bug fixes | `v0.2.1` - исправление deploy |
+
+### Versioning Rules
+
+1. **Версия в commit message**: `<type>(vX.Y.Z): описание`
+2. **Тег**: всегда ставить тег после коммита
+3. **Бамп через devops.sh**: опции 11/12/13 (patch/minor/major)
+
+### Auto Version (devops.sh)
+
+```bash
+# Patch: 0.2.0 → 0.2.1
+sh devops.sh → опция 11
+
+# Minor: 0.2.1 → 0.3.0
+sh devops.sh → опция 12
+
+# Major: 0.3.0 → 1.0.0
+sh devops.sh → опция 13
+```
 
 ### Branch Naming
 

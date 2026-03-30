@@ -287,9 +287,9 @@ build_project() {
     npm run build
     
     # Copy content folder to web
-    echo -e "${CYAN}📁 Копирование content/ в web/${NC}"
+    echo -e "${CYAN}📁 Копирование src/content/ в web/${NC}"
     rm -rf web/content
-    cp -r content web/
+    cp -r src/content web/
     
     # Assets from public are already copied by Vite
     # Ensure favicon exists in output
@@ -403,7 +403,7 @@ deploy_prod() {
     ssh $user@$host "rm -rf $path/*"
     
     # Copy web/ content to server root
-    scp -o StrictHostKeyChecking=no -r web/* "$user@$host:$path/" 2>/dev/null
+    scp -o StrictHostKeyChecking=no -r web/. "$user@$host:$path/" 2>/dev/null
     
     echo "-------------------------------------------"
     echo -e "${GREEN}✅ Файлы скопированы${NC}"
@@ -457,7 +457,7 @@ deploy_dev() {
     ssh $user@$host "rm -rf $path/*"
     
     # Copy web/ content to server root
-    scp -o StrictHostKeyChecking=no -r web/* "$user@$host:$path/" 2>/dev/null
+    scp -o StrictHostKeyChecking=no -r web/. "$user@$host:$path/" 2>/dev/null
     
     echo "-------------------------------------------"
     echo -e "${GREEN}✅ Файлы скопированы${NC}"

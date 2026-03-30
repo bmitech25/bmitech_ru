@@ -112,55 +112,65 @@
       </div>
 
       <div class="admin-view hidden" id="banners-view">
-        <div class="banners-header">
-          <h3>🎯 Баннеры Hero</h3>
-          <button class="btn btn-primary" id="add-banner-btn">+ Добавить баннер</button>
-        </div>
-        <div class="banners-list" id="banners-list">
-          <!-- Banners loaded dynamically -->
-        </div>
-        <div class="banner-editor hidden" id="banner-editor">
-          <div class="editor-header">
-            <span class="editor-title" id="banner-editor-title">Редактор баннера</span>
-            <div class="editor-actions">
-              <button class="btn btn-secondary btn-sm" data-action="cancel-banner">Отмена</button>
-              <button class="btn btn-primary btn-sm" data-action="save-banner">💾 Сохранить</button>
-            </div>
-          </div>
-          <div class="banner-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label>Заголовок</label>
-                <input type="text" id="banner-title" class="form-input" placeholder="Исследования">
-              </div>
-              <div class="form-group">
-                <label>Иконка (emoji)</label>
-                <input type="text" id="banner-icon" class="form-input" placeholder="🔬" maxlength="4">
-              </div>
-            </div>
-            <div class="form-group">
-              <label>Текст баннера</label>
-              <textarea id="banner-text" class="form-textarea" rows="3" placeholder="Текст баннера..."></textarea>
-            </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label>Источник</label>
-                <input type="text" id="banner-source" class="form-input" placeholder="The Lancet, 2024">
-              </div>
-              <div class="form-group">
-                <label>Порядок</label>
-                <input type="number" id="banner-order" class="form-input" value="1" min="1">
-              </div>
-              <div class="form-group">
-                <label>Статус</label>
-                <select id="banner-status" class="form-select">
-                  <option value="published">Опубликовано</option>
-                  <option value="hide">Скрыто</option>
-                </select>
-              </div>
-            </div>
-          </div>
-        </div>
+        <table class="crud-table" id="banners-table">
+          <thead>
+            <tr>
+              <th style="width: 300px">
+                <div class="th-content">
+                  <span>🎯 Баннеры Hero</span>
+                  <button class="btn btn-primary btn-sm" id="add-banner-btn">+ Добавить</button>
+                </div>
+                <div class="resizer"></div>
+              </th>
+              <th>
+                <div class="th-content">
+                  <span>JSON редактор</span>
+                </div>
+                <div class="resizer"></div>
+              </th>
+              <th style="width: 300px">
+                <div class="th-content">
+                  <span>Превью</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="blocks-sidebar">
+                <div class="blocks-list" id="banners-list">
+                  <!-- Banners loaded dynamically -->
+                </div>
+              </td>
+              <td class="editor-panel" id="banner-editor-panel">
+                <div class="editor-header">
+                  <div class="editor-header-left">
+                    <span class="editor-title" id="banner-editor-title">Выберите баннер</span>
+                    <span class="block-id" id="banner-file-name"></span>
+                    <select class="status-select" id="banner-status-select" onchange="window.cms.changeBannerStatus(this.value)">
+                      <option value="published">Опубликовано</option>
+                      <option value="hide">Скрыто</option>
+                    </select>
+                  </div>
+                  <div class="editor-actions">
+                    <button class="btn btn-secondary btn-sm icon-only" data-action="refresh-banner" title="Обновить">↻</button>
+                    <button class="btn btn-secondary btn-sm icon-only" data-action="delete-banner" title="Удалить">🗑️</button>
+                    <button class="btn btn-primary btn-sm icon-only" data-action="save-banner" title="Сохранить">💾</button>
+                  </div>
+                </div>
+                <textarea class="panel-editor" id="banner-editor" disabled placeholder="Выберите баннер для редактирования..."></textarea>
+              </td>
+              <td class="preview-panel" id="banner-preview-panel">
+                <div class="preview-header">
+                  <span>Превью</span>
+                </div>
+                <div class="preview-content">
+                  <div class="preview-empty">Выберите баннер</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="admin-view hidden" id="files-view">

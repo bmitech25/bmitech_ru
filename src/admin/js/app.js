@@ -193,22 +193,12 @@ class CMS {
     });
 
     // Banner handlers
-    document.getElementById('add-banner-btn')?.addEventListener('click', () => {
-      this.currentBanner = null;
-      document.getElementById('banner-title').value = '';
-      document.getElementById('banner-icon').value = '';
-      document.getElementById('banner-text').value = '';
-      document.getElementById('banner-source').value = '';
-      document.getElementById('banner-order').value = this.banners.length + 1;
-      document.getElementById('banner-status').value = 'published';
-      document.getElementById('banner-editor-title').textContent = 'Новый баннер';
-      document.getElementById('banner-editor').classList.remove('hidden');
-      document.getElementById('banners-list').classList.add('hidden');
-      document.getElementById('add-banner-btn').classList.add('hidden');
-    });
-
+    document.getElementById('add-banner-btn')?.addEventListener('click', () => this.addNewBanner());
     document.querySelector('[data-action="save-banner"]')?.addEventListener('click', () => this.saveBanner());
-    document.querySelector('[data-action="cancel-banner"]')?.addEventListener('click', () => this.cancelBannerEdit());
+    document.querySelector('[data-action="delete-banner"]')?.addEventListener('click', () => this.deleteBanner());
+    document.querySelector('[data-action="refresh-banner"]')?.addEventListener('click', () => {
+      if (this.currentBanner) this.openBannerEditor(this.currentBanner.filename);
+    });
 
     this.initUpload();
   }
@@ -613,85 +603,139 @@ class CMS {
     }
   }
 
-  // Banner Management
+  // Banner Management (CRUD)
   async loadBanners() {
     try {
       const response = await fetch(API_BASE + '/banners');
       const banners = await response.json();
       
       this.banners = banners;
-      this.renderBanners();
+      this.renderBannerList();
     } catch (e) {
       this.log('Ошибка загрузки баннеров: ' + e.message, 'error');
     }
   }
 
-  renderBanners() {
+  renderBannerList() {
     const container = document.getElementById('banners-list');
     if (!container) return;
     
     container.innerHTML = this.banners.map(banner => `
-      <div class="banner-card ${banner.status === 'hide' ? 'disabled' : ''}" data-filename="${banner.filename}">
-        <div class="banner-card-header">
-          <span class="banner-icon">${banner.icon}</span>
-          <span class="banner-title">${banner.title}</span>
+      <div class="block-card ${this.currentBanner?.filename === banner.filename ? 'active' : ''}" data-filename="${banner.filename}">
+        <div class="block-header">
+          <div>
+            <span class="block-title">${banner.icon} ${banner.title}</span>
+            <span class="block-id">${banner.filename}</span>
+          </div>
+        </div>
+        <div class="block-status">
           <span class="status-badge ${banner.status}">${banner.status === 'published' ? 'Опубликовано' : 'Скрыто'}</span>
-        </div>
-        <div class="banner-card-body">
-          <p>${banner.text.substring(0, 100)}...</p>
-        </div>
-        <div class="banner-card-actions">
-          <button class="btn btn-secondary btn-sm" onclick="window.cms.editBanner('${banner.filename}')">✏️ Редактировать</button>
-          <button class="btn btn-danger btn-sm" onclick="window.cms.deleteBanner('${banner.filename}')">🗑️ Удалить</button>
         </div>
       </div>
     `).join('');
+    
+    // Bind click events
+    container.querySelectorAll('.block-card').forEach(card => {
+      card.addEventListener('click', () => this.openBannerEditor(card.dataset.filename));
+    });
   }
 
-  editBanner(filename) {
+  openBannerEditor(filename) {
     const banner = this.banners.find(b => b.filename === filename);
     if (!banner) return;
     
-    this.currentBanner = banner;
+    this.currentBanner = { ...banner };
     
-    document.getElementById('banner-title').value = banner.title;
-    document.getElementById('banner-icon').value = banner.icon;
-    document.getElementById('banner-text').value = banner.text;
-    document.getElementById('banner-source').value = banner.source;
-    document.getElementById('banner-order').value = banner.order;
-    document.getElementById('banner-status').value = banner.status;
+    // Update UI
+    document.getElementById('banner-editor-title').textContent = banner.title;
+    document.getElementById('banner-file-name').textContent = filename;
+    document.getElementById('banner-status-select').value = banner.status;
+    document.getElementById('banner-editor').value = JSON.stringify(banner, null, 2);
+    document.getElementById('banner-editor').disabled = false;
     
-    document.getElementById('banner-editor-title').textContent = 'Редактирование: ' + banner.title;
-    document.getElementById('banner-editor').classList.remove('hidden');
-    document.getElementById('banners-list').classList.add('hidden');
-    document.getElementById('add-banner-btn').classList.add('hidden');
+    // Update preview
+    this.renderBannerPreview(banner);
+    
+    // Update active state
+    this.renderBannerList();
+    
+    // Bind editor events
+    const textarea = document.getElementById('banner-editor');
+    textarea.oninput = () => {
+      try {
+        const data = JSON.parse(textarea.value);
+        textarea.style.borderColor = 'var(--accent-green)';
+        this.renderBannerPreview(data);
+      } catch(e) {
+        textarea.style.borderColor = 'var(--accent-red)';
+      }
+    };
+    
+    textarea.onkeydown = (e) => {
+      if (e.key === 's' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        this.saveBanner();
+      }
+    };
+  }
+
+  renderBannerPreview(banner) {
+    const preview = document.querySelector('#banner-preview-panel .preview-content');
+    if (!preview) return;
+    
+    const html = `
+      <div style="padding: 20px; background: #161b22; border-radius: 8px;">
+        <div style="text-align: center; margin-bottom: 12px; font-size: 32px;">${banner.icon || '🎯'}</div>
+        <div style="text-align: center; font-size: 12px; color: #58a6ff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">${banner.title || ''}</div>
+        <div style="text-align: center; font-size: 14px; color: #c9d1d9; line-height: 1.6; margin-bottom: 8px;">${banner.text || ''}</div>
+        <div style="text-align: center; font-size: 11px; color: #8b949e; font-style: italic;">${banner.source || ''}</div>
+      </div>
+    `;
+    preview.innerHTML = html;
+  }
+
+  changeBannerStatus(status) {
+    if (!this.currentBanner) return;
+    this.currentBanner.status = status;
+    
+    // Update textarea
+    const textarea = document.getElementById('banner-editor');
+    try {
+      const data = JSON.parse(textarea.value);
+      data.status = status;
+      textarea.value = JSON.stringify(data, null, 2);
+    } catch(e) {}
+    
+    this.renderBannerPreview({ ...this.currentBanner });
   }
 
   async saveBanner() {
-    const data = {
-      id: 'banner_' + (this.currentBanner?.filename || 'new'),
-      filename: this.currentBanner?.filename || document.getElementById('banner-title').value.toLowerCase().replace(/\s+/g, '_') + '.json',
-      data: {
-        id: document.getElementById('banner-title').value.toLowerCase().replace(/\s+/g, '_'),
-        title: document.getElementById('banner-title').value,
-        text: document.getElementById('banner-text').value,
-        source: document.getElementById('banner-source').value,
-        icon: document.getElementById('banner-icon').value,
-        order: parseInt(document.getElementById('banner-order').value),
-        status: document.getElementById('banner-status').value
-      }
+    if (!this.currentBanner) return;
+    
+    const textarea = document.getElementById('banner-editor');
+    let data;
+    try {
+      data = JSON.parse(textarea.value);
+    } catch(e) {
+      this.log('Ошибка JSON: ' + e.message, 'error');
+      return;
+    }
+    
+    const payload = {
+      id: 'banner_' + this.currentBanner.filename,
+      filename: this.currentBanner.filename,
+      data: data
     };
     
     try {
       const response = await fetch(API_BASE + '/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
+        body: JSON.stringify(payload)
       });
       
       if (response.ok) {
-        this.log('✅ Баннер сохранён', 'success');
-        this.cancelBannerEdit();
+        this.log('✅ Баннер сохранён: ' + this.currentBanner.filename, 'success');
         this.loadBanners();
       }
     } catch (e) {
@@ -699,36 +743,75 @@ class CMS {
     }
   }
 
-  cancelBannerEdit() {
-    this.currentBanner = null;
-    document.getElementById('banner-editor').classList.add('hidden');
-    document.getElementById('banners-list').classList.remove('hidden');
-    document.getElementById('add-banner-btn').classList.remove('hidden');
+  async addNewBanner() {
+    const num = this.banners.length + 1;
+    const filename = String(num).padStart(2, '0') + '_new_banner.json';
+    
+    const newBanner = {
+      id: 'new_banner',
+      title: 'Новый баннер',
+      text: 'Текст баннера',
+      source: 'Источник, 2024',
+      icon: '🎯',
+      order: num,
+      status: 'published',
+      filename: filename
+    };
+    
+    const payload = {
+      id: 'banner_' + filename,
+      filename: filename,
+      data: newBanner
+    };
+    
+    try {
+      const response = await fetch(API_BASE + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      if (response.ok) {
+        this.log('✅ Создан новый баннер', 'success');
+        await this.loadBanners();
+        this.openBannerEditor(filename);
+      }
+    } catch (e) {
+      this.log('Ошибка: ' + e.message, 'error');
+    }
   }
 
-  async deleteBanner(filename) {
-    if (!confirm('Удалить баннер?')) return;
+  async deleteBanner() {
+    if (!this.currentBanner) return;
+    if (!confirm('Удалить баннер ' + this.currentBanner.filename + '?')) return;
     
-    // For now, just hide it
-    const banner = this.banners.find(b => b.filename === filename);
-    if (banner) {
-      banner.status = 'hide';
-      const data = {
-        id: 'banner_' + filename,
-        filename: filename,
-        data: banner
+    // Hide instead of delete
+    const textarea = document.getElementById('banner-editor');
+    try {
+      const data = JSON.parse(textarea.value);
+      data.status = 'hide';
+      
+      const payload = {
+        id: 'banner_' + this.currentBanner.filename,
+        filename: this.currentBanner.filename,
+        data: data
       };
       
-      try {
-        await fetch(API_BASE + '/save', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        this.loadBanners();
-      } catch (e) {
-        this.log('Ошибка: ' + e.message, 'error');
-      }
+      await fetch(API_BASE + '/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      this.log('✅ Баннер скрыт', 'success');
+      this.currentBanner = null;
+      document.getElementById('banner-editor').value = '';
+      document.getElementById('banner-editor').disabled = true;
+      document.getElementById('banner-editor-title').textContent = 'Выберите баннер';
+      document.getElementById('banner-file-name').textContent = '';
+      this.loadBanners();
+    } catch (e) {
+      this.log('Ошибка: ' + e.message, 'error');
     }
   }
 

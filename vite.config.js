@@ -1,5 +1,37 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
+import { copyFileSync, mkdirSync, readdirSync, statSync } from 'fs';
+import { join } from 'path';
+
+// Custom plugin to copy content directory
+function copyContentPlugin() {
+  return {
+    name: 'copy-content',
+    writeBundle() {
+      const srcDir = join(__dirname, 'src', 'content');
+      const destDir = join(__dirname, 'web', 'content');
+      
+      function copyDir(src, dest) {
+        mkdirSync(dest, { recursive: true });
+        const entries = readdirSync(src, { withFileTypes: true });
+        
+        for (const entry of entries) {
+          const srcPath = join(src, entry.name);
+          const destPath = join(dest, entry.name);
+          
+          if (entry.isDirectory()) {
+            copyDir(srcPath, destPath);
+          } else {
+            copyFileSync(srcPath, destPath);
+          }
+        }
+      }
+      
+      copyDir(srcDir, destDir);
+      console.log('Content directory copied to web/content');
+    }
+  };
+}
 
 export default defineConfig({
   root: 'src',
@@ -12,10 +44,14 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'src/index.html'),
-        admin: resolve(__dirname, 'src/admin/index.html')
+        admin: resolve(__dirname, 'src/admin/index.html'),
+        privacy: resolve(__dirname, 'src/privacy.html'),
+        terms: resolve(__dirname, 'src/terms.html'),
+        cookies: resolve(__dirname, 'src/cookies.html')
       }
     }
   },
+  plugins: [copyContentPlugin()],
   server: {
     port: 5157,
     open: false,

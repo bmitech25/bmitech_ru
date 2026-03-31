@@ -2,8 +2,13 @@
   "id": "market",
   "title": "Рост рынка",
   "text": "GLP-1 препараты могут изменить рынок лечения ожирения",
-  "source": "Reuters, 2024",
-  "icon": "📈",
+  "source": "Reuters / WHO",
+  "authors": "",
+  "year": "2024",
   "order": 16,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/weight-loss-drugs-could-help-end-obesity-risks-remain-who-says-2024-12-18/",
+  "citation": "Рынок препаратов от ожирения // Reuters. 2024",
+  "delay": 3,
+  "duration": 2
 }

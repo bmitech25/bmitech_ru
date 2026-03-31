@@ -1,9 +1,14 @@
 {
   "id": "fasting",
-  "title": "Fasting",
+  "title": "Интервальное голодание",
   "text": "TRE снижает массу тела и окружность талии",
-  "source": "Meta-analysis, 2024",
-  "icon": "⏳",
+  "source": "Meta-analysis",
+  "authors": "",
+  "year": "2024",
   "order": 13,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.reddit.com/r/ketoscience/comments/1fy5m6c",
+  "citation": "Интервальное питание и вес: мета-анализ // Meta-analysis. 2024",
+  "delay": 3,
+  "duration": 2
 }

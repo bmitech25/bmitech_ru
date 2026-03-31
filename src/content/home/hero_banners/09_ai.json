@@ -2,8 +2,13 @@
   "id": "ai",
   "title": "AI мониторинг",
   "text": "ML модели достигают точности >96% в отслеживании поведения",
-  "source": "arXiv, 2025",
-  "icon": "🤖",
+  "source": "arXiv",
+  "authors": "",
+  "year": "2025",
   "order": 9,
-  "status": "published"
+  "status": "published",
+  "url": "https://arxiv.org/abs/2509.04210",
+  "citation": "AI-мониторинг поведения питания // arXiv. 2025",
+  "delay": 3,
+  "duration": 2
 }

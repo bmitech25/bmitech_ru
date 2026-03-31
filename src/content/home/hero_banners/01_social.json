@@ -2,8 +2,15 @@
   "id": "social",
   "title": "Социальные интервенции",
   "text": "Социальная поддержка повышает эффективность снижения веса и удержания результатов",
-  "source": "International Journal of Obesity, 2024",
-  "icon": "👥",
+  "source": "International Journal of Obesity",
+  "year": "2024",
   "order": 1,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.nature.com/articles/s41366-024-01468-9",
+  "citation": "Социальная поддержка в снижении веса // International Journal of Obesity. 2024",
+  "badges": [
+    "+40% adherence",
+    "meta-анализ"
+  ],
+  "filename": "01_social.json"
 }

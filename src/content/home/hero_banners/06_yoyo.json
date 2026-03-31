@@ -2,8 +2,13 @@
   "id": "yoyo",
   "title": "Йо-йо эффект",
   "text": "Жировая ткань сохраняет «память» ожирения, усложняя удержание веса",
-  "source": "The Guardian, 2024",
-  "icon": "⚠️",
+  "source": "The Guardian",
+  "authors": "",
+  "year": "2024",
   "order": 6,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.theguardian.com/society/2024/nov/18/ability-fat-remember-obesity-drives-yo-yo-diet-effect",
+  "citation": "Память жировой ткани и йо-йо эффект // The Guardian. 2024",
+  "delay": 3,
+  "duration": 2
 }

@@ -2,8 +2,11 @@
   "id": "glp1",
   "title": "GLP-1 эффект",
   "text": "Препараты снижают риск сердечно-сосудистых и почечных заболеваний",
-  "source": "Lancet, 2024",
-  "icon": "❤️",
+  "source": "Lancet",
+  "year": "2024",
   "order": 7,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.theguardian.com/science/2024/nov/25/weight-loss-drugs-can-improve-kidney-health-study-finds",
+  "citation": "Влияние GLP-1 на здоровье почек // Lancet. 2024",
+  "badges": ["-20% инфаркт", "SELECT trial"]
 }

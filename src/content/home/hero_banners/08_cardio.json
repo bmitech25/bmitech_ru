@@ -2,8 +2,11 @@
   "id": "cardio",
   "title": "Cardio benefit",
   "text": "Снижение риска инфаркта на 20% независимо от веса",
-  "source": "The Lancet, 2025",
-  "icon": "❤️",
+  "source": "The Lancet",
+  "year": "2025",
   "order": 8,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.theguardian.com/science/2025/oct/22/weight-loss-drug-cuts-heart-attack-risk-no-matter-how-many-kgs-are-shed-study-finds",
+  "citation": "Семаглутид и риск инфаркта (SELECT) // The Lancet. 2025",
+  "badges": ["-20% инфаркт", "независимо от веса"]
 }

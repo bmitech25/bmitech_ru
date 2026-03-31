@@ -3,8 +3,7 @@
     "id": "partners",
     "title": "Партнёры",
     "order": 8,
-    "status": "published",
-    "page": "home"
+    "status": "published"
   },
   "content": {
     "heading": "Наши партнёры",

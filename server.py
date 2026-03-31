@@ -12,30 +12,45 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 
-PORT = 8057
+PORT = 9000
 PROJECT_DIR = Path(__file__).parent
-CONTENT_DIR = PROJECT_DIR / "src/content"
+CONTENT_DIR = PROJECT_DIR / "src" / "content"
 WEB_DIR = PROJECT_DIR / "web"
 
 class CMSHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
+        path = parsed.path
         
-        if self.path == "/admin" or self.path == "/admin/":
-            self.path = "/admin/index.html"
-        elif parsed.path == "/admin/api/blocks":
+        print(f"[DEBUG] GET path: {path}, full: {self.path}")
+        
+        # API routes - handle these first
+        if path == "/admin/api/blocks" or path == "/admin/api/blocks/":
+            print(f"[DEBUG] Matched blocks API")
             self.handle_get_blocks()
             return
-        elif parsed.path.startswith("/admin/api/block/"):
-            block_id = parsed.path.split("/")[-1]
+        elif path.startswith("/admin/api/block/"):
+            print(f"[DEBUG] Matched single block API")
+            block_id = path.split("/")[-1]
             self.handle_get_block(block_id)
             return
-        elif parsed.path == "/admin/api/banners":
+        elif path == "/admin/api/banners" or path == "/admin/api/banners/":
+            print(f"[DEBUG] Matched banners API")
             self.handle_get_banners()
             return
-        elif self.path.startswith("/content/"):
-            self.serve_content(self.path)
+        elif path == "/admin/api/export" or path == "/admin/api/export/":
+            print(f"[DEBUG] Matched export API")
+            self.handle_export()
             return
+        elif path.startswith("/content/"):
+            print(f"[DEBUG] Matched content")
+            self.serve_content(path)
+            return
+        elif path == "/admin" or path == "/admin/":
+            print(f"[DEBUG] Matched admin page")
+            self.path = "/admin/index.html"
+        
+        print(f"[DEBUG] Falling through to static handler")
         return super().do_GET()
     
     def handle_get_banners(self):
@@ -162,14 +177,52 @@ class CMSHandler(http.server.SimpleHTTPRequestHandler):
         else:
             super().do_GET()
     
+    def handle_export(self):
+        """Export src/content to web/content for deployment"""
+        try:
+            import shutil
+            
+            src_content = PROJECT_DIR / "src" / "content"
+            web_content = PROJECT_DIR / "web" / "content"
+            
+            if not src_content.exists():
+                self.send_error(404, "src/content not found")
+                return
+            
+            # Remove old web/content
+            if web_content.exists():
+                shutil.rmtree(web_content)
+            
+            # Copy src/content to web/content
+            shutil.copytree(src_content, web_content)
+            
+            # Count files
+            count = sum(1 for _ in src_content.rglob("*.json"))
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            response = {
+                "success": True, 
+                "message": f"Экспортировано {count} файлов",
+                "from": str(src_content),
+                "to": str(web_content)
+            }
+            self.wfile.write(json.dumps(response, ensure_ascii=False).encode())
+            
+            print(f"✅ Exported {count} files to web/content")
+        except Exception as e:
+            self.send_error(500, str(e))
+    
     def do_POST(self):
         parsed = urlparse(self.path)
+        path = parsed.path
         
-        if parsed.path == "/admin/api/save":
+        if path == "/admin/api/save":
             self.handle_save()
-        elif parsed.path == "/admin/api/upload":
+        elif path == "/admin/api/upload":
             self.handle_upload()
-        elif parsed.path == "/admin/api/deploy":
+        elif path == "/admin/api/deploy":
             self.handle_deploy()
         else:
             self.send_error(404)
@@ -329,21 +382,14 @@ class CMSHandler(http.server.SimpleHTTPRequestHandler):
         self.end_headers()
 
 
-os.chdir(PROJECT_DIR)
-
-WEB_DIR = PROJECT_DIR / "web"
-
 if not WEB_DIR.exists():
     WEB_DIR.mkdir(parents=True)
     
 os.chdir(WEB_DIR)
 
+print(f"CMS Server BMITECH")
+print(f"Preview: http://localhost:{PORT}")
+print(f"Admin: http://localhost:{PORT}/admin")
+
 with socketserver.TCPServer(("", PORT), CMSHandler) as httpd:
-    print(f"""
-╔═══════════════════════════════════════════╗
-║   CMS Server BMITECH                      ║
-║   Preview: http://localhost:{PORT}          ║
-║   Admin:    http://localhost:{PORT}/admin   ║
-╚═══════════════════════════════════════════╝
-    """)
     httpd.serve_forever()

@@ -3,8 +3,7 @@
     "id": "services",
     "title": "Услуги",
     "order": 4,
-    "status": "published",
-    "page": "home"
+    "status": "published"
   },
   "content": {
     "heading": "Наши услуги",
@@ -14,45 +13,24 @@
         "title": "Разработка ПО",
         "description": "Полный цикл разработки программного обеспечения: от идеи до запуска",
         "icon": "code",
-        "features": [
-          "Веб-приложения",
-          "Мобильные приложения",
-          "API интеграции"
-        ],
-        "cta": {
-          "text": "Подробнее",
-          "link": "#contact"
-        }
+        "features": ["Веб-приложения", "Мобильные приложения", "API интеграции"],
+        "cta": { "text": "Подробнее", "link": "#contact" }
       },
       {
         "id": "consulting",
         "title": "IT-консалтинг",
         "description": "Экспертные консультации по цифровой трансформации и оптимизации процессов",
         "icon": "chart",
-        "features": [
-          "Аудит IT-систем",
-          "Архитектура решений",
-          "Техническая экспертиза"
-        ],
-        "cta": {
-          "text": "Подробнее",
-          "link": "#contact"
-        }
+        "features": ["Аудит IT-систем", "Архитектура решений", "Техническая экспертиза"],
+        "cta": { "text": "Подробнее", "link": "#contact" }
       },
       {
         "id": "integration",
         "title": "Интеграции",
         "description": "Связь ваших систем с внешними сервисами и платформами",
         "icon": "link",
-        "features": [
-          "REST API",
-          "Webhook",
-          "CRM интеграции"
-        ],
-        "cta": {
-          "text": "Подробнее",
-          "link": "#contact"
-        }
+        "features": ["REST API", "Webhook", "CRM интеграции"],
+        "cta": { "text": "Подробнее", "link": "#contact" }
       }
     ]
   },

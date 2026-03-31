@@ -9,7 +9,7 @@ import subprocess
 
 PROJECT_DIR = Path(__file__).parent
 DB_PATH = PROJECT_DIR / "cms.db"
-CONTENT_DIR = PROJECT_DIR / "content"
+CONTENT_DIR = PROJECT_DIR / "src" / "content"
 WEB_DIR = PROJECT_DIR / "web"
 
 def init_db():
@@ -98,69 +98,169 @@ def export_to_static(output_dir):
             with open(file_path, 'w', encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
     
-    print(f"✅ Экспортировано в {output_dir}")
+    print(f"OK: Экспортировано в {output_dir}")
 
 class CMSHandler(BaseHTTPRequestHandler):
+    def do_OPTIONS(self):
+        self.send_response(200)
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Access-Control-Allow-Methods', 'GET, POST, OPTIONS')
+        self.send_header('Access-Control-Allow-Headers', 'Content-Type')
+        self.end_headers()
+    
     def do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
         
-        if path == "/" or path == "/index.html":
-            self.serve_file(WEB_DIR / "index.html", "text/html")
-        
+        # API routes first
+        if path == "/admin/api/blocks" or path == "/admin/api/blocks/":
+            self.handle_get_blocks()
+        elif path.startswith("/admin/api/block/"):
+            block_id = path.replace("/admin/api/block/", "")
+            self.handle_get_block(block_id)
+        elif path == "/admin/api/banners" or path == "/admin/api/banners/":
+            self.handle_get_banners()
+        elif path == "/admin/api/export" or path == "/admin/api/export/":
+            self.handle_export()
+        elif path == "/admin" or path == "/admin/":
+            self.serve_file(WEB_DIR / "admin" / "index.html", "text/html")
         elif path.startswith("/content/"):
-            block_id = path.replace("/content/", "").replace(".json", "")
-            block = get_block(block_id)
-            if block:
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                data = json.loads(block['data']) if isinstance(block['data'], str) else block['data']
-                self.wfile.write(json.dumps(data).encode())
-            else:
-                self.send_error(404)
-        
-        elif path == "/api/blocks":
-            blocks = get_all_blocks()
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json')
-            self.end_headers()
-            self.wfile.write(json.dumps(blocks).encode())
-        
-        elif path.startswith("/api/block/"):
-            block_id = path.replace("/api/block/", "")
-            block = get_block(block_id)
-            if block:
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                data = json.loads(block['data']) if isinstance(block['data'], str) else block['data']
-                self.wfile.write(json.dumps(data).encode())
-            else:
-                self.send_error(404)
-        
-        elif path.startswith("/admin"):
-            self.serve_file(PROJECT_DIR / "web" / "admin" / "index.html", "text/html")
-        
+            self.serve_content(path)
+        elif path.startswith("/admin/"):
+            # Serve admin static files
+            file_path = WEB_DIR / path.lstrip("/")
+            self.serve_file(file_path)
+        elif path == "/" or path == "/index.html":
+            self.serve_file(WEB_DIR / "index.html", "text/html")
         elif path.startswith("/assets/") or path.startswith("/styles/") or path.startswith("/js/"):
             file_path = WEB_DIR / path.lstrip("/")
             self.serve_file(file_path)
-        
         else:
             file_path = WEB_DIR / path.lstrip("/")
             self.serve_file(file_path)
     
     def do_POST(self):
         parsed = urlparse(self.path)
+        path = parsed.path
         
-        if parsed.path == "/api/save":
+        print(f"DEBUG POST path: {path}")
+        
+        if path == "/admin/api/save":
             self.handle_save()
-        elif parsed.path == "/api/export":
+        elif path == "/admin/api/export":
             self.handle_export()
-        elif parsed.path == "/api/import":
-            self.handle_import()
+        elif path == "/admin/api/import":
+            print("Calling handle_import_from_files...")
+            self.handle_import_from_files()
+        elif path == "/admin/api/upload":
+            self.handle_upload()
+        elif path == "/admin/api/deploy":
+            self.handle_deploy()
         else:
+            print(f"Unknown POST path: {path}")
             self.send_error(404)
+    
+    def handle_get_blocks(self):
+        try:
+            blocks = get_all_blocks()
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps(blocks, ensure_ascii=False).encode())
+        except Exception as e:
+            self.send_error(500, str(e))
+    
+    def handle_get_block(self, block_id):
+        try:
+            block = get_block(block_id)
+            if block:
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                data = json.loads(block['data']) if isinstance(block['data'], str) else block['data']
+                self.wfile.write(json.dumps({"id": block_id, "data": data}, ensure_ascii=False).encode())
+            else:
+                self.send_error(404, "Block not found")
+        except Exception as e:
+            self.send_error(500, str(e))
+    
+    def handle_get_banners(self):
+        try:
+            banners_dir = CONTENT_DIR / "home" / "hero_banners"
+            banners = []
+            
+            if banners_dir.exists():
+                for file_path in banners_dir.glob("*.json"):
+                    if file_path.name == "manifest.json":
+                        continue
+                    try:
+                        with open(file_path, 'r', encoding='utf-8') as f:
+                            data = json.load(f)
+                            data['filename'] = file_path.name
+                            banners.append(data)
+                    except Exception as e:
+                        print(f"Error loading banner {file_path}: {e}")
+            
+            banners.sort(key=lambda x: x.get('order', 999))
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps(banners, ensure_ascii=False).encode())
+        except Exception as e:
+            self.send_error(500, str(e))
+    
+    def handle_import_from_files(self):
+        """Import all JSON files from src/content into database"""
+        try:
+            blocks_map = {
+                'hero.json': 'hero',
+                'about.json': 'about',
+                'research.json': 'research',
+                'services.json': 'services',
+                'product.json': 'product',
+                'advantages.json': 'advantages',
+                'partners.json': 'partners',
+                'tariffs.json': 'tariffs',
+                'contact.json': 'contact'
+            }
+            
+            imported = []
+            for filename, block_id in blocks_map.items():
+                file_path = CONTENT_DIR / "home" / filename
+                if file_path.exists():
+                    with open(file_path, 'r', encoding='utf-8') as f:
+                        data = json.load(f)
+                    save_block(block_id, data)
+                    imported.append(block_id)
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps({
+                "success": True,
+                "imported": imported,
+                "message": f"Imported {len(imported)} blocks from files"
+            }, ensure_ascii=False).encode())
+        except Exception as e:
+            self.send_error(500, str(e))
+    
+    def serve_content(self, path):
+        try:
+            # path like /content/home/hero.json -> src/content/home/hero.json
+            rel_path = path.replace("/content/", "")
+            file_path = CONTENT_DIR / rel_path
+            
+            if file_path.exists() and file_path.suffix == ".json":
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.end_headers()
+                with open(file_path, 'r', encoding='utf-8') as f:
+                    self.wfile.write(f.read().encode())
+            else:
+                self.send_error(404, f"File not found: {rel_path}")
+        except Exception as e:
+            self.send_error(500, str(e))
     
     def serve_file(self, file_path, content_type=None):
         if not file_path.exists():
@@ -194,23 +294,131 @@ class CMSHandler(BaseHTTPRequestHandler):
         try:
             content_length = int(self.headers['Content-Length'])
             post_data = self.rfile.read(content_length)
-            body = json.loads(post_data.decode('utf-8'))
             
-            block_id = body.get('id')
+            # Try UTF-8 first, then fall back to latin-1
+            try:
+                body = json.loads(post_data.decode('utf-8'))
+            except UnicodeDecodeError:
+                body = json.loads(post_data.decode('latin-1'))
+            
+            block_id = body.get('id', '')
             data = body.get('data')
             
-            if not block_id or not data:
-                self.send_error(400, "Missing id or data")
+            if not data:
+                self.send_error(400, "Missing data")
                 return
             
-            save_block(block_id, data)
+            # Handle banner save
+            if block_id.startswith('banner_'):
+                filename = body.get('filename', '')
+                if not filename:
+                    self.send_error(400, "Filename required for banner")
+                    return
+                file_path = CONTENT_DIR / "home" / "hero_banners" / filename
+            else:
+                # Map block_id to file path
+                blocks_map = {
+                    'hero': 'home/hero.json',
+                    'about': 'home/about.json',
+                    'research': 'home/research.json',
+                    'services': 'home/services.json',
+                    'product': 'home/product.json',
+                    'advantages': 'home/advantages.json',
+                    'partners': 'home/partners.json',
+                    'tariffs': 'home/tariffs.json',
+                    'contact': 'home/contact.json'
+                }
+                rel_path = blocks_map.get(block_id)
+                if not rel_path:
+                    self.send_error(400, f"Unknown block: {block_id}")
+                    return
+                file_path = CONTENT_DIR / rel_path
+            
+            file_path.parent.mkdir(parents=True, exist_ok=True)
+            
+            # Save to file
+            with open(file_path, 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            
+            # Also update database for blocks
+            if not block_id.startswith('banner_'):
+                save_block(block_id, data)
+            
+            print(f"OK: Saved: {file_path}")
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(json.dumps({"success": True}, ensure_ascii=False).encode('utf-8'))
+            
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            self.send_error(500, str(e))
+    
+    def handle_upload(self):
+        try:
+            content_type = self.headers.get('Content-Type', '')
+            if 'multipart/form-data' not in content_type:
+                self.send_error(400, "Expected multipart/form-data")
+                return
+            
+            content_length = int(self.headers['Content-Length'])
+            boundary = content_type.split('boundary=')[-1]
+            
+            post_data = self.rfile.read(content_length)
+            
+            filename = None
+            parts = post_data.split(f'--{boundary}'.encode())
+            for part in parts:
+                if b'Content-Disposition' in part and b'filename=' in part:
+                    filename_start = part.find(b'filename="') + 10
+                    filename_end = part.find(b'"', filename_start)
+                    filename = part[filename_start:filename_end].decode()
+                    
+                    data_start = part.find(b'\r\n\r\n') + 4
+                    data_end = part.rfind(b'\r\n--')
+                    file_data = part[data_start:data_end]
+                    
+                    upload_dir = WEB_DIR / "assets" / "uploads"
+                    upload_dir.mkdir(parents=True, exist_ok=True)
+                    
+                    file_path = upload_dir / filename
+                    with open(file_path, 'wb') as f:
+                        f.write(file_data)
+                    
+                    print(f"OK: Uploaded: {file_path}")
             
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
-            self.wfile.write(json.dumps({"success": True}).encode())
+            self.wfile.write(json.dumps({"success": True, "url": f"/assets/uploads/{filename}"}).encode())
             
-            print(f"✅ Сохранен блок: {block_id}")
+        except Exception as e:
+            self.send_error(500, str(e))
+    
+    def handle_deploy(self):
+        try:
+            content_length = int(self.headers['Content-Length'])
+            post_data = self.rfile.read(content_length)
+            body = json.loads(post_data.decode('utf-8'))
+            
+            target = body.get('target', 'dev')
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            
+            response = {
+                "success": True,
+                "message": f"Deploy to {target} initiated",
+                "url": f"https://{'dev.' if target == 'dev' else ''}bmitech.ru",
+                "note": "Use sh devops.sh for actual deploy"
+            }
+            
+            print(f"> Deploy requested to {target}")
+            
+            self.wfile.write(json.dumps(response).encode())
             
         except Exception as e:
             self.send_error(500, str(e))
@@ -245,9 +453,9 @@ class CMSHandler(BaseHTTPRequestHandler):
                         page = json_file.parent.name
                         data['section']['page'] = page
                         save_block(block_id, data)
-                        print(f"✅ Импортирован: {block_id}")
+                        print(f"OK: Импортирован: {block_id}")
                 except Exception as e:
-                    print(f"⚠️ Ошибка: {e}")
+                    print(f"! Ошибка: {e}")
             
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
@@ -266,7 +474,7 @@ def run_server(port=9000):
     if not DB_PATH.exists():
         init_db()
         if CONTENT_DIR.exists():
-            print("📥 Импорт существующих блоков из content/")
+            print("Importing existing blocks from content/")
             for json_file in CONTENT_DIR.rglob("*.json"):
                 try:
                     with open(json_file, 'r', encoding='utf-8') as f:
@@ -276,14 +484,14 @@ def run_server(port=9000):
                         page = json_file.parent.name
                         data['section']['page'] = page
                         save_block(block_id, data)
-                        print(f"✅ {block_id}")
+                        print(f"  Imported: {block_id}")
                 except:
                     pass
     
     server = HTTPServer(('localhost', port), CMSHandler)
-    print(f"🚀 CMS Server запущен: http://localhost:{port}")
-    print(f"   Админка: http://localhost:{port}/admin")
-    print(f"   API: http://localhost:{port}/api/blocks")
+    print(f"CMS Server started: http://localhost:{port}")
+    print(f"  Admin: http://localhost:{port}/admin")
+    print(f"  API: http://localhost:{port}/admin/api/blocks")
     
     server.serve_forever()
 

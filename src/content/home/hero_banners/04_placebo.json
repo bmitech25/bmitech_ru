@@ -2,8 +2,13 @@
   "id": "placebo",
   "title": "Психология веса",
   "text": "Даже открытое плацебо может снижать вес и аппетит",
-  "source": "Scientific Reports, 2024",
-  "icon": "🧠",
+  "source": "Scientific Reports",
+  "authors": "",
+  "year": "2024",
   "order": 4,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.nature.com/articles/s41598-024-69866-7",
+  "citation": "Эффект плацебо на контроль веса // Scientific Reports. 2024",
+  "delay": 3,
+  "duration": 2
 }

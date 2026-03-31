@@ -2,8 +2,13 @@
   "id": "digital",
   "title": "Digital health",
   "text": "Приложения и социальные сети улучшают питание и активность",
-  "source": "eHealth Study, 2024",
-  "icon": "📱",
+  "source": "JMIR / eHealth study",
+  "authors": "",
+  "year": "2024",
   "order": 11,
-  "status": "published"
+  "status": "published",
+  "url": "https://arxiv.org/abs/2402.07923",
+  "citation": "eHealth и BMI подростков // JMIR. 2024",
+  "delay": 3,
+  "duration": 2
 }

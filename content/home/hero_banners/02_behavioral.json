@@ -1,9 +1,12 @@
 {
   "id": "behavioral",
-  "title": "Behavioral programs",
+  "title": "Поведенческие программы",
   "text": "Многофакторные программы (питание+активность+поведение) дают устойчивый результат",
-  "source": "NCBI, 2025",
-  "icon": "🧠",
+  "source": "NCBI",
+  "year": "2025",
   "order": 2,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK619591/",
+  "citation": "Поведенческие программы при ожирении // NCBI. 2025",
+  "badges": ["-5-10% веса", "6-12 мес"]
 }

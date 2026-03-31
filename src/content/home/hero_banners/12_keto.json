@@ -2,8 +2,14 @@
   "id": "keto",
   "title": "Диеты",
   "text": "Кето диета показала наибольшее снижение веса среди популярных стратегий",
-  "source": "Meta-analysis, 2024",
-  "icon": "🥗",
+  "source": "Meta-analysis",
+  "authors": "",
+  "year": "2024",
   "order": 12,
-  "status": "published"
+  "status": "disabled",
+  "url": "https://www.reddit.com/r/ketoscience/comments/1gdf5vc",
+  "citation": "Сравнение диет: мета-анализ // Meta-analysis. 2024",
+  "delay": 3,
+  "duration": 2,
+  "filename": "12_keto.json"
 }

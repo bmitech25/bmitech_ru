@@ -54,10 +54,9 @@
             </a>
           </nav>
         </div>
-        <div class="header-actions">
-          <a href="/" target="_blank" class="btn btn-secondary">👁️ Preview</a>
-          <button id="save-btn" class="btn btn-primary" disabled>💾 Сохранить</button>
-        </div>
+          <div class="header-actions">
+            <button id="save-btn" class="btn btn-primary" onclick="window.cms.saveAllChanges()">💾 Сохранить (0)</button>
+          </div>
       </header>
 
       <div class="admin-view" id="blocks-view">
@@ -85,11 +84,22 @@
           <tbody>
             <tr>
               <td class="blocks-sidebar">
+                <div class="blocks-header">
+                  <span class="blocks-title">Список блоков</span>
+                  <button class="btn btn-secondary btn-sm" onclick="window.cms.addNewBlock()">+ Добавить</button>
+                </div>
                 <div class="blocks-list" id="blocks-list"></div>
               </td>
               <td class="editor-panel" id="editor-panel">
                 <div class="editor-empty">
                   <p>Выберите блок для редактирования</p>
+                </div>
+                <div class="badges-editor hidden" id="block-badges-editor">
+                  <div class="badges-editor-header">
+                    <span class="badges-editor-title">🏷️ Бейджи (статистика)</span>
+                    <button class="btn btn-secondary btn-sm" onclick="window.cms.addBlockBadge()">+ Добавить</button>
+                  </div>
+                  <div class="badges-list" id="block-badges-list"></div>
                 </div>
               </td>
               <td class="preview-panel" id="preview-panel">
@@ -115,7 +125,7 @@
         <table class="crud-table" id="banners-table">
           <thead>
             <tr>
-              <th style="width: 300px">
+              <th style="width: 400px">
                 <div class="th-content">
                   <span>🎯 Баннеры Hero</span>
                   <button class="btn btn-primary btn-sm" id="add-banner-btn">+ Добавить</button>
@@ -125,6 +135,7 @@
               <th>
                 <div class="th-content">
                   <span>JSON редактор</span>
+                  <span class="editor-hint">delay: задержка (сек) | duration: скорость анимации (сек)</span>
                 </div>
                 <div class="resizer"></div>
               </th>
@@ -149,7 +160,7 @@
                     <span class="block-id" id="banner-file-name"></span>
                     <select class="status-select" id="banner-status-select" onchange="window.cms.changeBannerStatus(this.value)">
                       <option value="published">Опубликовано</option>
-                      <option value="hide">Скрыто</option>
+                      <option value="disabled">Скрыто</option>
                     </select>
                   </div>
                   <div class="editor-actions">
@@ -159,6 +170,15 @@
                   </div>
                 </div>
                 <textarea class="panel-editor" id="banner-editor" disabled placeholder="Выберите баннер для редактирования..."></textarea>
+                <div class="badges-editor" id="badges-editor">
+                  <div class="badges-editor-header">
+                    <span class="badges-editor-title">🏷️ Бейджи (статистика)</span>
+                    <button class="btn btn-secondary btn-sm" id="add-badge-btn" onclick="window.cms.addBadge()">+ Добавить</button>
+                  </div>
+                  <div class="badges-list" id="badges-list">
+                    <!-- Badges loaded dynamically -->
+                  </div>
+                </div>
               </td>
               <td class="preview-panel" id="banner-preview-panel">
                 <div class="preview-header">
@@ -174,14 +194,24 @@
       </div>
 
       <div class="admin-view hidden" id="files-view">
-        <div class="upload-zone" id="upload-zone">
-          <div class="upload-icon">📂</div>
-          <p>Перетащите файлы сюда или</p>
-          <input type="file" id="file-input" multiple accept="image/*,.svg,.png,.jpg,.jpeg,.webp">
-          <button class="btn btn-secondary">Выбрать файлы</button>
+        <div class="files-section">
+          <h3>📁 Файлы и медиа</h3>
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-icon">⬆️</div>
+            <p>Перетащите файлы сюда или</p>
+            <input type="file" id="file-input" multiple accept="image/*,.svg,.png,.jpg,.jpeg,.webp">
+            <button class="btn btn-secondary">Выбрать файлы</button>
+          </div>
+          <div class="files-grid" id="files-list"></div>
         </div>
-        <div class="files-grid" id="files-list">
-          <!-- Файлы загружаются динамически -->
+        
+        <div class="icons-section">
+          <div class="icons-header">
+            <h3>🎨 Библиотека иконок</h3>
+            <button class="btn btn-primary btn-sm" onclick="window.cms.addIcon()">+ Добавить иконку</button>
+          </div>
+          <p class="icons-hint">Кликните на иконку чтобы скопировать SVG код</p>
+          <div class="icons-grid" id="icons-grid"></div>
         </div>
       </div>
 

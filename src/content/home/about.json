@@ -3,8 +3,7 @@
     "id": "about",
     "title": "О компании",
     "order": 2,
-    "status": "published",
-    "page": "home"
+    "status": "published"
   },
   "content": {
     "heading": "О компании BMITECH",
@@ -16,21 +15,9 @@
       "Ответственность"
     ],
     "stats": [
-      {
-        "value": "30+",
-        "label": "Лет опыта разработки",
-        "icon": "code"
-      },
-      {
-        "value": "Стартап",
-        "label": "Проект ФСИ",
-        "icon": "rocket"
-      },
-      {
-        "value": "2025",
-        "label": "Год основания",
-        "icon": "calendar"
-      }
+      { "value": "30+", "label": "Лет опыта разработки", "icon": "code" },
+      { "value": "Стартап", "label": "Проект ФСИ", "icon": "rocket" },
+      { "value": "2025", "label": "Год основания", "icon": "calendar" }
     ]
   },
   "seo": {

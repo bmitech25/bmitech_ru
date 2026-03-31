@@ -2,8 +2,13 @@
   "id": "childhood",
   "title": "Детское ожирение",
   "text": "Поведенческие вмешательства снижают BMI у детей через 12 месяцев",
-  "source": "Obesity Reviews, 2026",
-  "icon": "👶",
+  "source": "Obesity Reviews",
+  "authors": "",
+  "year": "2026",
   "order": 5,
-  "status": "published"
+  "status": "published",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/41804284/",
+  "citation": "Поведенческие интервенции у детей // Obesity Reviews. 2026",
+  "delay": 3,
+  "duration": 2
 }

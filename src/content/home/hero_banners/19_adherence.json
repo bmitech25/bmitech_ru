@@ -2,8 +2,13 @@
   "id": "adherence",
   "title": "Adherence",
   "text": "Соблюдение терапии критично влияет на снижение веса",
-  "source": "STEP trial, 2024",
-  "icon": "📉",
+  "source": "STEP trial analysis",
+  "authors": "",
+  "year": "2024",
   "order": 19,
-  "status": "published"
+  "status": "published",
+  "url": "https://arxiv.org/abs/2407.02902",
+  "citation": "Приверженность терапии при ожирении // STEP trial. 2024",
+  "delay": 3,
+  "duration": 2
 }

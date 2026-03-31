@@ -1,0 +1,24 @@
+{
+  "banners": [
+    "01_social.json",
+    "02_behavioral.json",
+    "03_pharma.json",
+    "04_placebo.json",
+    "05_childhood.json",
+    "06_yoyo.json",
+    "07_glp1.json",
+    "08_cardio.json",
+    "09_ai.json",
+    "10_nudge.json",
+    "11_digital.json",
+    "12_keto.json",
+    "13_fasting.json",
+    "14_lowcarb.json",
+    "15_treatment.json",
+    "16_market.json",
+    "17_epidemic.json",
+    "18_sustainable.json",
+    "19_adherence.json",
+    "20_observer.json"
+  ]
+}

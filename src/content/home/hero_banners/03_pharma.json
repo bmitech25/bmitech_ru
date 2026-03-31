@@ -2,8 +2,11 @@
   "id": "pharma",
   "title": "Фармакотерапия",
   "text": "Современные препараты показывают значительное снижение веса в RCT",
-  "source": "The Lancet, 2024",
-  "icon": "💊",
+  "source": "The Lancet",
+  "year": "2024",
   "order": 3,
-  "status": "published"
+  "status": "published",
+  "url": "https://www.sciencedirect.com/science/article/pii/S0140673624003519",
+  "citation": "Метанализ препаратов для снижения веса // The Lancet. 2024",
+  "badges": ["-15% массы тела", "RCT"]
 }

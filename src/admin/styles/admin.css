@@ -24,7 +24,8 @@
   color: var(--accent-green);
 }
 
-.status-badge.hide {
+.status-badge.hide,
+.status-badge.disabled {
   background: rgba(248, 81, 73, 0.2);
   color: var(--accent-red);
 }
@@ -106,8 +107,13 @@
 
 .admin-content {
   flex: 1;
-  padding: 30px;
-  overflow-y: auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .admin-header {
@@ -187,6 +193,11 @@
 .btn-sm {
   padding: 4px 8px;
   font-size: 12px;
+}
+
+.btn-xs {
+  padding: 2px 6px;
+  font-size: 10px;
 }
 
 .btn-sm.icon-only {
@@ -312,6 +323,24 @@
   height: 100%;
   width: 100%;
   display: block;
+}
+
+.blocks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background: var(--bg-secondary);
+  z-index: 1;
+}
+
+.blocks-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .blocks-list {
@@ -501,6 +530,23 @@
   height: calc(100vh - 140px);
 }
 
+#banners-table th:first-child,
+#banners-table td.blocks-sidebar {
+  width: 400px;
+  min-width: 400px;
+  max-width: 400px;
+}
+
+#banners-list {
+  height: 100%;
+  overflow-y: auto;
+}
+
+#banners-table th:first-child {
+  width: 400px;
+  min-width: 200px;
+}
+
 #banners-table td {
   vertical-align: top;
   padding: 0;
@@ -570,4 +616,286 @@
 
 .btn-danger:hover {
   opacity: 0.9;
+}
+
+.editor-hint {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-weight: normal;
+  margin-left: auto;
+}
+
+/* Badges Editor */
+.badges-editor {
+  border-top: 1px solid var(--border-color);
+  padding: 12px 16px;
+  background: var(--bg-tertiary);
+}
+
+.badges-editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.badges-editor-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.badges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.badge-item input {
+  flex: 1;
+  padding: 6px 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-primary);
+  font-size: 12px;
+}
+
+.badge-item input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.badge-item input::placeholder {
+  color: var(--text-secondary);
+}
+
+.badge-item .badge-value-input {
+  width: 100px;
+  flex: none;
+  font-weight: 600;
+  color: var(--accent-blue);
+}
+
+.badge-item .badge-label-input {
+  flex: 1;
+}
+
+.badge-item .btn-remove-badge {
+  padding: 4px 8px;
+  background: transparent;
+  border: 1px solid var(--accent-red);
+  color: var(--accent-red);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.badge-item .btn-remove-badge:hover {
+  background: var(--accent-red);
+  color: white;
+}
+
+.badges-empty {
+  text-align: center;
+  padding: 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+/* Files & Icons Section */
+.files-section {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.icons-section {
+  padding: 24px;
+}
+
+.icons-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.icons-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.icons-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.icons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.icon-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.icon-card:hover {
+  border-color: var(--accent-blue);
+  background: var(--bg-tertiary);
+  transform: translateY(-2px);
+}
+
+.icon-card svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  color: var(--accent-blue);
+}
+
+.icon-card .icon-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  word-break: break-all;
+}
+
+.icon-card .icon-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.icon-card:hover .icon-actions {
+  opacity: 1;
+}
+
+/* Icon Editor Modal */
+.icon-editor-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.icon-editor-content {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  width: 600px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.icon-editor-content h3 {
+  margin: 0 0 20px 0;
+}
+
+.icon-preview-box {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+}
+
+.icon-preview-box svg {
+  width: 60px;
+  height: 60px;
+  color: var(--accent-blue);
+}
+
+.icon-editor-content .form-group {
+  margin-bottom: 16px;
+}
+
+.icon-editor-content .form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+.icon-editor-content .form-group input,
+.icon-editor-content .form-group textarea {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.icon-editor-content .form-group textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.icon-editor-content .form-group input:focus,
+.icon-editor-content .form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.icon-editor-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: var(--accent-green);
+  color: white;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 2000;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
 }

@@ -3,8 +3,7 @@
     "id": "research",
     "title": "Исследования",
     "order": 3,
-    "status": "published",
-    "page": "home"
+    "status": "published"
   },
   "content": {
     "heading": "Научная база",
@@ -25,14 +24,8 @@
         "title": "Рекомендации WHO и Минздрава",
         "content": "Всемирная организация здравоохранения и Министерство здравоохранения РФ рекомендуют комплексный подход к снижению веса, включающий изменение образа жизни, питания и физической активности.",
         "links": [
-          {
-            "text": "Рекомендации ВОЗ по питанию",
-            "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
-          },
-          {
-            "text": "Клинические рекомендации Минздрава РФ",
-            "url": "https://cr.minzdrav.gov.ru/"
-          }
+          { "text": "Рекомендации ВОЗ по питанию", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+          { "text": "Клинические рекомендации Минздрава РФ", "url": "https://cr.minzdrav.gov.ru/" }
         ]
       },
       {

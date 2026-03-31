@@ -3,50 +3,24 @@
     "id": "contact",
     "title": "Контакты",
     "order": 10,
-    "status": "published",
-    "page": "home"
+    "status": "published"
   },
   "content": {
     "heading": "Свяжитесь с нами",
     "subtitle": "Готовы ответить на ваши вопросы",
     "info": {
       "email": "info@bmitech.ru",
-      "phone": "+7 (980) 171-70-80",
+      "phone": "+7 (980) 1717080",
       "address": "г. Москва, ул Кржижановского, д. 29 к. 5",
       "workHours": "Пн-Пт: 10:00-19:00"
     },
     "form": {
       "title": "Отправить сообщение",
       "fields": [
-        {
-          "name": "name",
-          "type": "text",
-          "label": "Имя",
-          "required": true,
-          "placeholder": "Ваше имя"
-        },
-        {
-          "name": "email",
-          "type": "email",
-          "label": "Email",
-          "required": true,
-          "placeholder": "example@mail.ru"
-        },
-        {
-          "name": "phone",
-          "type": "tel",
-          "label": "Телефон",
-          "required": false,
-          "placeholder": "+7 (999) 123-45-67"
-        },
-        {
-          "name": "message",
-          "type": "textarea",
-          "label": "Сообщение",
-          "required": true,
-          "placeholder": "Ваше сообщение...",
-          "rows": 5
-        }
+        { "name": "name", "type": "text", "label": "Имя", "required": true, "placeholder": "Ваше имя" },
+        { "name": "email", "type": "email", "label": "Email", "required": true, "placeholder": "example@mail.ru" },
+        { "name": "phone", "type": "tel", "label": "Телефон", "required": false, "placeholder": "+7 (999) 123-45-67" },
+        { "name": "message", "type": "textarea", "label": "Сообщение", "required": true, "placeholder": "Ваше сообщение...", "rows": 5 }
       ],
       "submit": {
         "text": "Отправить",

@@ -1,8 +1,268 @@
 /**
- * BMITECH Website - Main JavaScript
- * Version: 0.2.0
- * Handles: Content loading, Theme switching, Interactions
+ * NutriChat App - Main JS
+ * Основной файл приложения
  */
+
+// SVG Icon Library with animations
+const SvgIcons = {
+  code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-code">
+    <polyline points="16 18 22 12 16 6"></polyline>
+    <polyline points="8 6 2 12 8 18"></polyline>
+    <animate attributeName="stroke-dashoffset" from="44" to="0" dur="2s" repeatCount="indefinite"/>
+  </svg>`,
+  
+  rocket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-rocket">
+    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+    <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -2; 0 0" dur="2s" repeatCount="indefinite"/>
+  </svg>`,
+  
+  calendar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-calendar">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+    <line x1="16" y1="2" x2="16" y2="6"></line>
+    <line x1="8" y1="2" x2="8" y2="6"></line>
+    <line x1="3" y1="10" x2="21" y2="10"></line>
+    <circle cx="12" cy="15" r="1.5" fill="currentColor">
+      <animate attributeName="r" values="1.5;2;1.5" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+  
+  utensils: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-icon svg-icon-utensils">
+    <!-- Page/Document -->
+    <rect x="4" y="2" width="16" height="20" rx="2"/>
+    
+    <!-- Header line -->
+    <rect x="6" y="4" width="12" height="1.5" rx="0.5" fill="currentColor" opacity="0.3"/>
+    
+    <!-- Animated numbers row 1 -->
+    <text x="7" y="9" font-family="monospace" font-size="4" fill="currentColor" font-weight="bold">
+      42
+      <animate attributeName="opacity" values="1;0.3;1" dur="4s" repeatCount="indefinite"/>
+    </text>
+    <text x="13" y="9" font-family="monospace" font-size="4" fill="currentColor" font-weight="bold">
+      87
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="4s" repeatCount="indefinite"/>
+    </text>
+    
+    <!-- Animated numbers row 2 -->
+    <text x="7" y="13" font-family="monospace" font-size="4" fill="currentColor" font-weight="bold">
+      <animate attributeName="textContent" values="15;23;31;15" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.5;1;0.5;1" dur="6s" repeatCount="indefinite"/>
+    </text>
+    <text x="13" y="13" font-family="monospace" font-size="4" fill="currentColor" font-weight="bold">
+      <animate attributeName="textContent" values="7;9;12;7" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.5;1;0.5" dur="5s" repeatCount="indefinite"/>
+    </text>
+    
+    <!-- Animated numbers row 3 -->
+    <text x="7" y="17" font-family="monospace" font-size="4" fill="currentColor" font-weight="bold">
+      <animate attributeName="textContent" values="3;5;8;3" dur="3s" repeatCount="indefinite"/>
+    </text>
+    
+    <!-- Progress bar -->
+    <rect x="7" y="19" width="10" height="2" rx="1" fill="none" stroke="currentColor" stroke-width="0.5"/>
+    <rect x="7" y="19" rx="1" fill="currentColor">
+      <animate attributeName="width" values="0;10;0" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    
+    <!-- Corner fold -->
+    <path d="M16 2v4h4" fill="none" stroke-width="1"/>
+    <path d="M16 2l4 4" fill="none" stroke-width="1"/>
+    
+    <!-- Glow effect -->
+    <rect x="4" y="2" width="16" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="0.3">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </rect>
+  </svg>`,
+  
+  brain: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-brain">
+    <!-- Radar circles -->
+    <circle cx="12" cy="12" r="10" stroke-dasharray="2 2"/>
+    <circle cx="12" cy="12" r="6"/>
+    <circle cx="12" cy="12" r="2" fill="currentColor"/>
+    <!-- Neural nodes -->
+    <circle cx="12" cy="5" r="1.5" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="18" cy="9" r="1.5" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+    <circle cx="18" cy="15" r="1.5" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+    </circle>
+    <circle cx="12" cy="19" r="1.5" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="0.9s"/>
+    </circle>
+    <circle cx="6" cy="15" r="1.5" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="1.2s"/>
+    </circle>
+    <circle cx="6" cy="9" r="1.5" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+    </circle>
+    <!-- Radar sweep line -->
+    <line x1="12" y1="12" x2="12" y2="2" stroke-width="2">
+      <animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="3s" repeatCount="indefinite"/>
+    </line>
+    <!-- Pulse effect on center -->
+    <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1">
+      <animate attributeName="r" values="3;10;3" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+  
+  target: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-target">
+    <circle cx="12" cy="12" r="10"/>
+    <circle cx="12" cy="12" r="6"/>
+    <circle cx="12" cy="12" r="2"/>
+    <circle cx="12" cy="12" r="8" stroke-dasharray="4 4">
+      <animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+  
+  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-book">
+    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    <path d="M8 7h8"/>
+    <path d="M8 11h6"/>
+    <animate attributeName="opacity" values="1;0.8;1" dur="3s" repeatCount="indefinite"/>
+  </svg>`,
+  
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-icon svg-icon-users">
+    <!-- Center hub -->
+    <circle cx="12" cy="12" r="1.5" fill="currentColor" opacity="0.5"/>
+    
+    <!-- 5 heads as circles arranged in pentagon -->
+    <circle cx="12" cy="3" r="2" fill="currentColor" opacity="0.8"/>
+    <circle cx="20.5" cy="8.5" r="2" fill="currentColor" opacity="0.8"/>
+    <circle cx="17.5" cy="18.5" r="2" fill="currentColor" opacity="0.8"/>
+    <circle cx="6.5" cy="18.5" r="2" fill="currentColor" opacity="0.8"/>
+    <circle cx="3.5" cy="8.5" r="2" fill="currentColor" opacity="0.8"/>
+    
+    <!-- Dotted lines connecting heads (pentagon) -->
+    <line x1="12" y1="3" x2="20.5" y2="8.5" stroke-dasharray="1 2" stroke-width="0.8"/>
+    <line x1="20.5" y1="8.5" x2="17.5" y2="18.5" stroke-dasharray="1 2" stroke-width="0.8"/>
+    <line x1="17.5" y1="18.5" x2="6.5" y2="18.5" stroke-dasharray="1 2" stroke-width="0.8"/>
+    <line x1="6.5" y1="18.5" x2="3.5" y2="8.5" stroke-dasharray="1 2" stroke-width="0.8"/>
+    <line x1="3.5" y1="8.5" x2="12" y2="3" stroke-dasharray="1 2" stroke-width="0.8"/>
+    
+    <!-- Lines to center -->
+    <line x1="12" y1="4.5" x2="12" y2="11" stroke-dasharray="1 1.5" stroke-width="0.5" opacity="0.4"/>
+    <line x1="19" y1="9" x2="13" y2="11.5" stroke-dasharray="1 1.5" stroke-width="0.5" opacity="0.4"/>
+    <line x1="16.5" y1="17" x2="12.5" y2="12.5" stroke-dasharray="1 1.5" stroke-width="0.5" opacity="0.4"/>
+    <line x1="8.5" y1="17" x2="11.5" y2="12.5" stroke-dasharray="1 1.5" stroke-width="0.5" opacity="0.4"/>
+    <line x1="5" y1="9" x2="11" y2="11.5" stroke-dasharray="1 1.5" stroke-width="0.5" opacity="0.4"/>
+    
+    <!-- Flying dots between heads (messages) -->
+    <!-- 1->2 -->
+    <circle r="0.8" fill="currentColor">
+      <animateMotion dur="1.5s" repeatCount="indefinite" path="M12,3 L20.5,8.5"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <!-- 2->3 -->
+    <circle r="0.8" fill="currentColor">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.3s" path="M20.5,8.5 L17.5,18.5"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+    <!-- 3->4 -->
+    <circle r="0.8" fill="currentColor">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.6s" path="M17.5,18.5 L6.5,18.5"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite" begin="0.6s"/>
+    </circle>
+    <!-- 4->5 -->
+    <circle r="0.8" fill="currentColor">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="0.9s" path="M6.5,18.5 L3.5,8.5"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite" begin="0.9s"/>
+    </circle>
+    <!-- 5->1 -->
+    <circle r="0.8" fill="currentColor">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.2s" path="M3.5,8.5 L12,3"/>
+      <animate attributeName="opacity" values="0;1;1;0" dur="1.5s" repeatCount="indefinite" begin="1.2s"/>
+    </circle>
+    
+    <!-- Pulse rings on heads -->
+    <circle cx="12" cy="3" r="2" fill="none" stroke="currentColor" stroke-width="0.5">
+      <animate attributeName="r" values="2;3.5;2" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="20.5" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="0.5">
+      <animate attributeName="r" values="2;3.5;2" dur="2s" repeatCount="indefinite" begin="0.4s"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite" begin="0.4s"/>
+    </circle>
+    <circle cx="17.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="0.5">
+      <animate attributeName="r" values="2;3.5;2" dur="2s" repeatCount="indefinite" begin="0.8s"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite" begin="0.8s"/>
+    </circle>
+    <circle cx="6.5" cy="18.5" r="2" fill="none" stroke="currentColor" stroke-width="0.5">
+      <animate attributeName="r" values="2;3.5;2" dur="2s" repeatCount="indefinite" begin="1.2s"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite" begin="1.2s"/>
+    </circle>
+    <circle cx="3.5" cy="8.5" r="2" fill="none" stroke="currentColor" stroke-width="0.5">
+      <animate attributeName="r" values="2;3.5;2" dur="2s" repeatCount="indefinite" begin="1.6s"/>
+      <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite" begin="1.6s"/>
+    </circle>
+  </svg>`,
+  
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-chart">
+    <line x1="18" y1="20" x2="18" y2="10"/>
+    <line x1="12" y1="20" x2="12" y2="4"/>
+    <line x1="6" y1="20" x2="6" y2="14"/>
+    <circle cx="18" cy="7" r="2" fill="currentColor">
+      <animate attributeName="cy" values="7;5;7" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+  
+  link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+    <circle cx="12" cy="12" r="1" fill="currentColor">
+      <animate attributeName="r" values="1;1.5;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+  
+  network: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-network">
+    <circle cx="12" cy="5" r="2"/>
+    <circle cx="5" cy="19" r="2"/>
+    <circle cx="19" cy="19" r="2"/>
+    <line x1="12" y1="7" x2="5" y2="17"/>
+    <line x1="12" y1="7" x2="19" y2="17"/>
+    <line x1="5" y1="19" x2="19" y2="19"/>
+    <circle cx="12" cy="5" r="1" fill="currentColor">
+      <animate attributeName="r" values="1;1.5;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+  
+  radar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-radar">
+    <circle cx="12" cy="12" r="10"/>
+    <circle cx="12" cy="12" r="6"/>
+    <circle cx="12" cy="12" r="2"/>
+    <line x1="12" y1="12" x2="12" y2="2">
+      <animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="4s" repeatCount="indefinite"/>
+    </line>
+  </svg>`,
+  
+  wave: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-wave">
+    <path d="M2 12h2l2-6 3 12 3-8 2 4h7"/>
+    <animate attributeName="d" 
+      values="M2 12h2l2-6 3 12 3-8 2 4h7;M2 12h2l2-6 3 12 3-8 2 4h7;M2 12h2l2-6 3 12 3-8 2 4h7" 
+      dur="2s" repeatCount="indefinite"/>
+  </svg>`
+};
+
+// Function to get SVG icon by name
+function getSvgIcon(name, size = 24) {
+  const icon = SvgIcons[name] || SvgIcons['network'];
+  return icon.replace('class="svg-icon', `class="svg-icon" style="width:${size}px;height:${size}px"`);
+}
+
+// Function to create animated SVG element
+function createAnimatedIcon(name, size = 24) {
+  const div = document.createElement('div');
+  div.className = 'svg-icon-wrapper';
+  div.innerHTML = getSvgIcon(name, size);
+  return div;
+}
 
 // ============================================
 // CONFIG
@@ -128,6 +388,18 @@ class ContentRenderer {
     this.setText('[data-content="hero-title"]', content.title);
     this.setText('[data-content="hero-subtitle"]', content.subtitle);
     
+    // Render badges
+    const badgesContainer = document.getElementById('heroBadges');
+    if (badgesContainer && content.badges && content.badges.length > 0) {
+      badgesContainer.innerHTML = content.badges.map(badge => `
+        <div class="hero-badge" data-el-id="hero-badge">
+          <span class="hero-badge-value">${badge.value}</span>
+          <span class="hero-badge-label">${badge.label}</span>
+        </div>
+      `).join('');
+      badgesContainer.style.display = 'flex';
+    }
+    
     const ctaPrimary = document.querySelector('[data-content="hero-cta-primary"]');
     const ctaSecondary = document.querySelector('[data-content="hero-cta-secondary"]');
     
@@ -142,80 +414,182 @@ class ContentRenderer {
     }
   }
 
-  // Render Hero Banners
+  // Render Hero Banners - Drum Carousel (Static JSON version)
   async renderBanners() {
     try {
-      const response = await fetch(this.loader.basePath + 'home/hero_banners/');
-      if (!response.ok) return;
+      // Load manifest to get list of banner files
+      const manifest = await this.loader.load('home/hero_banners/manifest.json');
+      if (!manifest || !manifest.banners) return;
       
-      const html = await response.text();
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html, 'text/html');
-      const links = doc.querySelectorAll('a[href$=".json"]');
+      // Load all banner files
+      const bannerPromises = manifest.banners.map(filename => 
+        this.loader.load(`home/hero_banners/${filename}`)
+      );
+      const allBanners = await Promise.all(bannerPromises);
       
-      const banners = [];
-      for (const link of links) {
-        const filename = link.getAttribute('href');
-        const banner = await this.loader.load('home/hero_banners/' + filename);
-        if (banner && banner.status === 'published') {
-          banners.push(banner);
-        }
-      }
+      // Filter valid banners with published status
+      const banners = allBanners
+        .filter(b => b && b.status === 'published')
+        .sort((a, b) => (a.order || 0) - (b.order || 0));
       
       if (banners.length === 0) return;
       
-      banners.sort((a, b) => a.order - b.order);
+      this.bannersData = banners;
+      this.currentBannerIndex = 0;
       
-      const track = document.getElementById('bannersTrack');
-      const nav = document.querySelector('.banners-nav');
+      // Get settings from first banner
+      const bannerDuration = banners[0]?.duration || 2;
+      const bannerDelay = (banners[0]?.delay || 3) * 1000;
       
-      if (track) {
-        track.innerHTML = banners.map((banner, index) => `
-          <div class="banner-slide ${index === 0 ? 'active' : ''}" data-index="${index}">
-            <div class="banner-icon">${banner.icon}</div>
-            <div class="banner-title">${banner.title}</div>
-            <div class="banner-text">${banner.text}</div>
-            <div class="banner-source">${banner.source}</div>
-          </div>
-        `).join('');
-      }
+      // Set CSS variable for animation duration
+      document.querySelector('.hero-banners')?.style.setProperty('--banner-duration', bannerDuration + 's');
       
-      if (nav) {
-        nav.innerHTML = banners.map((_, index) => `
-          <button class="banner-dot ${index === 0 ? 'active' : ''}" data-index="${index}" data-el-id="banner-dot-${index}"></button>
+      const drum = document.getElementById('bannersDrum');
+      
+      if (drum) {
+        // Store references
+        this.drumElement = drum;
+        this.drumBanners = banners;
+        this.bannerPaused = false;
+        
+        // Render all items once
+        drum.innerHTML = banners.map((banner, index) => `
+          <div class="drum-item" data-index="${index}">${banner.title}</div>
         `).join('');
         
-        nav.addEventListener('click', (e) => {
-          if (e.target.classList.contains('banner-dot')) {
-            const index = parseInt(e.target.dataset.index);
-            this.showBanner(index, banners.length);
+        // Position drum
+        this.drumOffset = 0;
+        this.updateDrumVisuals();
+        
+        // Click handlers for items
+        drum.addEventListener('click', (e) => {
+          const item = e.target.closest('.drum-item');
+          if (item) {
+            const index = parseInt(item.dataset.index);
+            this.currentBannerIndex = index;
+            this.updateDrumVisuals();
+            this.showBannerContent(this.currentBannerIndex);
           }
         });
+        
+        // Pause/resume on click container
+        const container = document.querySelector('.banners-drum-container');
+        container?.addEventListener('click', (e) => {
+          if (!e.target.closest('.drum-item')) {
+            this.bannerPaused = !this.bannerPaused;
+            container.classList.toggle('paused', this.bannerPaused);
+          }
+        });
+        
+        // Mouse wheel scroll
+        container?.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          const direction = e.deltaY > 0 ? 1 : -1;
+          this.currentBannerIndex = (this.currentBannerIndex + direction + banners.length) % banners.length;
+          this.updateDrumVisuals();
+          this.showBannerContent(this.currentBannerIndex);
+        }, { passive: false });
       }
       
-      // Auto-rotate banners
-      let currentIndex = 0;
+      // Show first banner content
+      this.showBannerContent(0);
+      
+      // Auto-rotate drum with pause support
       setInterval(() => {
-        currentIndex = (currentIndex + 1) % banners.length;
-        this.showBanner(currentIndex, banners.length);
-      }, 5000);
+        if (!this.bannerPaused) {
+          this.currentBannerIndex = (this.currentBannerIndex + 1) % banners.length;
+          this.updateDrumVisuals();
+        }
+      }, bannerDelay);
       
     } catch (e) {
       console.log('Banners not loaded:', e.message);
     }
   }
   
-  showBanner(index, total) {
-    const slides = document.querySelectorAll('.banner-slide');
-    const dots = document.querySelectorAll('.banner-dot');
+  updateDrumVisuals() {
+    if (!this.drumElement || !this.drumBanners) return;
     
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === index);
+    const items = this.drumElement.querySelectorAll('.drum-item');
+    const itemHeight = 28;
+    const containerHeight = 160;
+    const centerOffset = (containerHeight / 2) - (itemHeight / 2);
+    
+    // Calculate smooth offset - add padding to center the items properly
+    const offset = centerOffset - (this.currentBannerIndex * itemHeight);
+    
+    // Apply transform for smooth movement
+    this.drumElement.style.transform = `translateY(${offset}px)`;
+    
+    // Update active state with smooth transition
+    items.forEach((item, i) => {
+      const isActive = i === this.currentBannerIndex;
+      item.classList.toggle('active', isActive);
+      
+      // Calculate distance from center for opacity gradient
+      const distance = Math.abs(i - this.currentBannerIndex);
+      const opacity = isActive ? 1 : Math.max(0.2, 1 - (distance * 0.15));
+      
+      item.style.opacity = opacity.toString();
+      item.style.color = isActive ? 'var(--accent)' : 'var(--text-muted)';
+      item.style.zIndex = isActive ? '10' : '1';
     });
     
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === index);
-    });
+    this.showBannerContent(this.currentBannerIndex);
+  }
+
+  updateDrum() {
+    this.updateDrumVisuals();
+  }
+  
+  showBannerContent(index) {
+    const banner = this.bannersData[index];
+    if (!banner) return;
+    
+    const contentEl = document.getElementById('bannerContentInner');
+    if (!contentEl) return;
+    
+    // Start fade out
+    contentEl.classList.remove('fade-in');
+    contentEl.classList.add('fade-out');
+    
+    // After fade out completes, update content and fade in
+    setTimeout(() => {
+      const titleEl = document.getElementById('bannerDetailTitle');
+      const textEl = document.getElementById('bannerDetailText');
+      const sourceEl = document.getElementById('bannerDetailSource');
+      const linkEl = document.getElementById('bannerDetailLink');
+      const badgesEl = document.getElementById('bannerDetailBadges');
+      
+      if (titleEl) titleEl.textContent = banner.title;
+      if (textEl) textEl.textContent = banner.text;
+      if (sourceEl) sourceEl.textContent = banner.citation || banner.source;
+      
+      // Render badges if present
+      if (badgesEl) {
+        if (banner.badges && banner.badges.length > 0) {
+          badgesEl.innerHTML = banner.badges.map(badge => 
+            `<span class="banner-badge">${badge}</span>`
+          ).join('');
+          badgesEl.style.display = 'flex';
+        } else {
+          badgesEl.innerHTML = '';
+          badgesEl.style.display = 'none';
+        }
+      }
+      
+      if (linkEl && banner.url) {
+        linkEl.href = banner.url;
+        linkEl.style.display = 'inline-block';
+        linkEl.textContent = 'Читать статью ↗';
+      } else if (linkEl) {
+        linkEl.style.display = 'none';
+      }
+      
+      // Fade in new content
+      contentEl.classList.remove('fade-out');
+      contentEl.classList.add('fade-in');
+    }, 500); // Wait for fade out to complete
   }
 
   // Render About
@@ -229,11 +603,14 @@ class ContentRenderer {
     this.setText('[data-content="about-heading"]', content.heading);
     this.setText('[data-content="about-description"]', content.description);
 
-    // Stats
+    // Stats with SVG icons
     const statsContainer = document.getElementById('aboutStats');
     if (statsContainer && content.stats) {
       statsContainer.innerHTML = content.stats.map(stat => `
         <div class="stat">
+          <div class="stat-icon" style="margin: 0 auto var(--space-xs);">
+            ${getSvgIcon(stat.icon || 'network', 32)}
+          </div>
           <div class="stat-value">${stat.value}</div>
           <div class="stat-label">${stat.label}</div>
         </div>
@@ -544,18 +921,19 @@ class ContentRenderer {
   // Helper: Get icon SVG
   getIcon(name) {
     const icons = {
-      code: '&#60;/&#62;',
-      chart: '&#9632;',
-      link: '&#8594;',
-      brain: '&#9679;',
-      target: '&#9673;',
-      book: '&#128214;',
-      users: '&#128101;',
-      utensils: '&#127860;',
-      calendar: '&#128197;',
-      star: '&#9733;'
+      code: getSvgIcon('code', 40),
+      chart: getSvgIcon('chart', 40),
+      link: getSvgIcon('link', 40),
+      brain: getSvgIcon('brain', 40),
+      target: getSvgIcon('target', 40),
+      book: getSvgIcon('book', 40),
+      users: getSvgIcon('users', 40),
+      utensils: getSvgIcon('utensils', 40),
+      calendar: getSvgIcon('calendar', 40),
+      rocket: getSvgIcon('rocket', 40),
+      star: getSvgIcon('target', 40)
     };
-    return icons[name] || '&#9679;';
+    return icons[name] || getSvgIcon('network', 40);
   }
 
   // Render all

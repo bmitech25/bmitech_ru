@@ -1,0 +1,14 @@
+{
+  "id": "treatment",
+  "title": "Комбинированное лечение",
+  "text": "Лучшие результаты дают комбинации: поведение + препараты + хирургия",
+  "source": "JAMA",
+  "authors": "",
+  "year": "2024",
+  "order": 15,
+  "status": "published",
+  "url": "https://www.health.com/effective-ways-treat-obesity-8412334",
+  "citation": "Эффективное лечение ожирения: обзор // JAMA. 2024",
+  "delay": 3,
+  "duration": 2
+}

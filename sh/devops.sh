@@ -27,14 +27,15 @@ show_menu() {
     echo ""
     echo -e "${CYAN}=== ADMIN ===${NC}"
     echo "3) 🖥️  CMS        - Админ-панель с БД (localhost:9000)"
+    echo "4) ⚡ CMS+Dev    - CMS + Vite dev (localhost:5157)"
     echo ""
     echo -e "${CYAN}=== DEPLOY ===${NC}"
-    echo "4) 🌐 Deploy    - bmitech.ru"
-    echo "5) 📱 Deploy    - dev.bmitech.ru"
+    echo "5) 🌐 Deploy    - bmitech.ru"
+    echo "6) 📱 Deploy    - dev.bmitech.ru"
     echo ""
     echo -e "${CYAN}=== TOOLS ===${NC}"
-    echo "6) ✅ Validate  - Проверить JSON"
-    echo "7) 🔍 Check     - Проверить страницы"
+    echo "7) ✅ Validate  - Проверить JSON"
+    echo "8) 🔍 Check     - Проверить страницы"
     echo "0) ❌ Выход"
     echo ""
 }
@@ -88,6 +89,40 @@ run_cms_server() {
     echo ""
     
     python3 cms_server.py
+}
+
+run_cms_dev() {
+    cd "$PROJECT_DIR"
+    
+    if [ ! -d "node_modules" ]; then
+        echo -e "${CYAN}📥 Установка npm зависимостей...${NC}"
+        npm install
+    fi
+    
+    echo -e "${CYAN}🔄 Освобождение портов...${NC}"
+    fuser -k 9000/tcp 2>/dev/null || true
+    fuser -k 5157/tcp 2>/dev/null || true
+    sleep 1
+    
+    echo -e "${GREEN}🚀 Запуск CMS + Vite dev...${NC}"
+    echo ""
+    echo -e "${GREEN}🌐 CMS API: http://localhost:9000${NC}"
+    echo -e "${GREEN}🌐 Admin: http://localhost:5157/admin${NC}"
+    echo -e "${CYAN}💡 Админка (Vite) → API (CMS)${NC}"
+    echo ""
+    
+    # Start CMS server in background
+    python3 cms_server.py &
+    CMS_PID=$!
+    
+    # Start Vite dev server
+    npm run dev &
+    VITE_PID=$!
+    
+    # Trap to kill both on exit
+    trap "kill $CMS_PID $VITE_PID 2>/dev/null" EXIT
+    
+    wait
 }
 
 deploy_prod() {
@@ -188,10 +223,11 @@ while true; do
         1) run_server ;;
         2) build_project ;;
         3) run_cms_server ;;
-        4) deploy_prod ;;
-        5) deploy_dev ;;
-        6) validate_json ;;
-        7) check_pages ;;
+        4) run_cms_dev ;;
+        5) deploy_prod ;;
+        6) deploy_dev ;;
+        7) validate_json ;;
+        8) check_pages ;;
         0)
             echo -e "${GREEN}До свидания! 👋${NC}"
             exit 0

@@ -412,6 +412,40 @@ class ContentRenderer {
       ctaSecondary.textContent = content.ctaSecondary.text;
       ctaSecondary.href = content.ctaSecondary.link;
     }
+
+    // Render promo banner
+    if (content.promoBanner) {
+      const heroContent = document.getElementById('heroContent');
+      if (heroContent) {
+        const existingBanner = heroContent.querySelector('.hero-promo-banner');
+        if (existingBanner) existingBanner.remove();
+        
+        const banner = document.createElement('div');
+        banner.className = 'hero-promo-banner';
+        banner.innerHTML = `
+          ${content.promoBanner.logo ? `<img src="${content.promoBanner.logo}" alt="NutriChat" class="hero-promo-logo">` : ''}
+          <div class="hero-promo-title">${content.promoBanner.title}</div>
+          <div class="hero-promo-subtitle">${content.promoBanner.subtitle}</div>
+          <div class="hero-promo-badges chart-badges">
+            ${content.promoBanner.badges.map(badge => `
+              <span class="chart-badge badge-${badge.color}">
+                <span class="badge-label">${badge.label}</span>
+                <span class="badge-value">${badge.value}</span>
+              </span>
+            `).join('')}
+          </div>
+          ${content.promoBanner.features ? `
+            <ul class="hero-promo-features">
+              ${content.promoBanner.features.map(f => `<li>${f}</li>`).join('')}
+            </ul>
+          ` : ''}
+          <a href="${content.promoBanner.url}" target="${content.promoBanner.target || '_blank'}" class="hero-promo-cta">
+            Попробовать NutriChat →
+          </a>
+        `;
+        heroContent.appendChild(banner);
+      }
+    }
   }
 
   // Render Hero Banners - Drum Carousel (Static JSON version)
@@ -617,15 +651,7 @@ class ContentRenderer {
       `).join('');
     }
 
-    // Values
-    const valuesContainer = document.getElementById('aboutValues');
-    if (valuesContainer && content.values) {
-      valuesContainer.innerHTML = content.values.map(value => `
-        <div class="card">
-          <p class="text-accent">${value}</p>
-        </div>
-      `).join('');
-    }
+    // Values - Approach - removed (now static HTML)
   }
 
   // Render Research
@@ -645,39 +671,212 @@ class ContentRenderer {
         <article class="research-subsection">
           <h3>${sub.title}</h3>
           <p>${sub.content}</p>
-          ${sub.facts ? `
-            <ul class="research-facts">
-              ${sub.facts.map(fact => `<li>${fact}</li>`).join('')}
-            </ul>
-          ` : ''}
-          ${sub.methods ? `
-            <ul class="research-facts">
-              ${sub.methods.map(method => `<li>${method}</li>`).join('')}
-            </ul>
-          ` : ''}
-          ${sub.principles ? `
-            <ul class="research-facts">
-              ${sub.principles.map(principle => `<li>${principle}</li>`).join('')}
-            </ul>
-          ` : ''}
-          ${sub.models ? `
-            <ul class="research-facts">
-              ${sub.models.map(model => `<li>${model}</li>`).join('')}
-            </ul>
-          ` : ''}
-          ${sub.applications ? `
-            <ul class="research-facts">
-              ${sub.applications.map(app => `<li>${app}</li>`).join('')}
-            </ul>
-          ` : ''}
-          ${sub.links ? `
-            <div class="research-links">
-              ${sub.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener" class="btn btn-sm">${link.text}</a>`).join('')}
-            </div>
-          ` : ''}
+          ${sub.facts ? `<ul class="research-facts">${sub.facts.map(fact => `<li>${fact}</li>`).join('')}</ul>` : ''}
+          ${sub.methods ? `<ul class="research-facts">${sub.methods.map(method => `<li>${method}</li>`).join('')}</ul>` : ''}
+          ${sub.principles ? `<ul class="research-facts">${sub.principles.map(principle => `<li>${principle}</li>`).join('')}</ul>` : ''}
+          ${sub.models ? `<ul class="research-facts">${sub.models.map(model => `<li>${model}</li>`).join('')}</ul>` : ''}
+          ${sub.applications ? `<ul class="research-facts">${sub.applications.map(app => `<li>${app}</li>`).join('')}</ul>` : ''}
+          ${sub.outcomes ? `<ul class="research-facts">${sub.outcomes.map(outcome => `<li>${outcome}</li>`).join('')}</ul>` : ''}
+          ${sub.links ? `<div class="research-links">${sub.links.map(link => `<a href="${link.url}" target="_blank" rel="noopener" class="btn btn-sm">${link.text}</a>`).join('')}</div>` : ''}
+          ${sub.badges ? `<div class="badges-bottom">${sub.badges.map(b => `<span class="badge badge-pill" title="${b.title}">${b.abbr}</span>`).join('')}</div>` : ''}
         </article>
       `).join('');
     }
+  }
+
+  // Render Charts
+  async renderCharts() {
+    console.log('[Charts] Starting render...');
+    const data = await this.loader.load('home/charts.json');
+    console.log('[Charts] Data loaded:', data);
+    if (!data) {
+      console.log('[Charts] No data, returning');
+      return;
+    }
+    
+    // Skip status check for standalone charts page, always render
+    if (!this.checkSectionStatus(data, 'charts')) {
+      console.log('[Charts] Section not published');
+      return;
+    }
+
+    const content = data.content;
+
+    this.setText('[data-content="charts-heading"]', content.heading);
+    this.setText('[data-content="charts-subtitle"]', content.subtitle);
+    this.setText('[data-content="charts-cta"]', content.cta?.text || 'Все графики');
+
+    const container = document.getElementById('chartsGrid');
+    console.log('[Charts] Container found:', !!container);
+    console.log('[Charts] Charts count:', content.charts?.length);
+    
+    // Check if this is the standalone charts page
+    const isChartsPage = window.location.pathname === '/charts.html' || document.getElementById('charts-list');
+    
+    // On main page show only 3 charts, on charts.html show all 20
+    const chartsToShow = isChartsPage ? content.charts : (content.charts ? content.charts.slice(0, 3) : []);
+    console.log('[Charts] Showing:', chartsToShow.length, 'charts');
+    
+    if (container && chartsToShow) {
+      container.innerHTML = chartsToShow.map(chart => `
+        <article class="chart-card" data-chart-id="${chart.id}">
+          <div class="chart-card-header">
+            <h3 class="chart-card-title">${chart.title}</h3>
+            <p class="chart-card-description">${chart.description}</p>
+          </div>
+          <div class="chart-card-visual ${chart.type === 'text' ? 'chart-text-visual' : ''}">
+            ${chart.type === 'text' ? 
+              `<div class="chart-text-content"><h4>${chart.title}</h4><p>${chart.description}</p></div>` :
+              chart.embedUrl ? 
+                `<iframe src="${chart.embedUrl}" class="chart-iframe" loading="lazy" frameborder="0" allowfullscreen></iframe>` :
+                chart.imageUrl ? 
+                  `<img src="${chart.imageUrl}" alt="${chart.title}" class="chart-image" onclick="openChartModal(this.src, this.alt)" />` : 
+                  this.renderChartSvg(chart)}
+          </div>
+          ${chart.badges ? `
+            <div class="chart-badges">
+              ${chart.badges.map(badge => `
+                <span class="chart-badge badge-${badge.color}">
+                  <span class="badge-label">${badge.label}</span>
+                  <span class="badge-value">${badge.value}</span>
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
+          ${chart.insight ? `
+            <div class="chart-card-insight">${chart.insight}</div>
+          ` : ''}
+          ${chart.source ? `
+            <div class="chart-card-source">
+              ${chart.sourceUrl ? `<a href="${chart.sourceUrl}" target="_blank" rel="noopener noreferrer">${chart.source}</a>` : chart.source}
+            </div>
+          ` : ''}
+          ${!isChartsPage && !chart.priority ? `<a href="/charts.html" class="btn btn-sm" style="margin-top: 12px;">Подробнее</a>` : ''}
+        </article>
+      `).join('');
+    }
+  }
+
+  // Render Chart SVG based on type
+  renderChartSvg(chart) {
+    const chartId = chart.id;
+    
+    // Line chart - Obesity growth
+    if (chartId === 'obesity-growth') {
+      return `<svg viewBox="0 0 280 160" class="chart-svg">
+        <g class="chart-grid" stroke="#E5E7EB" stroke-width="0.5">
+          <line x1="40" y1="10" x2="40" y2="130" />
+          <line x1="40" y1="130" x2="270" y2="130" />
+          <line x1="40" y1="98" x2="270" y2="98" stroke-dasharray="2" />
+          <line x1="40" y1="66" x2="270" y2="66" stroke-dasharray="2" />
+          <line x1="40" y1="34" x2="270" y2="34" stroke-dasharray="2" />
+        </g>
+        <g class="chart-labels" font-size="10" fill="#6B7280">
+          <text x="40" y="145" text-anchor="middle">1975</text>
+          <text x="86" y="145" text-anchor="middle">1985</text>
+          <text x="132" y="145" text-anchor="middle">1995</text>
+          <text x="178" y="145" text-anchor="middle">2005</text>
+          <text x="224" y="145" text-anchor="middle">2015</text>
+          <text x="270" y="145" text-anchor="middle">2024</text>
+        </g>
+        <g class="chart-axis" font-size="9" fill="#6B7280">
+          <text x="30" y="14" text-anchor="end">50%</text>
+          <text x="30" y="42" text-anchor="end">40%</text>
+          <text x="30" y="70" text-anchor="end">30%</text>
+          <text x="30" y="98" text-anchor="end">20%</text>
+          <text x="30" y="126" text-anchor="end">0%</text>
+        </g>
+        <path d="M40,98 L86,86 L132,74 L178,50 L224,30 L270,14" fill="none" stroke="#58A6FF" stroke-width="2.5" />
+        <path d="M40,122 L86,114 L132,106 L178,90 L224,74 L270,54" fill="none" stroke="#F85149" stroke-width="2.5" />
+        <circle cx="270" cy="14" r="4" fill="#58A6FF" />
+        <circle cx="270" cy="54" r="4" fill="#F85149" />
+      </svg>`;
+    }
+    
+    // Curve chart - BMI risk
+    if (chartId === 'bmi-risk') {
+      return `<svg viewBox="0 0 280 160" class="chart-svg">
+        <g class="chart-grid" stroke="#E5E7EB" stroke-width="0.5">
+          <line x1="40" y1="10" x2="40" y2="130" />
+          <line x1="40" y1="130" x2="270" y2="130" />
+          <line x1="40" y1="98" x2="270" y2="98" stroke-dasharray="2" />
+          <line x1="40" y1="66" x2="270" y2="66" stroke-dasharray="2" />
+          <line x1="40" y1="34" x2="270" y2="34" stroke-dasharray="2" />
+        </g>
+        <g class="chart-labels" font-size="10" fill="#6B7280">
+          <text x="40" y="145" text-anchor="middle">18.5</text>
+          <text x="78" y="145" text-anchor="middle">22</text>
+          <text x="116" y="145" text-anchor="middle">25</text>
+          <text x="154" y="145" text-anchor="middle">27</text>
+          <text x="192" y="145" text-anchor="middle">30</text>
+          <text x="230" y="145" text-anchor="middle">35</text>
+          <text x="268" y="145" text-anchor="middle">40</text>
+        </g>
+        <path d="M40,130 Q90,125 116,120 T154,105 T192,70 T230,38 T270,10" fill="none" stroke="#3FB950" stroke-width="3" />
+        <circle cx="154" cy="105" r="4" fill="#3FB950" />
+        <circle cx="270" cy="10" r="4" fill="#3FB950" />
+        <text x="270" y="25" font-size="10" fill="#3FB950" font-weight="600">+12x риск</text>
+      </svg>`;
+    }
+    
+    // Bar chart - Interventions
+    if (chartId === 'interventions') {
+      return `<svg viewBox="0 0 280 160" class="chart-svg">
+        <g class="chart-grid" stroke="#E5E7EB" stroke-width="0.5">
+          <line x1="40" y1="10" x2="40" y2="130" />
+          <line x1="40" y1="130" x2="270" y2="130" />
+          <line x1="40" y1="98" x2="270" y2="98" stroke-dasharray="2" />
+          <line x1="40" y1="66" x2="270" y2="66" stroke-dasharray="2" />
+        </g>
+        <g class="chart-labels" font-size="8" fill="#6B7280">
+          <text x="50" y="138" text-anchor="middle">Диета</text>
+          <text x="90" y="138" text-anchor="middle">Спорт</text>
+          <text x="130" y="138" text-anchor="middle">Повед.</text>
+          <text x="170" y="138" text-anchor="middle">GLP-1</text>
+          <text x="210" y="138" text-anchor="middle">Комплекс</text>
+        </g>
+        <rect x="42" y="30" width="16" height="100" fill="#F85149" rx="2" />
+        <rect x="82" y="46" width="16" height="84" fill="#F85149" rx="2" />
+        <rect x="122" y="88" width="16" height="42" fill="#F85149" rx="2" />
+        <rect x="162" y="98" width="16" height="32" fill="#F85149" rx="2" />
+        <rect x="202" y="106" width="16" height="24" fill="#F85149" rx="2" />
+        <text x="50" y="26" font-size="9" fill="#F85149" text-anchor="middle">85%</text>
+        <text x="90" y="42" font-size="9" fill="#F85149" text-anchor="middle">70%</text>
+        <text x="130" y="84" font-size="9" fill="#3FB950" text-anchor="middle">35%</text>
+        <text x="170" y="94" font-size="9" fill="#3FB950" text-anchor="middle">25%</text>
+        <text x="210" y="102" font-size="9" fill="#3FB950" text-anchor="middle">15%</text>
+        <rect x="42" y="60" width="16" height="70" fill="#3FB950" rx="2" opacity="0.3" />
+        <rect x="82" y="60" width="16" height="84" fill="#3FB950" rx="2" opacity="0.3" />
+        <rect x="122" y="60" width="16" height="70" fill="#3FB950" rx="2" opacity="0.3" />
+        <rect x="162" y="60" width="16" height="70" fill="#3FB950" rx="2" opacity="0.3" />
+        <rect x="202" y="60" width="16" height="70" fill="#3FB950" rx="2" opacity="0.3" />
+      </svg>`;
+    }
+    
+    // Show placeholder with chart type name for other charts
+    const typeNames = {
+      'adherence': 'Adherence (Retention)',
+      'yoyo-effect': 'Йо-йо эффект',
+      'behavior-therapy': 'Поведенческая терапия',
+      'factors-weight': 'Факторы веса',
+      'digital-health-market': 'Рынок Digital Health',
+      'behavior-funnel': 'Funnel поведения',
+      'economic-cost': 'Экономический ущерб',
+      'ai-vs-human': 'AI vs Человек',
+      'self-monitoring': 'Самомониторинг',
+      'nudging-effect': 'Эффект Nudging',
+      'time-to-result': 'Время до результата',
+      'triggers-heatmap': 'Триггеры питания',
+      'combined-therapy': 'Комбинированная терапия',
+      'personalization': 'Персонализация',
+      'ltv-user': 'Lifetime Value',
+      'habit-formation': 'Формирование привычки',
+      'user-journey': 'User Journey'
+    };
+    
+    return `<div class="chart-placeholder">
+      <div class="chart-type-label">${typeNames[chartId] || chartId}</div>
+    </div>`;
   }
 
   // Render Services
@@ -721,6 +920,17 @@ class ContentRenderer {
       cta.textContent = content.cta.text;
     }
 
+    // Render badges
+    const badgesContainer = document.getElementById('productBadges');
+    if (badgesContainer && content.badges) {
+      badgesContainer.innerHTML = content.badges.map(badge => 
+        badge.isExternal ? 
+          `<a href="${badge.link}" target="_blank" rel="noopener noreferrer" class="badge badge-accent">${badge.text}</a>` :
+          `<a href="${badge.link}" class="badge">${badge.text}</a>`
+      ).join('');
+    }
+
+    // Render features
     const container = document.getElementById('productFeatures');
     if (container && content.features) {
       container.innerHTML = content.features.map(feature => `
@@ -728,8 +938,44 @@ class ContentRenderer {
           <div class="card-icon" style="margin: 0 auto var(--space-sm);">${this.getIcon(feature.icon)}</div>
           <h3>${feature.title}</h3>
           <p>${feature.description}</p>
+          ${feature.link ? (feature.isExternal ? 
+            `<a href="${feature.link}" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="margin-top: 12px;">Подробнее →</a>` : 
+            `<a href="${feature.link}" class="btn btn-sm" style="margin-top: 12px;">Подробнее</a>`) : ''}
+          ${feature.badge ? `<span class="badge badge-accent" style="margin-top: 8px;">${feature.badge}</span>` : ''}
         </div>
       `).join('');
+    }
+
+    // Render experiment section
+    const experimentContainer = document.getElementById('experimentSection');
+    if (experimentContainer && content.experiment) {
+      const exp = content.experiment;
+      experimentContainer.innerHTML = `
+        <div class="experiment-card">
+          <h3>${exp.title}</h3>
+          <p>${exp.description}</p>
+          <ul class="experiment-features">
+            ${exp.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+          <div class="experiment-groups">
+            <div class="experiment-group group-a">
+              <h4>${exp.groups.a.title}</h4>
+              <p>${exp.groups.a.description}</p>
+              <div class="interventions-list">
+                ${exp.groups.a.interventions.map(i => `<span class="intervention-tag">${i}</span>`).join('')}
+              </div>
+            </div>
+            <div class="experiment-group group-b">
+              <h4>${exp.groups.b.title}</h4>
+              <p>${exp.groups.b.description}</p>
+              <div class="interventions-list">
+                ${exp.groups.b.interventions.map(i => `<span class="intervention-tag">${i}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <a href="${exp.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">${exp.cta}</a>
+        </div>
+      `;
     }
   }
 
@@ -767,25 +1013,42 @@ class ContentRenderer {
 
     const container = document.getElementById('partnersGrid');
     if (container && content.items) {
-      container.innerHTML = content.items.map(partner => `
-        <article class="card partner-card">
-          <div class="partner-logo">${partner.shortName}</div>
-          <span class="partner-type">${partner.type === 'grant' ? 'Фонд' : 'Учебное заведение'}</span>
-          <h3>${partner.name}</h3>
-          <p>${partner.description}</p>
-          ${partner.programs ? `
-            <ul class="partner-programs">
-              ${partner.programs.map(p => `<li>${p}</li>`).join('')}
-            </ul>
-          ` : ''}
-          ${partner.directions ? `
-            <ul class="partner-programs">
-              ${partner.directions.map(d => `<li>${d}</li>`).join('')}
-            </ul>
-          ` : ''}
-          <a href="${partner.url}" target="_blank" rel="noopener" class="btn btn-sm mt-md">Перейти</a>
-        </article>
-      `).join('');
+      container.innerHTML = content.items.map(partner => {
+        // Render logo: image or text fallback
+        const logoHtml = partner.logoImage 
+          ? `<img src="${partner.logoImage.src}" alt="${partner.logoImage.alt || partner.name}" 
+               width="${partner.logoImage.width || 60}" height="${partner.logoImage.height || 60}"
+               class="partner-logo-img" loading="lazy"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+             <div class="partner-logo-text" style="display:none">${partner.shortName}</div>`
+          : `<div class="partner-logo-text">${partner.shortName}</div>`;
+        
+        const typeLabel = partner.type === 'grant' ? 'Фонд' 
+          : partner.type === 'academic' ? 'Учебное заведение' 
+          : partner.type === 'company' ? 'Компания' 
+          : partner.type === 'ecosystem' ? 'Экосистема'
+          : partner.type || 'Партнёр';
+        
+        return `
+          <article class="card partner-card" data-el-id="partner-card">
+            <div class="partner-logo">${logoHtml}</div>
+            <span class="partner-type" data-el-id="partner-type">${typeLabel}</span>
+            <h3 data-el-id="partner-name">${partner.name}</h3>
+            <p data-el-id="partner-description">${partner.description}</p>
+            ${partner.programs ? `
+              <ul class="partner-programs" data-el-id="partner-programs">
+                ${partner.programs.map(p => `<li data-el-id="partner-program-item">${p}</li>`).join('')}
+              </ul>
+            ` : ''}
+            ${partner.directions ? `
+              <ul class="partner-programs" data-el-id="partner-directions">
+                ${partner.directions.map(d => `<li data-el-id="partner-direction-item">${d}</li>`).join('')}
+              </ul>
+            ` : ''}
+            <a href="${partner.url}" target="_blank" rel="noopener noreferrer" class="btn btn-sm mt-md" data-el-id="partner-link">Перейти</a>
+          </article>
+        `;
+      }).join('');
     }
   }
 
@@ -931,7 +1194,8 @@ class ContentRenderer {
       utensils: getSvgIcon('utensils', 40),
       calendar: getSvgIcon('calendar', 40),
       rocket: getSvgIcon('rocket', 40),
-      star: getSvgIcon('target', 40)
+      star: getSvgIcon('target', 40),
+      flask: getSvgIcon('flask', 40)
     };
     return icons[name] || getSvgIcon('network', 40);
   }
@@ -944,6 +1208,7 @@ class ContentRenderer {
       this.renderBanners(),
       this.renderAbout(),
       this.renderResearch(),
+      this.renderCharts(),
       this.renderServices(),
       this.renderProduct(),
       this.renderAdvantages(),
@@ -1082,6 +1347,47 @@ class FormHandler {
     });
   }
 }
+
+// ============================================
+// CHART MODAL FUNCTIONS
+// ============================================
+window.openChartModal = function(src, alt) {
+  const overlay = document.createElement('div');
+  overlay.className = 'chart-modal-overlay';
+  overlay.onclick = window.closeChartModal;
+
+  const container = document.createElement('div');
+  container.className = 'chart-modal-container';
+
+  const img = document.createElement('img');
+  img.src = src;
+  img.alt = alt;
+  img.className = 'chart-image-full';
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'chart-close-btn';
+  closeBtn.innerHTML = '×';
+  closeBtn.onclick = window.closeChartModal;
+
+  container.appendChild(img);
+  container.appendChild(closeBtn);
+  document.body.appendChild(overlay);
+  document.body.appendChild(container);
+  document.body.style.overflow = 'hidden';
+}
+
+window.closeChartModal = function() {
+  const overlay = document.querySelector('.chart-modal-overlay');
+  const container = document.querySelector('.chart-modal-container');
+  if (overlay) overlay.remove();
+  if (container) container.remove();
+  document.body.style.overflow = '';
+}
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeChartModal();
+});
 
 // ============================================
 // INITIALIZATION

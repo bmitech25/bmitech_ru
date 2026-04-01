@@ -1,0 +1,45 @@
+{
+  "header": {
+    "logo": {
+      "text": "BMITECH",
+      "link": "/",
+      "alt": "BMITECH — логотип"
+    },
+    "menu": [
+      { "id": "about", "text": "О нас", "link": "#about" },
+      { "id": "research", "text": "Исследования", "link": "#research" },
+      { "id": "charts", "text": "Графики", "link": "/charts.html" },
+      { "id": "services", "text": "Услуги", "link": "#services" },
+      { "id": "product", "text": "Продукт", "link": "#product" },
+      { "id": "partners", "text": "Партнёры", "link": "#partners" },
+      { "id": "contact", "text": "Контакты", "link": "#contact" }
+    ],
+    "cta": {
+      "text": "Связаться",
+      "link": "#contact"
+    }
+  },
+  "footer": {
+    "columns": [
+      {
+        "id": "company",
+        "title": "Компания",
+        "links": [
+          { "text": "О нас", "link": "#about" },
+          { "text": "Услуги", "link": "#services" },
+          { "text": "Продукт", "link": "#product" },
+          { "text": "Контакты", "link": "#contact" }
+        ]
+      },
+      {
+        "id": "legal",
+        "title": "Правовая информация",
+        "links": [
+          { "text": "Политика конфиденциальности", "link": "/privacy.html" },
+          { "text": "Условия использования", "link": "/terms.html" },
+          { "text": "Политика Cookie", "link": "/cookies.html" }
+        ]
+      }
+    ]
+  }
+}

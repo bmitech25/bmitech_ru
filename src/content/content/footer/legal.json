@@ -1,0 +1,12 @@
+{
+  "links": [
+    { "text": "Политика конфиденциальности", "url": "/privacy.html" },
+    { "text": "Условия использования", "url": "/terms.html" },
+    { "text": "Политика Cookie", "url": "/cookies.html" }
+  ],
+  "copyright": {
+    "startYear": 2025,
+    "company": "BMITECH",
+    "text": "© {year} {company}. Все права защищены."
+  }
+}

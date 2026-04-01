@@ -1,0 +1,25 @@
+{
+  "section": {
+    "id": "product",
+    "title": "Продукт Нутричат",
+    "order": 5,
+    "status": "published"
+  },
+  "content": {
+    "heading": "Система Нутричат",
+    "description": "Инновационная платформа для контроля питания и здорового образа жизни с элементами искусственного интеллекта",
+    "features": [
+      { "id": "food-log", "title": "Дневник питания", "description": "Отслеживайте калорийность и БЖУ", "icon": "utensils" },
+      { "id": "ai-analysis", "title": "AI-анализ", "description": "Персональные рекомендации на основе ИИ", "icon": "brain" },
+      { "id": "goals", "title": "Цели и прогресс", "description": "Ставьте цели и отслеживайте достижения", "icon": "target" },
+      { "id": "recipes", "title": "База рецептов", "description": "Более 10 000 здоровых рецептов", "icon": "book" },
+      { "id": "community", "title": "Сообщество", "description": "Общение с единомышленниками", "icon": "users" }
+    ],
+    "cta": { "text": "Попробовать бесплатно", "link": "#contact" }
+  },
+  "seo": {
+    "visible": true,
+    "title": "Нутричат — контроль питания и ЗОЖ",
+    "description": "Инновационная система контроля питания с AI-рекомендациями"
+  }
+}

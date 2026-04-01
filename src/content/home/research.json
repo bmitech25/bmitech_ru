@@ -7,71 +7,128 @@
   },
   "content": {
     "heading": "Научная база",
-    "subtitle": "Наши решения основаны на исследованиях и рекомендациях ведущих организаций",
+    "subtitle": "Доказательный подход к управлению массой тела",
+    "bannersSection": {
+      "title": "Научные данные о проблеме ожирения",
+      "banners": [
+        {"id": "social-interventions", "title": "Социальные интервенции", "text": "Государственные программы снижения ожирения в популяции", "source": "WHO Global Status Report. 2024", "url": "https://www.who.int/health-topics/obesity"},
+        {"id": "behavioral-programs", "title": "Поведенческие программы", "text": "Когнитивно-поведенческая терапия показала 5-10% снижение веса за 6 месяцев", "source": "The Lancet. 2024", "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)00351-9/fulltext"},
+        {"id": "pharmacotherapy", "title": "Фармакотерапия", "text": "GLP-1 агонисты (semaglutide) снижают вес на 15-17% в среднем", "source": "NEJM. 2023", "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2032183"},
+        {"id": "weight-psychology", "title": "Психология веса", "text": "Эмоциональное переедание затрагивает 75% людей с ожирением", "source": "Appetite. 2015", "url": "https://www.sciencedirect.com/science/article/pii/S0195666315001380"},
+        {"id": "childhood-obesity", "title": "Детское ожирение", "text": "39 млн детей до 5 лет имеют избыточный вес или ожирение", "source": "WHO. 2024", "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight"},
+        {"id": "yo-yo-effect", "title": "Йо-йо эффект", "text": "До 80% людей возвращают вес после диеты в течение 1-5 лет", "source": "Am J Clin Nutr. 2015", "url": "https://academic.oup.com/ajcn/article/102/4/807/4564590"},
+        {"id": "glp1-effect", "title": "GLP-1 эффект", "text": "Семаглутид снижает вес на 15% при сохранении мышечной массы", "source": "NEJM. 2023", "url": "https://www.nejm.org/doi/full/10.1056/NEJMoa2032183"},
+        {"id": "cardio-benefit", "title": "Cardio benefit", "text": "Снижение веса на 5-10% снижает риск ССЗ на 20%", "source": "Circulation. 2012", "url": "https://www.ahajournals.org/doi/full/10.1161/circulationaha.111.042929"},
+        {"id": "ai-monitoring", "title": "AI мониторинг", "text": "AI-системы повышают точность рекомендаций на 40%", "source": "NPJ Digital Medicine. 2021", "url": "https://www.nature.com/articles/s41746-021-00509-z"},
+        {"id": "nudge-economics", "title": "Nudge экономика", "text": "Поведенческие подсказки увеличивают adherence на 20-30%", "source": "Behavioural Public Policy. 2020", "url": "https://www.cambridge.org/core/journals/behavioural-public-policy/article/nudge"},
+        {"id": "digital-health", "title": "Digital health", "text": "Рынок digital health вырастет с $175 млрд до $660 млрд к 2025", "source": "McKinsey. 2023", "url": "https://www.mckinsey.com/industries/healthcare/our-insights/digital-health"},
+        {"id": "intermittent-fasting", "title": "Интервальное голодание", "text": "16:8 метод показал снижение веса на 3-8% за 12 недель", "source": "N Engl J Med. 2022", "url": "https://www.nejm.org/doi/full/10.1056/NEJMra2212782"},
+        {"id": "low-carb", "title": "Low-carb", "text": "Низкоуглеводная диета снижает вес и триглицериды эффективнее", "source": "Ann Intern Med. 2014", "url": "https://www.acpjournals.org/doi/10.7326/0003-4819-161-5-201409020-00007"},
+        {"id": "combined-treatment", "title": "Комбинированное лечение", "text": "Диета + физическая активность + поведенческая терапия = лучший результат", "source": "JAMA. 2018", "url": "https://jamanetwork.com/journals/jama/fullarticle/2673150"},
+        {"id": "market-growth", "title": "Рост рынка", "text": "Глобальный рынок похудения вырастет до $3.4 млрд к 2028", "source": "TBRC. 2024", "url": "https://www.thebusinessresearchcompany.com/report/exercise-and-weight-loss-apps-global-market-report"},
+        {"id": "problem-scale", "title": "Масштаб проблемы", "text": "Более 1 млрд человек в мире живут с ожирением", "source": "The Lancet. 2024", "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02750-2/fulltext"},
+        {"id": "sustainable-result", "title": "Устойчивый результат", "text": "Behavioral interventions обеспечивают долгосрочное удержание веса", "source": "NCBI. 2025", "url": "https://www.ncbi.nlm.nih.gov/books/NBK619591/"},
+        {"id": "adherence", "title": "Adherence", "text": "50% участников прекращают программу в первые 3 месяца", "source": "Obesity Reviews. 2015", "url": "https://onlinelibrary.wiley.com/doi/10.1111/obr.12269"},
+        {"id": "observation-effect", "title": "Эффект наблюдения", "text": "Регулярный мониторинг ускоряет снижение веса на 33%", "source": "Obesity. 2019", "url": "https://onlinelibrary.wiley.com/doi/10.1002/oby.22412"}
+      ]
+    },
     "subsections": [
       {
-        "id": "problem",
-        "title": "Проблема лишнего веса",
-        "content": "Ожирение — глобальная эпидемия XXI века. По данным ВОЗ, более 1,9 млрд взрослых имеют избыточный вес, из них более 650 млн страдают ожирением. В России ситуация не менее тревожна: свыше 50% взрослого населения имеют избыточную массу тела.",
+        "id": "epidemiology",
+        "title": "Эпидемиология избыточной массы тела",
+        "content": "Ожирение — хроническое рецидивирующее заболевание с многофакторной этиологией. По данным ВОЗ, более 1,9 млрд взрослых имеют избыточный вес (BMI ≥25), из них 650+ млн — клиническое ожирение (BMI ≥30). В России распространённость избыточной массы тела достигает 50,2% взрослого населения.",
         "facts": [
-          "63% смертей в России связаны с неинфекционными заболеваниями",
-          "Ожирение увеличивает риск диабета 2 типа в 3-5 раз",
-          "Экономические потери от ожирения составляют 3-5% ВВП развитых стран"
+          "63% смертей в РФ обусловлены НИЗ (сердечно-сосудистые, диабет, онкология)",
+          "Ожирение → риск диабета 2 типа ↑ в 3-5 раз (OR 3.0-5.0)",
+          "Экономические потери: 3-5% ВВП развитых стран (direct + indirect costs)"
+        ],
+        "badges": [
+          { "abbr": "WHO", "title": "World Health Organization" },
+          { "abbr": "BMI", "title": "Body Mass Index" },
+          { "abbr": "НИЗ", "title": "Неинфекционные заболевания" },
+          { "abbr": "OR", "title": "Odds Ratio" }
         ]
       },
       {
-        "id": "recommendations",
-        "title": "Рекомендации WHO и Минздрава",
-        "content": "Всемирная организация здравоохранения и Министерство здравоохранения РФ рекомендуют комплексный подход к снижению веса, включающий изменение образа жизни, питания и физической активности.",
+        "id": "guidelines",
+        "title": "Клинические гайдлайны",
+        "content": "Всемирная организация здравоохранения и Минздрав РФ рекомендуют мультикомпонентный подход к снижению веса: диетотерапия + физическая активность + поведенческие интервенции + самомониторинг.",
         "links": [
-          { "text": "Рекомендации ВОЗ по питанию", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
+          { "text": "WHO Dietary Guidelines", "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet" },
           { "text": "Клинические рекомендации Минздрава РФ", "url": "https://cr.minzdrav.gov.ru/" }
+        ],
+        "badges": [
+          { "abbr": "EBM", "title": "Evidence-Based Medicine" },
+          { "abbr": "RCT", "title": "Randomized Controlled Trial" },
+          { "abbr": "GL", "title": "Clinical Guidelines" }
         ]
       },
       {
-        "id": "correction",
-        "title": "Варианты коррекции веса",
-        "content": "Существует множество подходов к снижению веса: диетотерапия, физическая активность, поведенческая терапия, фармакотерапия и хирургическое лечение. Мы фокусируемся на немедикаментозных методах, доказавших эффективность и безопасность.",
+        "id": "interventions",
+        "title": "Поведенческие интервенции",
+        "content": "Поведенческие интервенции (BI) — доказательно эффективные методы модификации пищевого поведения. Основаны на теории самодетерминации (SDT), когнитивно-поведенческой модели (CBT) и социально-когнитивной теории (SCT).",
         "methods": [
-          "Нормирование калорий и макронутриентов",
-          "Интервальное голодание",
-          "Когнитивно-поведенческая терапия",
-          "Мотивационное интервьюирование",
-          "Самомониторинг и пищевой дневник"
-        ]
-      },
-      {
-        "id": "behavioral",
-        "title": "Научный подход: поведенческие интервенции",
-        "content": "Поведенческие интервенции — это доказано эффективные методы изменения пищевого поведения. Они включают постановку целей, самоотслеживание, управление стрессом и формирование здоровых привычек.",
-        "principles": [
-          "SMART-цели (конкретные, измеримые, достижимые, релевантные, ограниченные по времени)",
-          "Ежедневный самомониторинг питания и активности",
-          "Постепенное внедрение изменений",
-          "Работа с триггерами и пищевым окружением",
-          "Поддержка и обратная связь"
+          "SMART-цели (Specific, Measurable, Achievable, Relevant, Time-bound)",
+          "Ежедневный самомониторинг (food diary, activity tracking)",
+          "Постепенное внедрение изменений (gradual change)",
+          "Работа с триггерами и пищевым окружением (environmental control)",
+          "Motivational Interviewing (MI)"
+        ],
+        "badges": [
+          { "abbr": "BI", "title": "Behavioral Interventions" },
+          { "abbr": "CBT", "title": "Cognitive Behavioral Therapy" },
+          { "abbr": "SDT", "title": "Self-Determination Theory" },
+          { "abbr": "MI", "title": "Motivational Interviewing" }
         ]
       },
       {
         "id": "modeling",
-        "title": "Моделирование процессов",
-        "content": "Мы используем математическое моделирование для прогнозирования динамики веса и оптимизации рекомендаций. Модели учитывают индивидуальные факторы: метаболизм, уровень активности, пищевое поведение.",
+        "title": "Математическое моделирование",
+        "content": "Мы применяем компьютерное моделирование для прогнозирования динамики массы тела. Модели основаны на уравнении энергетического баланса с учётом метаболических параметров: BMR, TEF, NEAT, активность.",
         "models": [
-          "Модель энергетического баланса",
-          "Прогнозная модель динамики веса",
-          "Рекомендательная система питания",
-          "Алгоритм адаптации плана"
+          "Модель энергетического баланса (energy balance model)",
+          "Прогнозная модель динамики веса (predictive weight trajectory)",
+          "Рекомендательная система питания (recommender system)",
+          "Алгоритм адаптации плана (adaptive algorithm)"
+        ],
+        "badges": [
+          { "abbr": "ML", "title": "Machine Learning" },
+          { "abbr": "NLP", "title": "Natural Language Processing" },
+          { "abbr": "Sim", "title": "Computer Simulation" }
         ]
       },
       {
         "id": "ai",
-        "title": "Искусственный интеллект",
-        "content": "AI помогает персонализировать рекомендации, анализировать большие объёмы данных и выявлять скрытые паттерны пищевого поведения. При этом мы применяем ИИ разумно — как инструмент поддержки, а не замены специалистов.",
+        "title": "ИИ в персонализации",
+        "content": "Искусственный интеллект обеспечивает персонализацию рекомендаций через анализ больших данных (big data), выявление скрытых паттернов (pattern recognition) и предиктивную аналитику. Применяем ИИ как инструмент поддержки принятия решений (DSS), а не замены специалистов.",
         "applications": [
-          "Анализ пищевого дневника и распознавание продуктов",
-          "Персонализация рекомендаций на основе истории",
-          "Прогнозирование срывов и профилактика",
-          "Чат-боты для поддержки и мотивации"
+          "Компьютерное зрение: распознавание продуктов (CV, YOLO)",
+          "NLP: анализ пищевого дневника (LLM, sentiment analysis)",
+          "Персонализация: collaborative filtering, reinforcement learning",
+          "Предикция срывов: time-series forecasting, anomaly detection"
+        ],
+        "badges": [
+          { "abbr": "CV", "title": "Computer Vision" },
+          { "abbr": "LLM", "title": "Large Language Model" },
+          { "abbr": "RL", "title": "Reinforcement Learning" },
+          { "abbr": "DSS", "title": "Decision Support System" }
+        ]
+      },
+      {
+        "id": "outcomes",
+        "title": "Измеримые результаты",
+        "content": "Эффективность программы оценивается по клиническим и поведенческим маркерам: изменение BMI, % жировой массы, приверженность (adherence), качество жизни (QoL), самомониторинг активности.",
+        "outcomes": [
+          "Снижение массы тела на 5-10% за 12 недель",
+          "Улучшение маркеров метаболического здоровья",
+          "Формирование устойчивых пищевых привычек",
+          "Повышение уровня физической активности"
+        ],
+        "badges": [
+          { "abbr": "KPI", "title": "Key Performance Indicator" },
+          { "abbr": "ROI", "title": "Return on Investment" },
+          { "abbr": "NPS", "title": "Net Promoter Score" },
+          { "abbr": "QoL", "title": "Quality of Life" }
         ]
       }
     ]

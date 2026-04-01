@@ -1,0 +1,30 @@
+{
+  "section": {
+    "id": "hero",
+    "title": "Главный экран",
+    "order": 1,
+    "status": "published"
+  },
+  "content": {
+    "title": "Интеллектуальный сервис для здорового образа жизни",
+    "subtitle": "Система Нутричат — комплексный контроль питания и ЗОЖ с научным подходом",
+    "ctaPrimary": {
+      "text": "Получить консультацию",
+      "link": "#contact",
+      "style": "primary"
+    },
+    "ctaSecondary": {
+      "text": "Узнать больше",
+      "link": "#research",
+      "style": "secondary"
+    }
+  },
+  "background": {
+    "type": "gradient",
+    "from": "#0D1117",
+    "to": "#161B22"
+  },
+  "seo": {
+    "visible": false
+  }
+}

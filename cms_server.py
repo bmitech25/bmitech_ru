@@ -120,6 +120,8 @@ class CMSHandler(BaseHTTPRequestHandler):
             self.handle_get_block(block_id)
         elif path == "/admin/api/banners" or path == "/admin/api/banners/":
             self.handle_get_banners()
+        elif path == "/admin/api/images" or path == "/admin/api/images/":
+            self.handle_get_images()
         elif path == "/admin/api/export" or path == "/admin/api/export/":
             self.handle_export()
         elif path == "/admin" or path == "/admin/":
@@ -207,6 +209,27 @@ class CMSHandler(BaseHTTPRequestHandler):
             self.send_header('Content-Type', 'application/json')
             self.end_headers()
             self.wfile.write(json.dumps(banners, ensure_ascii=False).encode())
+        except Exception as e:
+            self.send_error(500, str(e))
+    
+    def handle_get_images(self):
+        """List available images from public/images directory"""
+        try:
+            images_dir = WEB_DIR / "images"
+            images = []
+            
+            if images_dir.exists():
+                for ext in ['*.png', '*.jpg', '*.jpeg', '*.gif', '*.svg', '*.webp']:
+                    for file_path in images_dir.rglob(ext):
+                        rel_path = '/' + str(file_path.relative_to(WEB_DIR)).replace('\\', '/')
+                        images.append(rel_path)
+            
+            images.sort()
+            
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.end_headers()
+            self.wfile.write(json.dumps(images, ensure_ascii=False).encode())
         except Exception as e:
             self.send_error(500, str(e))
     

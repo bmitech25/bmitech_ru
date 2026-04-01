@@ -1,0 +1,274 @@
+{
+  "section": {
+    "id": "charts",
+    "title": "Графики BMI",
+    "order": 3,
+    "status": "published"
+  },
+  "content": {
+    "heading": "Проблема BMI в цифрах",
+    "subtitle": "Научные данные о эпидемии ожирения",
+    "description": "Статистика и исследования, подтверждающие важность контроля веса",
+    "charts": [
+      {
+        "id": "obesity-global-widget",
+        "title": "Доля взрослых с ожирением по странам",
+        "description": "Интерактивный график показывает рост процента взрослых с ожирением (BMI ≥ 30) по всему миру с 1975 года",
+        "type": "iframe",
+        "embedUrl": "https://ourworldindata.org/grapher/share-of-adults-defined-as-obese?time=1994&embedMode=iframe&hideControls=true",
+        "insight": "Рост во всех странах",
+        "source": "[1] Our World in Data (2024)",
+        "sourceUrl": "https://ourworldindata.org/grapher/share-of-adults-defined-as-obese?time=1994",
+        "keyFindings": ["Во всех странах мира наблюдается рост ожирения", "Некоторые страны увеличили показатели в 5-10 раз"],
+        "priority": true
+      },
+      {
+        "id": "nudging-effect",
+        "title": "Эффект nudging",
+        "description": "Небольшие поведенческие подсказки значительно повышают приверженность к здоровым привычкам",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_20.png",
+        "insight": "+20-30% adherence",
+        "source": "[2] AHA Journals (2012)",
+        "sourceUrl": "https://www.ahajournals.org/doi/full/10.1161/circulationaha.111.042929",
+        "keyFindings": ["Подсказки увеличивают adherence на 20-30%", "Микроинтервенции эффективны без давления"]
+      },
+      {
+        "id": "digital-health-market",
+        "title": "Рост рынка приложений для похудения",
+        "description": "Глобальный рынок приложений для упражнений и похудения стремительно растёт благодаря распространению смартфонов и внедрению AI",
+        "type": "image",
+        "imageUrl": "https://www.thebusinessresearchcompany.com/graphimages/exercise_and_weight_loss_apps_global_market_report_graphname.webp",
+        "insight": "Рынок растёт с CAGR 17.6%",
+        "source": "[3] The Business Research Company (2024)",
+        "sourceUrl": "https://www.thebusinessresearchcompany.com/report/exercise-and-weight-loss-apps-global-market-report",
+        "keyFindings": ["Рынок вырастет с $1.3 млрд (2023) до $3.4 млрд (2028)", "CAGR 17.6% — один из самых быстрорастущих сегментов digital health"],
+        "badges": [
+          {"label": "CAGR", "value": "17.6%", "color": "green"},
+          {"label": "Market 2028", "value": "$3.4B", "color": "blue"},
+          {"label": "Market 2023", "value": "$1.3B", "color": "yellow"}
+        ],
+        "priority": true
+      },
+      {
+        "id": "obesity-growth",
+        "title": "Рост ожирения в мире",
+        "description": "Распространенность ожирения в мире выросла более чем в 3 раза с 1975 года, превратившись в глобальную эпидемию",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_1.png",
+        "insight": "Рост в 3 раза",
+        "source": "[4] WHO Global Health Observatory (2024)",
+        "sourceUrl": "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index",
+        "keyFindings": ["Число людей с ожирением выросло более чем втрое с 1975 года", "Более 1 миллиарда человек в мире живут с ожирением"],
+        "priority": true
+      },
+      {
+        "id": "future-wellness",
+        "title": "Будущее wellness: тренды 2025",
+        "description": "McKinsey прогнозирует рост рынка wellness на $1.5 трлн к 2025 году. Ключевые тренды: персонализация, ментальное здоровье, longevity и интеграция технологий",
+        "type": "image",
+        "imageUrl": "https://www.mckinsey.com/~/media/mckinsey/industries/consumer%20packaged%20goods/our%20insights/future%20of%20wellness%20trends/futureofwellness_ex5-narrow_vf.svgz",
+        "insight": "Рынок $1.5 трлн к 2025",
+        "source": "[5] McKinsey Future of Wellness (2024)",
+        "sourceUrl": "https://www.mckinsey.com/industries/consumer-packaged-goods/our-insights/future-of-wellness-trends",
+        "keyFindings": ["Глобальный рынок wellness достигнет $1.5 трлн к 2025 году", "79% потребников считают wellness важным приоритетом"],
+        "badges": [
+          {"label": "Market 2025", "value": "$1.5T", "color": "blue"},
+          {"label": "Рост", "value": "5-10%", "color": "green"},
+          {"label": "Потребители", "value": "79%", "color": "yellow"}
+        ]
+      },
+      {
+        "id": "lancet-obesity-2023",
+        "title": "Глобальные тенденции ожирения: 1975-2022",
+        "description": "The Lancet публикует масштабное исследование распространённости ожирения по всему миру. За 50 лет число людей с ожирением выросло с 100 млн до 1 млрд",
+        "type": "image",
+        "imageUrl": "https://www.thelancet.com/cms/10.1016/S0140-6736(23)02750-2/asset/56400d60-6142-4786-968e-1a6e772cb6b0/main.assets/gr1a_lrg.jpg",
+        "insight": "10x рост за 50 лет",
+        "source": "[6] The Lancet (2024)",
+        "sourceUrl": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(23)02750-2/fulltext",
+        "keyFindings": ["Более 1 миллиарда людей живут с ожирением в мире", "Распространённость ожирения выросла в 3 раза с 1975 года"],
+        "badges": [
+          {"label": "Ожирение", "value": "1B+", "color": "yellow"},
+          {"label": "Рост", "value": "10x", "color": "green"},
+          {"label": "Период", "value": "1975-2022", "color": "blue"}
+        ]
+      },
+      {
+        "id": "bmi-risk",
+        "title": "BMI и риск заболеваний",
+        "description": "Риск диабета 2 типа и сердечно-сосудистых заболеваний экспоненциально возрастает с увеличением BMI",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_4.png",
+        "insight": "Резкий рост после BMI 27",
+        "source": "[7] The Lancet Diabetes & Endocrinology (2016)",
+        "sourceUrl": "https://www.thelancet.com/journals/landia/article/PIIS2213-8587(16)30175-1/fulltext",
+        "keyFindings": ["Риск диабета значительно увеличивается при BMI выше 27", "При BMI выше 35 риск метаболических заболеваний возрастает в несколько раз"],
+        "priority": true
+      },
+      {
+        "id": "interventions-effectiveness",
+        "title": "Сравнение эффективности методов снижения веса",
+        "description": "Комбинированные подходы (поведенка, диета и медикаменты) показывают наибольшую эффективность в снижении веса",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_7.png",
+        "insight": "Комбинация методов дает лучшие результаты",
+        "source": "[8] JAMA (2018)",
+        "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2673150",
+        "keyFindings": ["Комбинация методов дает лучшие результаты, чем отдельные подходы", "Поведенческая терапия является базой эффективного лечения"]
+      },
+      {
+        "id": "adherence-drop",
+        "title": "Снижение приверженности к программам похудения",
+        "description": "Большинство людей прекращают следовать программам снижения веса в течение первых месяцев",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_10.png",
+        "insight": "50% прекращают в первые 3 месяца",
+        "source": "[9] Obesity Reviews (2015)",
+        "sourceUrl": "https://onlinelibrary.wiley.com/doi/10.1111/obr.12269",
+        "keyFindings": ["До 50% участников прекращают программу в первые 3 месяца", "Низкая приверженность — главный фактор неудач"]
+      },
+      {
+        "id": "yo-yo-effect",
+        "title": "Йо-йо эффект при снижении веса",
+        "description": "После похудения большинство людей снова набирают вес в течение нескольких лет",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_13.png",
+        "insight": "До 80% возвращают вес за 1-5 лет",
+        "source": "[10] American Journal of Clinical Nutrition (2015)",
+        "sourceUrl": "https://academic.oup.com/ajcn/article/102/4/807/4564590",
+        "keyFindings": ["До 80% людей возвращают вес в течение 1-5 лет", "Метаболическая адаптация способствует набору веса"]
+      },
+      {
+        "id": "behavioral-impact",
+        "title": "Эффект поведенческих интервенций",
+        "description": "Поведенческие вмешательства приводят к устойчивому снижению веса на 5–10%",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_16.png",
+        "insight": "5-10% снижение за 6 месяцев",
+        "source": "[11] The Lancet Behavioral Interventions (2024)",
+        "sourceUrl": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)00351-9/fulltext",
+        "keyFindings": ["Среднее снижение веса составляет 5-10% за 6 месяцев", "Эффект сохраняется при длительном сопровождении"]
+      },
+      {
+        "id": "behavior-funnel",
+        "title": "Этапы изменения поведения",
+        "description": "Изменение поведения проходит через последовательные стадии — от осознания до устойчивой привычки",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_25.png",
+        "insight": "От осознания до закрепления",
+        "source": "[12] American Psychologist (2008)",
+        "sourceUrl": "https://psycnet.apa.org/record/2008-11090-001",
+        "keyFindings": ["Поведение меняется через стадии: осознание, действие, поддержание", "Большинство людей не доходят до стадии закрепления"]
+      },
+      {
+        "id": "economic-cost",
+        "title": "Экономический ущерб ожирения",
+        "description": "Ожирение создает значительную нагрузку на системы здравоохранения и экономику",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_28.png",
+        "insight": "До 3-5% ВВП",
+        "source": "[13] World Obesity Federation (2023)",
+        "sourceUrl": "https://www.worldobesity.org/resources/resource-library/world-obesity-atlas-2023",
+        "keyFindings": ["Экономический ущерб достигает до 3-5% ВВП", "Расходы на здравоохранение существенно возрастают"]
+      },
+      {
+        "id": "ai-vs-human",
+        "title": "AI против человека в персонализации",
+        "description": "Алгоритмы машинного обучения обеспечивают более масштабируемую и персонализированную поддержку",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_17.png",
+        "insight": "AI масштабируется лучше",
+        "source": "[14] NPJ Digital Medicine (2021)",
+        "sourceUrl": "https://www.ncbi.nlm.nih.gov/books/NBK602814/",
+        "keyFindings": ["AI повышает точность рекомендаций", "Системы масштабируются лучше человеческих специалистов"]
+      },
+      {
+        "id": "self-monitoring",
+        "title": "Самомониторинг и снижение веса",
+        "description": "Частота самоконтроля напрямую связана с успехом снижения веса",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_18.png",
+        "insight": "Частота логирования = результат",
+        "source": "[15] Obesity (2019)",
+        "sourceUrl": "https://onlinelibrary.wiley.com/doi/10.1002/oby.22412",
+        "keyFindings": ["Регулярный мониторинг ускоряет снижение веса", "Частота логирования коррелирует с результатом"]
+      },
+      {
+        "id": "time-lag",
+        "title": "Задержка результатов похудения",
+        "description": "Снижение веса часто происходит с задержкой, что влияет на мотивацию пользователей",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_23.png",
+        "insight": "Плато через несколько недель",
+        "source": "[16] International Journal of Obesity (2016)",
+        "sourceUrl": "https://www.nature.com/articles/ijo201613",
+        "keyFindings": ["Плато веса возникает через несколько недель", "Результаты проявляются с задержкой"]
+      },
+      {
+        "id": "triggers-heatmap",
+        "title": "Триггеры пищевого поведения",
+        "description": "Переедание часто связано с эмоциональными и социальными триггерами",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_24.png",
+        "insight": "Стресс — главный триггер",
+        "source": "[17] Appetite (2015)",
+        "sourceUrl": "https://www.acumenresearchandconsulting.com/artificial-intelligence-market",
+        "keyFindings": ["Стресс — главный триггер переедания", "Вечернее время повышает риск срывов"]
+      },
+      {
+        "id": "combined-therapy",
+        "title": "Комбинированная терапия",
+        "description": "Сочетание диеты, физической активности и поведенческой терапии дает лучший результат",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_27.png",
+        "insight": "Синергия методов",
+        "source": "[18] JAMA (2018)",
+        "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2673150",
+        "keyFindings": ["Комбинированный подход наиболее эффективен", "Синергия методов усиливает результат"]
+      },
+      {
+        "id": "personalization",
+        "title": "Персонализация vs универсальный подход",
+        "description": "Персонализированные программы снижения веса более эффективны, чем универсальные. Three Steps to Building Better Habits",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_26.png",
+        "insight": "Персонализация эффективнее",
+        "source": "[19] James Clear (2024)",
+        "sourceUrl": "https://jamesclear.com/three-steps-habit-change",
+        "keyFindings": ["Персонализация повышает эффективность диеты", "Индивидуальные реакции на пищу сильно различаются"]
+      },
+      {
+        "id": "lifetime-value",
+        "title": "Долгосрочная ценность здоровья",
+        "description": "Устойчивое снижение веса улучшает здоровье и снижает риски в долгосрочной перспективе",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_29.png",
+        "insight": "Долгосрочный эффект",
+        "source": "[20] The Lancet (2016)",
+        "sourceUrl": "https://www.thelancet.com/series/obesity",
+        "keyFindings": ["Даже умеренное снижение веса снижает смертность", "Долгосрочные эффекты превышают краткосрочные"]
+      },
+      {
+        "id": "habit-formation",
+        "title": "Формирование привычек",
+        "description": "Формирование устойчивых привычек занимает в среднем от 21 до 66 дней",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_30.png",
+        "insight": "66 дней для привычки",
+        "source": "[21] European Journal of Social Psychology (2009)",
+        "sourceUrl": "https://onlinelibrary.wiley.com/doi/10.1002/ejsp.674",
+        "keyFindings": ["Среднее время формирования привычки — 66 дней", "Автоматизация поведения требует повторений"]
+      }
+    ],
+    "cta": {
+      "text": "Все графики",
+      "link": "/charts.html"
+    }
+  },
+  "seo": {
+    "visible": true,
+    "title": "Графики BMI — Статистика ожирения",
+    "description": "Научные данные о связи BMI и здоровья, статистика ожирения в мире"
+  }
+}

@@ -24,6 +24,27 @@
       "text": "Узнать больше",
       "link": "#research",
       "style": "secondary"
+    },
+    "promoBanner": {
+      "title": "NutriChat",
+      "subtitle": "ИИ-платформа для персонализированного контроля питания и здоровья",
+      "logo": "/assets/images/logos/nutrichat.png",
+      "url": "https://p1.nutrichat.ru",
+      "target": "_blank",
+      "badges": [
+        {"label": "AI Engine", "value": "GPT-4o + CV", "color": "green"},
+        {"label": "Технологии", "value": "Computer Vision", "color": "blue"},
+        {"label": "Моделирование", "value": "Simulation", "color": "yellow"},
+        {"label": "Voice", "value": "Speech-to-Text", "color": "purple"}
+      ],
+      "features": [
+        "Распознавание продуктов по фото (Computer Vision)",
+        "Голосовой ввод и анализ (Voice Recognition)",
+        "Симуляционное моделирование BMI и рисков",
+        "AI-ассистент с HITL (Human-in-the-Loop)",
+        "Персонализированные планы питания",
+        "Интеграция с лабораторными анализами"
+      ]
     }
   },
   "background": {

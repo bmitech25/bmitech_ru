@@ -1,0 +1,14 @@
+{
+  "id": "nudge",
+  "title": "Nudge экономика",
+  "text": "Персонализированные денежные стимулы повышают adherence",
+  "source": "arXiv",
+  "authors": "",
+  "year": "2023",
+  "order": 10,
+  "status": "published",
+  "url": "https://arxiv.org/abs/2307.00444",
+  "citation": "Финансовые стимулы в изменении поведения // arXiv. 2023",
+  "delay": 3,
+  "duration": 2
+}

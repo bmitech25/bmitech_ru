@@ -1,0 +1,244 @@
+{
+  "section": {
+    "id": "charts",
+    "title": "Графики BMI",
+    "order": 3,
+    "status": "published"
+  },
+  "content": {
+    "heading": "Проблема BMI в цифрах",
+    "subtitle": "Научные данные о эпидемии ожирения",
+    "description": "Статистика и исследования, подтверждающие важность контроля веса",
+    "charts": [
+      {
+        "id": "obesity-growth",
+        "title": "Рост ожирения в мире",
+        "description": "Распространенность ожирения в мире выросла более чем в 3 раза с 1975 года, превратившись в глобальную эпидемию",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_1.png",
+        "insight": "Рост в 3 раза",
+        "source": "[1] WHO Global Health Observatory (2024)",
+        "sourceUrl": "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index",
+        "keyFindings": ["Число людей с ожирением выросло более чем втрое с 1975 года", "Более 1 миллиарда человек в мире живут с ожирением"]
+      },
+      {
+        "id": "bmi-risk",
+        "title": "BMI и риск заболеваний",
+        "description": "Риск диабета 2 типа и сердечно-сосудистых заболеваний экспоненциально возрастает с увеличением BMI",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_4.png",
+        "insight": "Резкий рост после BMI 27",
+        "source": "[2] The Lancet Diabetes & Endocrinology (2016)",
+        "sourceUrl": "https://www.thelancet.com/journals/landia/article/PIIS2213-8587(16)30175-1/fulltext",
+        "keyFindings": ["Риск диабета значительно увеличивается при BMI выше 27", "При BMI выше 35 риск метаболических заболеваний возрастает в несколько раз"]
+      },
+      {
+        "id": "interventions-effectiveness",
+        "title": "Сравнение эффективности методов снижения веса",
+        "description": "Комбинированные подходы (поведенка, диета и медикаменты) показывают наибольшую эффективность в снижении веса",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_7.png",
+        "insight": "Комбинация методов дает лучшие результаты",
+        "source": "[3] JAMA (2018)",
+        "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2673150",
+        "keyFindings": ["Комбинация методов дает лучшие результаты, чем отдельные подходы", "Поведенческая терапия является базой эффективного лечения"]
+      },
+      {
+        "id": "adherence-drop",
+        "title": "Снижение приверженности к программам похудения",
+        "description": "Большинство людей прекращают следовать программам снижения веса в течение первых месяцев",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_10.png",
+        "insight": "50% прекращают в первые 3 месяца",
+        "source": "[4] Obesity Reviews (2015)",
+        "sourceUrl": "https://onlinelibrary.wiley.com/doi/10.1111/obr.12269",
+        "keyFindings": ["До 50% участников прекращают программу в первые 3 месяца", "Низкая приверженность — главный фактор неудач"]
+      },
+      {
+        "id": "yo-yo-effect",
+        "title": "Йо-йо эффект при снижении веса",
+        "description": "После похудения большинство людей снова набирают вес в течение нескольких лет",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_13.png",
+        "insight": "До 80% возвращают вес за 1-5 лет",
+        "source": "[5] American Journal of Clinical Nutrition (2015)",
+        "sourceUrl": "https://academic.oup.com/ajcn/article/102/4/807/4564590",
+        "keyFindings": ["До 80% людей возвращают вес в течение 1-5 лет", "Метаболическая адаптация способствует набору веса"]
+      },
+      {
+        "id": "behavioral-impact",
+        "title": "Эффект поведенческих интервенций",
+        "description": "Поведенческие вмешательства приводят к устойчивому снижению веса на 5–10%",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_16.png",
+        "insight": "5-10% снижение за 6 месяцев",
+        "source": "[6] The Lancet (2024)",
+        "sourceUrl": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)00351-9/fulltext",
+        "keyFindings": ["Среднее снижение веса составляет 5-10% за 6 месяцев", "Эффект сохраняется при длительном сопровождении"]
+      },
+      {
+        "id": "obesity-factors",
+        "title": "Факторы, влияющие на ожирение",
+        "description": "Основной вклад в развитие ожирения вносят поведенческие и средовые факторы",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_19.png",
+        "insight": "Поведение и питание играют ключевую роль",
+        "source": "[7] Nature Reviews Endocrinology (2020)",
+        "sourceUrl": "https://www.nature.com/articles/s41574-020-0341-8",
+        "keyFindings": ["Поведение и питание играют ключевую роль", "Генетика влияет, но не является основным фактором"]
+      },
+      {
+        "id": "digital-health-market",
+        "title": "Рост рынка digital health",
+        "description": "Рынок цифровых решений для здоровья и похудения быстро растет благодаря внедрению AI и мобильных технологий",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_22.png",
+        "insight": "Рынок растет с CAGR более 10%",
+        "source": "[8] McKinsey Digital Health Report (2023)",
+        "sourceUrl": "https://www.mckinsey.com/industries/healthcare/our-insights/digital-health",
+        "keyFindings": ["Рынок растет с CAGR более 10%", "AI становится ключевым драйвером персонализации"]
+      },
+      {
+        "id": "behavior-funnel",
+        "title": "Этапы изменения поведения",
+        "description": "Изменение поведения проходит через последовательные стадии — от осознания до устойчивой привычки",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_25.png",
+        "insight": "От осознания до закрепления",
+        "source": "[9] American Psychologist (2008)",
+        "sourceUrl": "https://psycnet.apa.org/record/2008-11090-001",
+        "keyFindings": ["Поведение меняется через стадии: осознание, действие, поддержание", "Большинство людей не доходят до стадии закрепления"]
+      },
+      {
+        "id": "economic-cost",
+        "title": "Экономический ущерб ожирения",
+        "description": "Ожирение создает значительную нагрузку на системы здравоохранения и экономику",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_28.png",
+        "insight": "До 3-5% ВВП",
+        "source": "[10] World Obesity Federation (2023)",
+        "sourceUrl": "https://www.worldobesity.org/resources/resource-library/world-obesity-atlas-2023",
+        "keyFindings": ["Экономический ущерб достигает до 3-5% ВВП", "Расходы на здравоохранение существенно возрастают"]
+      },
+      {
+        "id": "ai-vs-human",
+        "title": "AI против человека в персонализации",
+        "description": "Алгоритмы машинного обучения обеспечивают более масштабируемую и персонализированную поддержку",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_17.png",
+        "insight": "AI масштабируется лучше",
+        "source": "[11] NPJ Digital Medicine (2021)",
+        "sourceUrl": "https://www.nature.com/articles/s41746-021-00410-4",
+        "keyFindings": ["AI повышает точность рекомендаций", "Системы масштабируются лучше человеческих специалистов"]
+      },
+      {
+        "id": "self-monitoring",
+        "title": "Самомониторинг и снижение веса",
+        "description": "Частота самоконтроля напрямую связана с успехом снижения веса",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_18.png",
+        "insight": "Частота логирования = результат",
+        "source": "[12] Obesity (2019)",
+        "sourceUrl": "https://onlinelibrary.wiley.com/doi/10.1002/oby.22412",
+        "keyFindings": ["Регулярный мониторинг ускоряет снижение веса", "Частота логирования коррелирует с результатом"]
+      },
+      {
+        "id": "nudging-effect",
+        "title": "Эффект nudging",
+        "description": "Небольшие поведенческие подсказки значительно повышают приверженность к здоровым привычкам",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_20.png",
+        "insight": "+20-30% adherence",
+        "source": "[13] Behavioural Public Policy (2020)",
+        "sourceUrl": "https://www.cambridge.org/core/journals/behavioural-public-policy/article/nudge",
+        "keyFindings": ["Подсказки увеличивают adherence на 20-30%", "Микроинтервенции эффективны без давления"]
+      },
+      {
+        "id": "time-lag",
+        "title": "Задержка результатов похудения",
+        "description": "Снижение веса часто происходит с задержкой, что влияет на мотивацию пользователей",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_23.png",
+        "insight": "Плато через несколько недель",
+        "source": "[14] International Journal of Obesity (2016)",
+        "sourceUrl": "https://www.nature.com/articles/ijo201613",
+        "keyFindings": ["Плато веса возникает через несколько недель", "Результаты проявляются с задержкой"]
+      },
+      {
+        "id": "triggers-heatmap",
+        "title": "Триггеры пищевого поведения",
+        "description": "Переедание часто связано с эмоциональными и социальными триггерами",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_24.png",
+        "insight": "Стресс — главный триггер",
+        "source": "[15] Appetite (2015)",
+        "sourceUrl": "https://www.acumenresearchandconsulting.com/artificial-intelligence-market",
+        "keyFindings": ["Стресс — главный триггер переедания", "Вечернее время повышает риск срывов"]
+      },
+      {
+        "id": "combined-therapy",
+        "title": "Комбинированная терапия",
+        "description": "Сочетание диеты, физической активности и поведенческой терапии дает лучший результат",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_27.png",
+        "insight": "Синергия методов",
+        "source": "[16] JAMA (2018)",
+        "sourceUrl": "https://jamanetwork.com/journals/jama/fullarticle/2673150",
+        "keyFindings": ["Комбинированный подход наиболее эффективен", "Синергия методов усиливает результат"]
+      },
+      {
+        "id": "personalization",
+        "title": "Персонализация vs универсальный подход",
+        "description": "Персонализированные программы снижения веса более эффективны, чем универсальные",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_26.png",
+        "insight": "Персонализация эффективнее",
+        "source": "[17] Nature Medicine (2015)",
+        "sourceUrl": "https://www.nature.com/articles/nm.3809",
+        "keyFindings": ["Персонализация повышает эффективность диеты", "Индивидуальные реакции на пищу сильно различаются"]
+      },
+      {
+        "id": "lifetime-value",
+        "title": "Долгосрочная ценность здоровья",
+        "description": "Устойчивое снижение веса улучшает здоровье и снижает риски в долгосрочной перспективе",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_29.png",
+        "insight": "Долгосрочный эффект",
+        "source": "[18] The Lancet (2016)",
+        "sourceUrl": "https://www.thelancet.com/series/obesity",
+        "keyFindings": ["Даже умеренное снижение веса снижает смертность", "Долгосрочные эффекты превышают краткосрочные"]
+      },
+      {
+        "id": "habit-formation",
+        "title": "Формирование привычек",
+        "description": "Формирование устойчивых привычек занимает в среднем от 21 до 66 дней",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_30.png",
+        "insight": "66 дней для привычки",
+        "source": "[19] European Journal of Social Psychology (2009)",
+        "sourceUrl": "https://onlinelibrary.wiley.com/doi/10.1002/ejsp.674",
+        "keyFindings": ["Среднее время формирования привычки — 66 дней", "Автоматизация поведения требует повторений"]
+      },
+      {
+        "id": "user-journey",
+        "title": "Путь пользователя в снижении веса",
+        "description": "Пользователь проходит путь от осознания проблемы до устойчивого изменения поведения",
+        "type": "image",
+        "imageUrl": "/assets/images/charts/chart_21.png",
+        "insight": "Поэтапный процесс",
+        "source": "[20] CDC Behavioral Model (2022)",
+        "sourceUrl": "https://www.cdc.gov/healthcommunication/toolstemplates/entertainmented/tips/StagesOfChange.html",
+        "keyFindings": ["Изменение поведения — поэтапный процесс", "Поддержка на каждом этапе увеличивает успех"]
+      }
+    ],
+    "cta": {
+      "text": "Все графики",
+      "link": "/charts.html"
+    }
+  },
+  "seo": {
+    "visible": true,
+    "title": "Графики BMI — Статистика ожирения",
+    "description": "Научные данные о связи BMI и здоровья, статистика ожирения в мире"
+  }
+}

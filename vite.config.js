@@ -47,7 +47,8 @@ export default defineConfig({
         admin: resolve(__dirname, 'src/admin/index.html'),
         privacy: resolve(__dirname, 'src/privacy.html'),
         terms: resolve(__dirname, 'src/terms.html'),
-        cookies: resolve(__dirname, 'src/cookies.html')
+        cookies: resolve(__dirname, 'src/cookies.html'),
+        charts: resolve(__dirname, 'src/charts.html')
       }
     }
   },

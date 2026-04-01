@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light-corporate" data-el-id="html">
+<head data-el-id="head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Primary Meta Tags -->
+  <title data-el-id="meta-title">Графики BMI — Статистика ожирения | BMITECH</title>
+  <meta name="title" content="Графики BMI — Статистика ожирения">
+  <meta name="description" content="Научные данные о связи BMI и здоровья, статистика ожирения в мире. Все графики и исследования">
+  <meta name="author" content="BMITECH">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bmitech.ru/charts.html">
+  <meta property="og:title" content="Графики BMI — Статистика ожирения">
+  <meta property="og:description" content="Научные данные о связи BMI и здоровья">
+  <meta property="og:image" content="/assets/images/og-image.png">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://bmitech.ru/charts.html">
+  <meta property="twitter:title" content="Графики BMI">
+  <meta property="twitter:description" content="Научные данные о связи BMI и здоровья">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg" data-el-id="link-favicon">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/styles/main.css" data-el-id="link-styles">
+</head>
+<body data-el-id="body">
+  <!-- Header -->
+  <header class="header" id="header" data-el-id="header">
+    <div class="container header-inner" data-el-id="header-inner">
+      <a href="/" class="logo" data-content="logo" data-el-id="logo">BMITECH</a>
+      
+      <nav class="nav" data-el-id="nav">
+        <ul class="nav-list" id="navList" data-el-id="nav-list">
+          <!-- Navigation loaded from JSON -->
+        </ul>
+        
+        <a href="#contact" class="btn btn-sm" data-content="header-cta" data-el-id="header-cta">Связаться</a>
+        
+        <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" data-el-id="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main data-el-id="main">
+    <!-- Page Header -->
+    <div class="container" style="padding-top: 100px; padding-bottom: 32px;">
+      <div class="text-center">
+        <h1>Графики и статистика</h1>
+        <p class="subtitle" style="max-width: 600px; margin: 16px auto 0;">Научные данные о проблеме ожирения и влиянии BMI на здоровье</p>
+        <div class="hero-buttons" style="margin-top: 24px;">
+          <a href="#charts-list" class="btn btn-primary">К графикам</a>
+          <a href="/#research" class="btn">На главную</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts List Section -->
+    <section class="section" id="charts-list" style="padding-top: 0;" data-el-id="section-charts">
+      <div class="container" data-el-id="charts-container">
+        <div class="charts-grid" id="chartsGrid" data-el-id="charts-grid">
+          <!-- Charts loaded from JSON -->
+        </div>
+        
+        <div class="text-center mt-lg">
+          <a href="#contact" class="btn btn-primary" data-content="charts-cta-bottom">Получить консультацию</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Summary Section -->
+    <section class="section" id="research-summary" style="background-color: var(--bg-secondary);">
+      <div class="container">
+        <div class="text-center" style="max-width: 700px; margin: 0 auto;">
+          <h2>Почему это важно?</h2>
+          <p class="subtitle">Статистика показывает, что комплексный подход к снижению веса работает лучше всего. Поведенческая терапия в сочетании с правильным питанием даёт устойчивые результаты в 85% случаев.</p>
+          <div style="margin-top: 32px;">
+            <a href="/#research" class="btn btn-secondary">Подробнее в исследованиях</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="background-color: var(--bg-secondary);" data-el-id="section-contact">
+      <div class="container" data-el-id="contact-container">
+        <div class="section-header" data-el-id="contact-header">
+          <h2 data-content="contact-heading" data-el-id="contact-heading">Свяжитесь с нами</h2>
+          <p class="subtitle" data-content="contact-subtitle" data-el-id="contact-subtitle"></p>
+        </div>
+        
+        <div class="contact-grid" data-el-id="contact-grid">
+          <div class="contact-info" id="contactInfo" data-el-id="contact-info">
+            <!-- Contact info loaded from JSON -->
+          </div>
+          
+          <form class="contact-form" id="contactForm" data-el-id="contact-form">
+            <div class="form-group" data-el-id="form-group-name">
+              <label class="form-label" for="name">Имя *</label>
+              <input type="text" id="name" name="name" class="form-input" required placeholder="Ваше имя" data-el-id="input-name">
+            </div>
+            
+            <div class="form-group" data-el-id="form-group-email">
+              <label class="form-label" for="email">Email *</label>
+              <input type="email" id="email" name="email" class="form-input" required placeholder="example@mail.ru" data-el-id="input-email">
+            </div>
+            
+            <div class="form-group" data-el-id="form-group-phone">
+              <label class="form-label" for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+7 (999) 123-45-67" data-el-id="input-phone">
+            </div>
+            
+            <div class="form-group" data-el-id="form-group-message">
+              <label class="form-label" for="message">Сообщение *</label>
+              <textarea id="message" name="message" class="form-textarea" required placeholder="Ваше сообщение..." data-el-id="input-message"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary btn-lg" data-content="form-submit" data-el-id="form-submit">Отправить</button>
+            
+            <p class="form-privacy" data-el-id="form-privacy">
+              Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html" data-el-id="privacy-link">политикой конфиденциальности</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" data-el-id="footer">
+    <div class="container" data-el-id="footer-container">
+      <div class="footer-grid" data-el-id="footer-grid">
+        <div class="footer-brand" data-el-id="footer-brand">
+          <a href="/" class="logo" data-el-id="footer-logo">BMITECH</a>
+          <p class="footer-description" data-content="footer-description" data-el-id="footer-description"></p>
+        </div>
+        
+        <div data-el-id="footer-company-wrapper">
+          <h4 class="footer-title" data-el-id="footer-company-title">Компания</h4>
+          <ul class="footer-links" id="footerCompanyLinks" data-el-id="footer-company-links">
+            <!-- Footer links loaded from JSON -->
+          </ul>
+        </div>
+        
+        <div data-el-id="footer-legal-wrapper">
+          <h4 class="footer-title" data-el-id="footer-legal-title">Правовая информация</h4>
+          <ul class="footer-links" id="footerLegalLinks" data-el-id="footer-legal-links">
+            <!-- Legal links loaded from JSON -->
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom" data-el-id="footer-bottom">
+        <p class="footer-requisites" id="footerRequisites" data-el-id="footer-requisites">
+          <!-- Requisites loaded from JSON -->
+        </p>
+        <p class="footer-copyright" id="footerCopyright" data-el-id="footer-copyright">
+          <!-- Copyright loaded from JSON -->
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Style Switcher -->
+  <div class="style-switcher" data-el-id="style-switcher">
+    <button data-theme="dark-tech" data-el-id="theme-dark-tech">Dark Tech</button>
+    <button data-theme="light-corporate" class="active" data-el-id="theme-light-corporate">Light Corp</button>
+    <button data-theme="dark-eco" data-el-id="theme-dark-eco">Dark Eco</button>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="/js/main.js" data-el-id="script-main"></script>
+</body>
+</html>

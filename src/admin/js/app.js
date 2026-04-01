@@ -14,6 +14,12 @@ class CMS {
     this.updateSaveButton();
     this.initResize();
     
+    // Check URL hash for initial view
+    const hashView = location.hash.slice(1);
+    if (hashView) {
+      this.switchView(hashView);
+    }
+    
     document.getElementById('preview-template')?.addEventListener('change', () => {
       if (this.currentBlock) {
         this.renderPreview(this.currentBlock);
@@ -170,8 +176,15 @@ class CMS {
     document.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', (e) => {
         e.preventDefault();
-        this.switchView(item.dataset.view);
+        const view = item.dataset.view;
+        this.switchView(view);
+        history.pushState({ view }, '', `#${view}`);
       });
+    });
+
+    window.addEventListener('popstate', (e) => {
+      const view = e.state?.view || location.hash.slice(1) || 'blocks';
+      this.switchView(view);
     });
 
     document.getElementById('blocks-list').addEventListener('click', (e) => {
@@ -273,6 +286,31 @@ class CMS {
         </div>
         <div class="badges-list" id="block-badges-list"></div>
       </div>
+      ${block.data?.section?.id === 'partners' ? `
+      <div class="images-helper" id="images-helper">
+        <div class="images-helper-header">
+          <span class="images-helper-title">🖼️ Изображения партнёров</span>
+          <button class="btn btn-secondary btn-sm" onclick="window.cms.refreshImages()">↻ Обновить</button>
+        </div>
+        <div class="images-list" id="images-list">
+          <div class="image-item" onclick="window.cms.insertImageUrl('/images/logos/fsi.svg')">
+            <img src="/images/logos/fsi.svg" alt="ФСИ">
+            <span>fsi.svg</span>
+          </div>
+          <div class="image-item" onclick="window.cms.insertImageUrl('/images/logos/mipt.svg')">
+            <img src="/images/logos/mipt.svg" alt="МФТИ">
+            <span>mipt.svg</span>
+          </div>
+        </div>
+        <p class="images-helper-hint">💡 Добавьте поле <code>logoImage</code> в JSON партнёра:</p>
+        <pre class="image-example">"logoImage": {
+  "src": "/images/logos/имя.svg",
+  "alt": "Название",
+  "width": 60,
+  "height": 60
+}</pre>
+      </div>
+      ` : ''}
     `;
 
     // Render badges for this block
@@ -391,6 +429,66 @@ class CMS {
       this.renderPreview(this.currentBlock);
     } catch(e) {
       this.log('Ошибка JSON: ' + e.message, 'error');
+    }
+  }
+
+  insertImageUrl(url) {
+    const textarea = document.getElementById('panel-editor');
+    if (!textarea || !this.currentBlock) return;
+    
+    try {
+      const data = JSON.parse(textarea.value);
+      if (!data.content?.items) {
+        this.log('Нет массива items для добавления изображения', 'warning');
+        return;
+      }
+      
+      // Prompt for partner selection
+      const partnerIndex = prompt(`Введите номер партнёра (1-${data.content.items.length}):`);
+      const idx = parseInt(partnerIndex) - 1;
+      
+      if (isNaN(idx) || idx < 0 || idx >= data.content.items.length) {
+        this.log('Неверный номер партнёра', 'error');
+        return;
+      }
+      
+      // Add logoImage to the partner
+      if (!data.content.items[idx].logoImage) {
+        data.content.items[idx].logoImage = {};
+      }
+      data.content.items[idx].logoImage.src = url;
+      data.content.items[idx].logoImage.alt = data.content.items[idx].name || '';
+      data.content.items[idx].logoImage.width = 60;
+      data.content.items[idx].logoImage.height = 60;
+      
+      textarea.value = JSON.stringify(data, null, 2);
+      this.currentBlock.data = data;
+      this.renderPreview(this.currentBlock);
+      this.log(`Изображение добавлено к партнёру: ${data.content.items[idx].name}`, 'success');
+    } catch(e) {
+      this.log('Ошибка JSON: ' + e.message, 'error');
+    }
+  }
+
+  async refreshImages() {
+    const container = document.getElementById('images-list');
+    if (!container) return;
+    
+    container.innerHTML = '<p style="color: var(--text-secondary); font-size: 12px;">Загрузка...</p>';
+    
+    try {
+      const response = await fetch('/admin/api/images');
+      if (!response.ok) throw new Error('Failed to fetch');
+      const images = await response.json();
+      
+      container.innerHTML = images.map(img => `
+        <div class="image-item" onclick="window.cms.insertImageUrl('${img}')">
+          <img src="${img}" alt="${img.split('/').pop()}">
+          <span>${img.split('/').pop()}</span>
+        </div>
+      `).join('');
+    } catch(e) {
+      container.innerHTML = '<p style="color: var(--accent-red); font-size: 12px;">Не удалось загрузить изображения</p>';
     }
   }
 

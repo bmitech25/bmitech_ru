@@ -150,12 +150,83 @@
         <div class="stats" id="aboutStats" data-el-id="about-stats">
           <!-- Stats loaded from JSON -->
         </div>
-        
+         
         <div class="mt-lg" data-el-id="about-values-wrapper">
-          <h3 data-el-id="about-values-title">Наши ценности</h3>
-          <div class="grid grid-3 mt-md" id="aboutValues" data-el-id="about-values">
-            <!-- Values loaded from JSON -->
+          <h3>Подход к созданию продукта</h3>
+          <div class="grid grid-4 mt-md" id="productApproach" data-el-id="about-values">
+            <div class="card">
+              <h4>Исследование</h4>
+              <p class="text-accent">User Research & Needs Assessment</p>
+              <ul class="mt-sm">
+                <li>Persona Development</li>
+                <li>Job-to-be-Done Analysis</li>
+                <li>Pain Points Mapping</li>
+                <li>Hypothesis Validation</li>
+                <li>Feedback Loop</li>
+              </ul>
+              <div class="badges mt-sm">
+                <span class="badge badge-pill" title="User Modeling">User Modeling</span>
+                <span class="badge badge-pill" title="Job-to-be-Done">JTBD</span>
+                <span class="badge badge-pill" title="Customer Journey Mapping">CJM</span>
+                <span class="badge badge-pill" title="A/B Testing">A/B</span>
+                <span class="badge badge-pill" title="Net Promoter Score">NPS</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Наука</h4>
+              <p class="text-accent">AI/ML & Behavioral Analytics</p>
+              <ul class="mt-sm">
+                <li>Neural Networks</li>
+                <li>Computer Vision</li>
+                <li>Reinforcement Learning</li>
+                <li>Predictive Modeling</li>
+                <li>Behavioral Interventions</li>
+              </ul>
+              <div class="badges mt-sm">
+                <span class="badge badge-pill" title="Deep Learning">Deep Learning</span>
+                <span class="badge badge-pill" title="Computer Vision">CV</span>
+                <span class="badge badge-pill" title="Reinforcement Learning">RL</span>
+                <span class="badge badge-pill" title="Machine Learning">ML</span>
+                <span class="badge badge-pill" title="Behavioral Interventions">BI</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Бизнес</h4>
+              <p class="text-accent">Business Intelligence & Analytics</p>
+              <ul class="mt-sm">
+                <li>LTV Modeling</li>
+                <li>Churn Prediction</li>
+                <li>Revenue Optimization</li>
+                <li>Customer Segmentation</li>
+                <li>Product Genotype</li>
+              </ul>
+              <div class="badges mt-sm">
+                <span class="badge badge-pill" title="Customer Lifetime Value">CLV</span>
+                <span class="badge badge-pill" title="Machine Learning">ML</span>
+                <span class="badge badge-pill" title="Monthly Recurring Revenue">MRR</span>
+                <span class="badge badge-pill" title="Recency, Frequency, Monetary">RFM</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Инженерия</h4>
+              <p class="text-accent">System Architecture & DevOps</p>
+              <ul class="mt-sm">
+                <li>Microservices</li>
+                <li>Event-Driven Architecture</li>
+                <li>Cloud Infrastructure</li>
+                <li>API Gateway</li>
+                <li>High Load Systems</li>
+              </ul>
+              <div class="badges mt-sm">
+                <span class="badge badge-pill" title="Microservices Architecture">MSA</span>
+                <span class="badge badge-pill" title="Event-Driven Architecture">EDA</span>
+                <span class="badge badge-pill" title="Infrastructure as Code">IaC</span>
+                <span class="badge badge-pill" title="REST / GraphQL">REST/GraphQL</span>
+                <span class="badge badge-pill" title="High Load">HL</span>
+              </div>
+            </div>
           </div>
+        </div>
         </div>
       </div>
     </section>
@@ -170,6 +241,28 @@
         
         <div id="researchSubsections" data-el-id="research-subsections">
           <!-- Research subsections loaded from JSON -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="section" id="charts" data-el-id="section-charts">
+      <div class="container" data-el-id="charts-container">
+        <div class="section-header" data-el-id="charts-header">
+          <h2 data-content="charts-heading" data-el-id="charts-heading">Проблема BMI в цифрах</h2>
+          <p class="subtitle" data-content="charts-subtitle" data-el-id="charts-subtitle">Научные данные о эпидемии ожирения</p>
+        </div>
+        
+        <div class="charts-description" data-el-id="charts-description">
+          <p>Статистика и исследования, подтверждающие важность контроля веса</p>
+        </div>
+        
+        <div class="charts-grid" id="chartsGrid" data-el-id="charts-grid">
+          <!-- Charts loaded from JSON -->
+        </div>
+        
+        <div class="text-center mt-lg" data-el-id="charts-cta-wrapper">
+          <a href="/charts.html" class="btn btn-secondary" data-content="charts-cta" data-el-id="charts-cta">Все графики</a>
         </div>
       </div>
     </section>
@@ -195,12 +288,20 @@
           <p class="subtitle" data-content="product-description" data-el-id="product-description"></p>
         </div>
         
+        <div class="product-badges" id="productBadges" data-el-id="product-badges">
+          <!-- Badges loaded from JSON -->
+        </div>
+        
         <div class="grid grid-3" id="productFeatures" data-el-id="product-features">
           <!-- Product features loaded from JSON -->
         </div>
         
+        <div id="experimentSection" data-el-id="experiment-section">
+          <!-- Experiment section loaded from JSON -->
+        </div>
+        
         <div class="text-center mt-lg" data-el-id="product-cta-wrapper">
-          <a href="#contact" class="btn btn-primary" data-content="product-cta" data-el-id="product-cta">Попробовать бесплатно</a>
+          <a href="#contact" class="btn btn-primary" data-content="product-cta" data-el-id="product-cta">Связаться с нами</a>
         </div>
       </div>
     </section>

@@ -8,6 +8,7 @@
     "menu": [
       { "id": "about", "text": "О нас", "link": "#about" },
       { "id": "research", "text": "Исследования", "link": "#research" },
+      { "id": "charts", "text": "Графики", "link": "/charts.html" },
       { "id": "services", "text": "Услуги", "link": "#services" },
       { "id": "product", "text": "Продукт", "link": "#product" },
       { "id": "partners", "text": "Партнёры", "link": "#partners" },

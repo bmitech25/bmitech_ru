@@ -1,0 +1,14 @@
+{
+  "id": "observer",
+  "title": "Эффект наблюдения",
+  "text": "Даже участие в исследованиях может снижать вес (эффект наблюдения)",
+  "source": "BMC Medical Research",
+  "authors": "",
+  "year": "2012",
+  "order": 20,
+  "status": "published",
+  "url": "https://bmcmedresmethodol.biomedcentral.com/articles/10.1186/1471-2288-12-120",
+  "citation": "Эффект наблюдения в исследованиях体重 // BMC. 2012",
+  "delay": 3,
+  "duration": 2
+}

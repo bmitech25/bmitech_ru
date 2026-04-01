@@ -1,0 +1,12 @@
+{
+  "id": "epidemic",
+  "title": "Масштаб проблемы",
+  "text": "Ожирение — глобальная эпидемия с миллиардами пациентов",
+  "source": "WHO",
+  "year": "2024",
+  "order": 17,
+  "status": "published",
+  "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/weight-loss-drugs-could-help-end-obesity-risks-remain-who-says-2024-12-18/",
+  "citation": "Глобальная эпидемия ожирения // WHO. 2024",
+  "badges": ["1,9 млрд", "650 млн", "3-5% ВВП"]
+}

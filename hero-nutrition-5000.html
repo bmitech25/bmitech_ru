@@ -797,6 +797,7 @@
 
   <script src="./hero-foods-data-5000.js"></script>
   <script>
+    window.allFoods = [...allFoods];
     const seen = {};
     window.allFoods = window.allFoods.filter(f => {
       if (seen[f.name]) return false;

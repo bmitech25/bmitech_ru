@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Data Management — BMITECH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/food/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a href="/" class="logo">BMITECH</a>
+                <nav class="topbar-nav">
+                    <a href="/admin" class="nav-link">CMS</a>
+                    <a href="/food" class="nav-link active">Food Data</a>
+                </nav>
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#prompts" class="sidebar-link active" data-route="prompts">
+                    <span class="sidebar-icon">⌘</span>
+                    <span class="sidebar-label">Промпты</span>
+                    <span class="sidebar-count" id="prompts-count">0</span>
+                </a>
+                <a href="#sources" class="sidebar-link" data-route="sources">
+                    <span class="sidebar-icon">◉</span>
+                    <span class="sidebar-label">Источники</span>
+                    <span class="sidebar-count" id="sources-count">0</span>
+                </a>
+                <a href="#fragments" class="sidebar-link" data-route="fragments">
+                    <span class="sidebar-icon">◫</span>
+                    <span class="sidebar-label">Фрагменты</span>
+                </a>
+                <a href="#relationships" class="sidebar-link" data-route="relationships">
+                    <span class="sidebar-icon">⬡</span>
+                    <span class="sidebar-label">Связи</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <div id="view-prompts" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Промпты</h1>
+                        <p class="view-subtitle">Шаблоны промптов для извлечения, обогащения, валидации и генерации</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-new-prompt">+ Новый промпт</button>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Цель</label>
+                        <select id="filter-prompt-purpose">
+                            <option value="">Все</option>
+                            <option value="extraction">Извлечение</option>
+                            <option value="enrichment">Обогащение</option>
+                            <option value="validation">Валидация</option>
+                            <option value="generation">Генерация</option>
+                            <option value="comparison">Сравнение</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Сущность</label>
+                        <select id="filter-prompt-entity">
+                            <option value="">Все</option>
+                            <option value="product">Продукт</option>
+                            <option value="dish">Блюдо</option>
+                            <option value="cuisine">Кухня</option>
+                            <option value="practice">Практика</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Поиск</label>
+                        <input type="text" id="filter-prompt-search" placeholder="Поиск по названию...">
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table" id="prompts-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Цель</th>
+                                <th>Сущность</th>
+                                <th>Версия</th>
+                                <th>Статус</th>
+                                <th>Обновлено</th>
+                                <th class="actions">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prompts-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-sources" class="view hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Источники</h1>
+                        <p class="view-subtitle">Поисковые системы, научные базы, рестораны, нутриентные базы</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-new-source">+ Новый источник</button>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Тип</label>
+                        <select id="filter-source-type">
+                            <option value="">Все</option>
+                            <option value="WEB_SEARCH">Поисковые</option>
+                            <option value="LLM_SEARCH">LLM-поиск</option>
+                            <option value="SCIENTIFIC">Научные</option>
+                            <option value="RESTAURANT">Рестораны</option>
+                            <option value="NUTRITION_DB">Нутриенты</option>
+                            <option value="WIKI">Вики</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Статус</label>
+                        <select id="filter-source-status">
+                            <option value="">Все</option>
+                            <option value="active">Активные</option>
+                            <option value="paused">Пауза</option>
+                            <option value="error">Ошибка</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Поиск</label>
+                        <input type="text" id="filter-source-search" placeholder="Поиск по названию...">
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="table" id="sources-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Тип</th>
+                                <th>Доверие</th>
+                                <th>Частота</th>
+                                <th>Статус</th>
+                                <th>Последний обход</th>
+                                <th class="actions">Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sources-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="view-fragments" class="view hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Фрагменты данных</h1>
+                        <p class="view-subtitle">Сырые данные, собранные из источников</p>
+                    </div>
+                </div>
+                <div class="empty-state">
+                    <p>Фрагменты появятся после запуска сбора данных</p>
+                </div>
+            </div>
+
+            <div id="view-relationships" class="view hidden">
+                <div class="view-header">
+                    <div>
+                        <h1 class="view-title">Связи</h1>
+                        <p class="view-subtitle">Граф связей между сущностями</p>
+                    </div>
+                </div>
+                <div class="empty-state">
+                    <p>Связи появятся после создания сущностей</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Заголовок</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/food/js/app.js"></script>
+</body>
+</html>

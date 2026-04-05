@@ -25,7 +25,7 @@ def init_db():
     
     conn.commit()
     conn.close()
-    print(f"✅ База данных инициализирована: {DB_PATH}")
+    print(f"[OK] База данных инициализирована: {DB_PATH}")
 
 def get_all_blocks(page=None):
     conn = sqlite3.connect(DB_PATH)
@@ -110,7 +110,7 @@ def export_to_static(output_dir):
 def import_from_content(content_dir):
     content_path = Path(content_dir)
     if not content_path.exists():
-        print(f"⚠️ Папка {content_dir} не найдена")
+        print(f"[WARN] Папка {content_dir} не найдена")
         return
     
     for json_file in content_path.rglob("*.json"):
@@ -123,9 +123,9 @@ def import_from_content(content_dir):
                 page = json_file.parent.name
                 data['section']['page'] = page
                 save_block(block_id, data)
-                print(f"✅ Импортирован: {block_id}")
+                print(f"[OK] Импортирован: {block_id}")
         except Exception as e:
-            print(f"⚠️ Ошибка импорта {json_file}: {e}")
+            print(f"[WARN] Ошибка импорта {json_file}: {e}")
 
 def init_food_module():
     conn = sqlite3.connect(DB_PATH)
@@ -226,7 +226,7 @@ def init_food_module():
 
     conn.commit()
     conn.close()
-    print("✅ Food Data Management tables initialized")
+    print("[OK] Food Data Management tables initialized")
 
 def seed_food_module():
     conn = sqlite3.connect(DB_PATH)
@@ -334,7 +334,7 @@ def seed_food_module():
 
     conn.commit()
     conn.close()
-    print("✅ Food Data Management seed data inserted")
+    print("[OK] Food Data Management seed data inserted")
 
 if __name__ == "__main__":
     init_db()

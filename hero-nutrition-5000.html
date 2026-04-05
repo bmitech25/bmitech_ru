@@ -768,8 +768,9 @@
               <tr>
                 <th data-sort="name" style="cursor:pointer" onclick="sortTable('name')">Продукт <span class="sort-arrow" id="sort-name"></span></th>
                 <th data-sort="protein" style="cursor:pointer" onclick="sortTable('protein')">Б <span class="sort-arrow" id="sort-protein"></span></th>
-                <th data-sort="fat" style="cursor:pointer" onclick="sortTable('fat')">Ж <span class="sort-arrow" id="sort-fat"></span></th>
+                <th data-sort="fat" style="cursor:pointer" onclick="sortTable('fat')">Ж <span class="sort-arrow" id="sort-fat">▼</span></th>
                 <th data-sort="carbs" style="cursor:pointer" onclick="sortTable('carbs')">У <span class="sort-arrow" id="sort-carbs"></span></th>
+                <th data-sort="fiber" style="cursor:pointer" onclick="sortTable('fiber')">Клетч <span class="sort-arrow" id="sort-fiber"></span></th>
                 <th data-sort="calories" style="cursor:pointer" onclick="sortTable('calories')">Ккал <span class="sort-arrow" id="sort-calories"></span></th>
                 <th data-sort="ndi" style="cursor:pointer" onclick="sortTable('ndi')">NDI <span class="sort-arrow" id="sort-ndi"></span></th>
                 <th>Радар</th>
@@ -2142,6 +2143,7 @@ const categoryColors = {
             <td class="product-macro">${m.protein}</td>
             <td class="product-macro">${m.fat}</td>
             <td class="product-macro">${m.carbs}</td>
+            <td class="product-macro">${food.fiber || 0}</td>
             <td class="product-cal">${m.calories}</td>
             <td><span class="product-ndi ${ndiClass}">${food.ndi}</span></td>
             <td>${radarSvg}</td>

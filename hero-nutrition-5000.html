@@ -797,24 +797,22 @@
 
   <script src="./hero-foods-data-5000.js"></script>
   <script>
-    let allFoods = allFoods;
-    // Deduplicate: keep only one entry per name (highest NDI)
     const seen = {};
-    allFoods = allFoods.filter(f => {
+    window.allFoods = window.allFoods.filter(f => {
       if (seen[f.name]) return false;
       seen[f.name] = true;
       return true;
     });
     // Sort by NDI desc to keep best
-    allFoods.sort((a, b) => (b.ndi || 0) - (a.ndi || 0));
+    window.allFoods.sort((a, b) => (b.ndi || 0) - (a.ndi || 0));
     // Re-deduplicate after sort
     const seen2 = {};
-    allFoods = allFoods.filter(f => {
+    window.allFoods = window.allFoods.filter(f => {
       if (seen2[f.name]) return false;
       seen2[f.name] = true;
       return true;
     });
-    console.log('Loaded ' + allFoods.length + ' foods (deduplicated)');
+    console.log('Loaded ' + window.allFoods.length + ' foods (deduplicated)');
 
 const categoryColors = {
       'Мясо и птица': '#58A6FF',
@@ -1288,7 +1286,7 @@ const categoryColors = {
     }
 
     function showTooltip(e, foodId) {
-      const food = allFoods.find(f => f.id === foodId);
+      const food = window.allFoods.find(f => f.id === foodId);
       if (!food) return;
       
       const m = food.macros;
@@ -1565,15 +1563,14 @@ const categoryColors = {
       const avgC = (allFoods.reduce((s, f) => s + f.macros.carbs, 0) / allFoods.length).toFixed(1);
       const avgCal = Math.round(allFoods.reduce((s, f) => s + f.macros.calories, 0) / allFoods.length);
       const avgNdi = Math.round(allFoods.reduce((s, f) => s + f.ndi, 0) / allFoods.length);
-      // R² = variance of NDI / max possible variance
       const meanNdi = avgNdi;
       const variance = allFoods.reduce((s, f) => s + Math.pow(f.ndi - meanNdi, 2), 0) / allFoods.length;
-      const r2 = (1 - variance / 625).toFixed(2); // max variance for 0-100 range
-      return { cats: entries.length, foods: allFoods.length, avgP, avgF, avgC, avgCal, avgNdi, r2 };
+      const r2 = (1 - variance / 625).toFixed(2);
+      return { cats: entries.length, foods: window.allFoods.length, avgP, avgF, avgC, avgCal, avgNdi, r2 };
     }
 
     function renderAllCategories() {
-      const categories = groupByCategory(allFoods);
+      const categories = groupByCategory(window.allFoods);
       const container = document.getElementById('categorySections');
       
       // Group categories by average NDI
@@ -1684,7 +1681,7 @@ const categoryColors = {
     }
 
     function openCategoryPopup(category) {
-      const categories = groupByCategory(allFoods);
+      const categories = groupByCategory(window.allFoods);
       const foods = categories[category] || [];
       const color = getCategoryColor(category);
       
@@ -2186,7 +2183,7 @@ const categoryColors = {
     }
 
     function openRadarPopup(foodId, color) {
-      const food = allFoods.find(f => f.id === foodId);
+      const food = window.allFoods.find(f => f.id === foodId);
       if (!food) return;
       
       const m = food.macros;

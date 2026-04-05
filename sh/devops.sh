@@ -28,14 +28,15 @@ show_menu() {
     echo -e "${CYAN}=== ADMIN ===${NC}"
     echo "3) 🖥️  CMS        - Админ-панель с БД (localhost:9000)"
     echo "4) ⚡ CMS+Dev    - CMS + Vite dev (localhost:5157)"
+    echo "5) 🍕 Food Admin - Food Data Management (localhost:9000/food)"
     echo ""
     echo -e "${CYAN}=== DEPLOY ===${NC}"
-    echo "5) 🌐 Deploy    - bmitech.ru"
-    echo "6) 📱 Deploy    - dev.bmitech.ru"
+    echo "6) 🌐 Deploy    - bmitech.ru"
+    echo "7) 📱 Deploy    - dev.bmitech.ru"
     echo ""
     echo -e "${CYAN}=== TOOLS ===${NC}"
-    echo "7) ✅ Validate  - Проверить JSON"
-    echo "8) 🔍 Check     - Проверить страницы"
+    echo "8) ✅ Validate  - Проверить JSON"
+    echo "9) 🔍 Check     - Проверить страницы"
     echo "0) ❌ Выход"
     echo ""
 }
@@ -85,6 +86,7 @@ run_cms_server() {
     echo ""
     echo -e "${GREEN}🌐 Сайт: http://localhost:9000${NC}"
     echo -e "${GREEN}🌐 Admin: http://localhost:9000/admin${NC}"
+    echo -e "${GREEN}🍕 Food Admin: http://localhost:9000/food${NC}"
     echo -e "${CYAN}💡 Все изменения сохраняются и сразу видны${NC}"
     echo ""
     
@@ -108,6 +110,7 @@ run_cms_dev() {
     echo ""
     echo -e "${GREEN}🌐 CMS API: http://localhost:9000${NC}"
     echo -e "${GREEN}🌐 Admin: http://localhost:5157/admin${NC}"
+    echo -e "${GREEN}🍕 Food Admin: http://localhost:9000/food${NC}"
     echo -e "${CYAN}💡 Админка (Vite) → API (CMS)${NC}"
     echo ""
     
@@ -123,6 +126,24 @@ run_cms_dev() {
     trap "kill $CMS_PID $VITE_PID 2>/dev/null" EXIT
     
     wait
+}
+
+run_food_admin() {
+    cd "$PROJECT_DIR"
+    
+    echo -e "${CYAN}🔄 Освобождение порта 9000...${NC}"
+    fuser -k 9000/tcp 2>/dev/null || true
+    sleep 1
+    
+    echo -e "${GREEN}🚀 Запуск Food Data Management...${NC}"
+    echo ""
+    echo -e "${GREEN}🌐 Сайт: http://localhost:9000${NC}"
+    echo -e "${GREEN}🌐 CMS Admin: http://localhost:9000/admin${NC}"
+    echo -e "${GREEN}🍕 Food Admin: http://localhost:9000/food${NC}"
+    echo -e "${CYAN}💡 Промпты и источники — управление и сбор данных${NC}"
+    echo ""
+    
+    python3 cms_server.py
 }
 
 deploy_prod() {
@@ -224,10 +245,11 @@ while true; do
         2) build_project ;;
         3) run_cms_server ;;
         4) run_cms_dev ;;
-        5) deploy_prod ;;
-        6) deploy_dev ;;
-        7) validate_json ;;
-        8) check_pages ;;
+        5) run_food_admin ;;
+        6) deploy_prod ;;
+        7) deploy_dev ;;
+        8) validate_json ;;
+        9) check_pages ;;
         0)
             echo -e "${GREEN}До свидания! 👋${NC}"
             exit 0

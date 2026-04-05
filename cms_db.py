@@ -257,7 +257,7 @@ def seed_food_module():
          "Ты — кулинарный писатель. Создай описание блюда:\n\nНазвание: {dish_name}\nКухня: {cuisine_name}\nИнгредиенты: {ingredients}\nТехника: {cooking_method}\n\nДлина: {target_length} слов, стиль: {tone}, язык: {language}.\nВключи: историю, описание вкуса, культурный контекст, вариации.",
          '[{"name":"dish_name","type":"string"},{"name":"cuisine_name","type":"string"},{"name":"ingredients","type":"array"},{"name":"cooking_method","type":"string"},{"name":"target_length","type":"integer"},{"name":"tone","type":"string"},{"name":"language","type":"string"}]',
          '{"model":"gpt-4o","temperature":0.7,"max_tokens":4096,"response_format":"text"}',
-         null),
+         None),
         ("prompt_compare", "Сравнительный анализ продуктов", "comparison", "product", 1,
          "Ты — нутрициолог. Сравни продукты:\n\n{product_list}\n\nАспекты: нутриенты, калорийность, ГИ, биодоступность, универсальность, сезонность, аллергены.\n\nВывод: таблица, ключевые различия, рекомендации, научные факты.",
          '[{"name":"product_list","type":"array"}]',

@@ -738,6 +738,7 @@
         <div>
           <div class="popup-title" id="popupTitle">Категория</div>
           <div class="popup-subtitle" id="popupSubtitle">X продуктов</div>
+          <input type="text" id="productSearch" placeholder="Поиск от 3 букв..." style="margin-top:4px;padding:4px 8px;border:1px solid var(--border-color);border-radius:4px;font-size:12px;width:150px;" oninput="filterProducts(this.value)"></div>
         </div>
         <div style="display:flex;gap:6px;align-items:center">
           <button class="popup-fullscreen-btn" id="popupFullscreenBtn" title="Во весь экран" onclick="togglePopupFullscreen()">
@@ -1682,14 +1683,38 @@ const categoryColors = {
       rows.forEach(row => tbody.appendChild(row));
     }
 
+    let currentFoods = [];
+    
+    function filterProducts(query) {
+      query = query.toLowerCase().trim();
+      if (query.length < 3) {
+        // Show all if less than 3 chars
+        document.querySelectorAll('#popupTableBody tr').forEach(row => row.style.display = '');
+        document.getElementById('popupSubtitle').textContent = `${currentFoods.length} продуктов`;
+        return;
+      }
+      const tbody = document.getElementById('popupTableBody');
+      const rows = tbody.querySelectorAll('tr');
+      let visible = 0;
+      rows.forEach(row => {
+        const name = row.querySelector('.product-name').textContent.toLowerCase();
+        const match = name.includes(query);
+        row.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      document.getElementById('popupSubtitle').textContent = `${visible} / ${currentFoods.length} продуктов`;
+    }
+
     function openCategoryPopup(category) {
       const categories = groupByCategory(window.allFoods);
       const foods = categories[category] || [];
+      currentFoods = foods;
       const color = getCategoryColor(category);
       
       document.getElementById('popupTitle').textContent = category;
       document.getElementById('popupTitle').style.color = color;
       document.getElementById('popupSubtitle').textContent = `${foods.length} продуктов`;
+      document.getElementById('productSearch').value = '';
       
       // Category descriptions and facts
       const catInfo = {

@@ -312,8 +312,8 @@ def seed_food_module():
     for s in sources:
         cursor.execute("""
             INSERT OR IGNORE INTO sources
-            (id, type, name, url, credibility_score, crawl_frequency, api_config, rate_limit, status, metadata)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            (id, type, name, url, credibility_score, crawl_frequency, api_config, rate_limit, status, last_crawled_at, metadata)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, s)
 
     schedules = [
@@ -328,8 +328,8 @@ def seed_food_module():
     for sch in schedules:
         cursor.execute("""
             INSERT OR IGNORE INTO crawl_schedules
-            (id, source_id, frequency, error_count, items_collected, items_updated)
-            VALUES (?, ?, ?, ?, ?, ?)
+            (id, source_id, frequency, next_run, last_run, last_status, error_count, items_collected, items_updated)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, sch)
 
     conn.commit()

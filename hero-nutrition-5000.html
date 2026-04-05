@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMITECH — Пищевая экосистема</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --ndi-high: #22c55e;
+      --ndi-medium: #f59e0b;
+      --ndi-low: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #ffffff;
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .hero-viz {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hero-viz h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-viz .subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .palette-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .palette-switcher label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .palette-options {
+      display: flex;
+      gap: 6px;
+    }
+
+    .palette-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .palette-btn:hover { transform: scale(1.1); }
+    .palette-btn.active { border-color: #000; }
+
+    .palette-btn.p0 { background: linear-gradient(135deg, #ccc, #666); }
+    .palette-btn.p1 { background: linear-gradient(135deg, #2d2d2d, #666); }
+    .palette-btn.p2 { background: linear-gradient(135deg, #4a5568, #94a3b8); }
+    .palette-btn.p3 { background: linear-gradient(135deg, #1e3a5f, #3b82f6); }
+    .palette-btn.p4 { background: linear-gradient(135deg, #134e4a, #14b8a6); }
+    .palette-btn.p5 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .palette-btn.p6 { background: linear-gradient(135deg, #dc2626, #f87171); }
+    .palette-btn.p7 { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+    .palette-btn.p8 { background: linear-gradient(135deg, #10b981, #34d399); }
+    .palette-btn.p9 { background: linear-gradient(135deg, #ec4899, #f472b6); }
+    .palette-btn.p10 { background: linear-gradient(135deg, #92400e, #d97706); }
+    .palette-btn.p11 { background: linear-gradient(135deg, #0f766e, #2dd4bf); }
+    .palette-btn.p12 { background: linear-gradient(135deg, #c4b5fd, #e9d5ff); }
+    .palette-btn.p13 { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .palette-btn.p14 { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+
+    .search-box {
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: #58A6FF;
+      box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .sources-tooltip {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .sources-trigger {
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    .sources-content {
+      display: none;
+      position: absolute;
+      left: 0;
+      top: 20px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11px;
+      line-height: 1.6;
+      z-index: 100;
+      min-width: 200px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .sources-content a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .sources-content a:hover {
+      text-decoration: underline;
+    }
+
+    .sources-tooltip:hover .sources-content {
+      display: block;
+    }
+
+    .category-section {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title.high { color: var(--ndi-high); border-color: var(--ndi-high); }
+    .section-title.medium { color: var(--ndi-medium); border-color: var(--ndi-medium); }
+    .section-title.low { color: var(--ndi-low); border-color: var(--ndi-low); }
+
+    .section-meta {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-left: 8px;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      text-align: center;
+    }
+
+    .stat-chip .num {
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .stat-chip .lbl {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+
+    .category-card {
+      background: #fff;
+      border: 0px solid var(--border);
+      border-radius: 8px;
+      padding: 0px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 120px;
+      height: 120px;
+    }
+
+    .category-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0px 8px -5px 8px;
+    }
+
+    .category-name {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-primary);
+    }
+
+    .category-count {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-family: 'IBM Plex Mono', monospace;
+      color: inherit;
+    }
+
+    .square-diagram {
+      width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+    }
+
+    .square-diagram svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend {
+      display: flex;
+      gap: 20px;
+      margin-top: 24px;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Popup */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .popup-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .popup-content {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 1024px;
+      width: 95%;
+      max-height: 95vh;
+      overflow-y: auto;
+    }
+
+    .popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popup-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .popup-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-family: 'IBM Plex Mono', monospace;
+      margin-top: 2px;
+    }
+
+    .popup-close {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-close:hover {
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .popup-fullscreen-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .popup-fullscreen-btn:hover {
+      background: #f1f5f9;
+      color: var(--text-primary);
+    }
+
+    .popup-content.fullscreen {
+      max-width: 98vw;
+      width: 98vw;
+      max-height: 96vh;
+      position: fixed;
+      top: 2vh;
+      left: 1vw;
+    }
+
+    .popup-content.fullscreen .popup-body {
+      flex-wrap: wrap;
+    }
+
+    .popup-content.fullscreen .popup-diagram-side {
+      flex: 0 0 600px;
+    }
+
+    .popup-content.fullscreen .radar-zoom-container {
+      width: 600px;
+      height: 600px;
+    }
+
+    .popup-kbzhu {
+      margin-bottom: 16px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    .popup-kbzhu h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-transform: capitalize;
+    }
+
+    .popup-kbzhu .fact {
+      margin-bottom: 5px;
+      padding-left: 18px;
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    .popup-kbzhu .fact:hover {
+      color: #1e293b;
+    }
+
+    .popup-kbzhu .fact::before {
+      content: '•';
+      position: absolute;
+      left: 4px;
+      color: #94a3b8;
+      font-weight: bold;
+    }
+
+    .kbzhu-item:nth-child(1) .kbzhu-value { color: #58A6FF; }
+    .kbzhu-item:nth-child(2) .kbzhu-value { color: #D29922; }
+    .kbzhu-item:nth-child(3) .kbzhu-value { color: #3FB950; }
+    .kbzhu-item:nth-child(4) .kbzhu-value { color: #64748b; }
+
+    .popup-diagram {
+      margin-bottom: 16px;
+    }
+
+    .popup-body {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .popup-diagram-side {
+      flex: 0 0 480px;
+    }
+
+    .radar-zoom-container {
+      width: 480px;
+      height: 480px;
+      overflow: hidden;
+      cursor: grab;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .radar-zoom-container:active { cursor: grabbing; }
+
+    .radar-zoom-container svg {
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+    }
+
+    .radar-zoom-btn {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      color: #6b7280;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      z-index: 2;
+      padding: 0;
+    }
+
+    .radar-zoom-btn:hover {
+      background: #f3f4f6;
+      border-color: #cbd5e1;
+      color: #374151;
+    }
+
+    .popup-table-wrapper {
+      flex: 1;
+      max-height: 500px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .popup-table-wrapper::-webkit-scrollbar { width: 6px; }
+    .popup-table-wrapper::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
+    .popup-table-wrapper::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .popup-table-wrapper::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    .popup-table-wrapper table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .popup-table-wrapper thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .popup-table-wrapper th {
+      background: #f1f5f9;
+      padding: 6px 8px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 10px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      cursor: pointer;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .popup-table-wrapper td {
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popup-table-wrapper tr:hover { background: #f8fafc; }
+    .popup-table-wrapper tr.cluster-highlight { background: #eff6ff; }
+    .popup-table-wrapper tr.cluster-highlight td { border-bottom-color: #bfdbfe; }
+
+    .popup-diagram svg {
+      width: 500px;
+      height: 500px;
+    }
+
+
+
+    .radar-large {
+      justify-content: center;
+      margin: 16px 0;
+      width: 100%;
+    }
+
+    .radar-large svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .radar-legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .product-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .product-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: transparent;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .sort-arrow {
+      font-size: 10px;
+      margin-left: 2px;
+    }
+
+    .product-table td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-table tr:hover {
+      background: #f8fafc;
+    }
+
+    .product-name {
+      font-weight: 500;
+    }
+
+    .product-macro {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .product-cal {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+    }
+
+    .product-ndi {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .product-ndi.high { background: #dcfce7; color: #166534; }
+    .product-ndi.medium { background: #fef3c7; color: #92400e; }
+    .product-ndi.low { background: #fee2e2; color: #991b1b; }
+
+    .tooltip {
+      position: fixed;
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 11px;
+      pointer-events: none;
+      z-index: 2000;
+      opacity: 0;
+      transition: opacity 0.15s;
+      font-family: 'IBM Plex Sans', sans-serif;
+      max-width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .tooltip.visible {
+      opacity: 1;
+    }
+
+    @media (max-width: 1200px) {
+      .category-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-viz">
+    <h1>Пищевая экосистема</h1>
+    <p class="subtitle">Визуализация нутриентной плотности и калорийности продуктов
+      <span class="sources-tooltip">
+        <span class="sources-trigger">источники</span>
+        <span class="sources-content">
+          <strong>Источники данных:</strong><br>
+          <a href="https://fdc.nal.usda.gov/" target="_blank">USDA FoodData Central</a><br>
+          <a href="https://ru.openfoodfacts.org/" target="_blank">OpenFoodFacts</a><br>
+          <a href="https://health-diet.ru/" target="_blank">Health-Diet.ru</a><br>
+          <a href="https://foodstruct.com/" target="_blank">FoodStruct</a><br>
+          <a href="https://ciqual.anses.fr/" target="_blank">CIQUAL (ANSES)</a><br>
+          <a href="https://www.gov.uk/government/publications/composition-of-foods-integrated-dataset" target="_blank">McCance & Widdowson</a><br>
+          <a href="https://www.nutritionix.com/" target="_blank">Nutritionix API</a><br>
+          <a href="https://platform.fatsecret.com/" target="_blank">FatSecret API</a><br>
+          <a href="https://www.openfoodfacts.org/data" target="_blank">OpenFoodFacts API</a>
+        </span>
+      </span>
+    </p>
+
+    <div class="stats-bar" id="statsBar"></div>
+
+    <div class="palette-switcher">
+      <label>Палитра:</label>
+      <div class="palette-options">
+        <button class="palette-btn p0" data-palette="0" title="Ч/Б"></button>
+        <button class="palette-btn p1 active" data-palette="1" title="Тёмная"></button>
+        <button class="palette-btn p2" data-palette="2" title="Стальная"></button>
+        <button class="palette-btn p3" data-palette="3" title="Синяя"></button>
+        <button class="palette-btn p4" data-palette="4" title="Бирюзовая"></button>
+        <button class="palette-btn p5" data-palette="5" title="Фиолетовая"></button>
+        <button class="palette-btn p6" data-palette="6" title="Красная"></button>
+        <button class="palette-btn p7" data-palette="7" title="Оранжевая"></button>
+        <button class="palette-btn p8" data-palette="8" title="Зелёная"></button>
+        <button class="palette-btn p9" data-palette="9" title="Неоновая"></button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Поиск продукта (3+ буквы)..." autocomplete="off">
+    </div>
+
+    <div id="categorySections"></div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #58A6FF;"></span>
+        <span>Белки</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #D29922;"></span>
+        <span>Жиры</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: #3FB950;"></span>
+        <span>Углеводы</span>
+      </div>
+      <div class="legend-item">
+        <span style="color: var(--text-secondary);">Диаметр = NDI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <div class="popup-header">
+        <div>
+          <div class="popup-title" id="popupTitle">Категория</div>
+          <div class="popup-subtitle" id="popupSubtitle">X продуктов</div>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button class="popup-fullscreen-btn" id="popupFullscreenBtn" title="Во весь экран" onclick="togglePopupFullscreen()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
+            </svg>
+          </button>
+          <button class="popup-close" onclick="closePopup()">&times;</button>
+        </div>
+      </div>
+      
+      <div class="popup-kbzhu" id="popupKbzhu"></div>
+      
+      <div class="popup-body">
+          <div class="popup-diagram-side">
+          <div class="radar-zoom-container" id="radarZoomContainer">
+            <div class="popup-diagram" id="popupDiagram"></div>
+            <button class="radar-zoom-btn" id="radarFitBtn" title="Сбросить масштаб">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="popup-table-wrapper">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th data-sort="name" style="cursor:pointer" onclick="sortTable('name')">Продукт <span class="sort-arrow" id="sort-name"></span></th>
+                <th data-sort="protein" style="cursor:pointer" onclick="sortTable('protein')">Б <span class="sort-arrow" id="sort-protein"></span></th>
+                <th data-sort="fat" style="cursor:pointer" onclick="sortTable('fat')">Ж <span class="sort-arrow" id="sort-fat"></span></th>
+                <th data-sort="carbs" style="cursor:pointer" onclick="sortTable('carbs')">У <span class="sort-arrow" id="sort-carbs"></span></th>
+                <th data-sort="calories" style="cursor:pointer" onclick="sortTable('calories')">Ккал <span class="sort-arrow" id="sort-calories"></span></th>
+                <th data-sort="ndi" style="cursor:pointer" onclick="sortTable('ndi')">NDI <span class="sort-arrow" id="sort-ndi"></span></th>
+                <th>Радар</th>
+              </tr>
+            </thead>
+            <tbody id="popupTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="popup-overlay" id="radarPopup">
+    <div class="popup-content" style="max-width:400px">
+      <div class="popup-header">
+        <div>
+          <div class="popup-title" id="radarProductName">Продукт</div>
+          <div class="popup-subtitle" id="radarProductCategory">Категория</div>
+        </div>
+        <button class="popup-close" onclick="closeRadarPopup()">&times;</button>
+      </div>
+      <div class="radar-large" id="radarLarge"></div>
+    </div>
+  </div>
+
+  <script src="./hero-foods-data-5000.js"></script>
+  <script>
+    let allFoods = allFoods;
+    // Deduplicate: keep only one entry per name (highest NDI)
+    const seen = {};
+    allFoods = allFoods.filter(f => {
+      if (seen[f.name]) return false;
+      seen[f.name] = true;
+      return true;
+    });
+    // Sort by NDI desc to keep best
+    allFoods.sort((a, b) => (b.ndi || 0) - (a.ndi || 0));
+    // Re-deduplicate after sort
+    const seen2 = {};
+    allFoods = allFoods.filter(f => {
+      if (seen2[f.name]) return false;
+      seen2[f.name] = true;
+      return true;
+    });
+    console.log('Loaded ' + allFoods.length + ' foods (deduplicated)');
+
+const categoryColors = {
+      'Мясо и птица': '#58A6FF',
+      'Мясо птицы': '#58A6FF',
+      'Мясо': '#58A6FF',
+      'Рыба и морепродукты': '#39C5CF',
+      'Рыба': '#39C5CF',
+      'Морепродукты': '#39C5CF',
+      'Яйца': '#F97316',
+      'Молочные': '#A371F7',
+      'Крупы и злаки': '#D29922',
+      'Крупы': '#D29922',
+      'Бобовые': '#10B981',
+      'Овощи': '#3FB950',
+      'Овощи (фрукт)': '#3FB950',
+      'Фрукты': '#EC4899',
+      'Ягоды': '#8B5CF6',
+      'Орехи и семена': '#F59E0B',
+      'Орехи': '#F59E0B',
+      'Ореховые пасты': '#F59E0B',
+      'Масла и жиры': '#EAB308',
+      'Масла': '#EAB308',
+      'Сладости': '#F43F5E',
+      'Напитки': '#06B6D4',
+      'Вегетарианские': '#22C55E',
+      'Супы': '#6366F1',
+      'Замороженные': '#3B82F6',
+      'Выпечка': '#F59E0B',
+      'Соусы': '#8B5CF6',
+      'Снеки': '#EC4899',
+      'Специи': '#10B981'
+    };
+
+    const macroColors = {
+      protein: '#58A6FF',
+      fat: '#D29922',
+      carbs: '#3FB950'
+    };
+
+    // 10 color palettes
+    const palettes = {
+      0: { // Black/White grayscale
+        categories: {
+          'Мясо и птица': '#666', 'Мясо птицы': '#666', 'Мясо': '#666',
+          'Рыба и морепродукты': '#888', 'Рыба': '#888', 'Морепродукты': '#888',
+          'Яйца': '#777', 'Молочные': '#999', 'Крупы и злаки': '#aaa', 'Крупы': '#aaa',
+          'Бобовые': '#bbb', 'Овощи': '#ccc', 'Овощи (фрукт)': '#ccc', 'Фрукты': '#ddd',
+          'Ягоды': '#bbb', 'Орехи и семена': '#aaa', 'Орехи': '#aaa', 'Ореховые пасты': '#aaa',
+          'Масла и жиры': '#888', 'Масла': '#888', 'Сладости': '#666', 'Напитки': '#999',
+          'Вегетарианские': '#bbb', 'Супы': '#888', 'Замороженные': '#999', 'Выпечка': '#777',
+          'Соусы': '#aaa', 'Снеки': '#888', 'Специи': '#ccc'
+        },
+        stroke: '#333',
+        grid: '#999',
+        label: '#666',
+        labelAlt: '#999'
+      },
+      1: { // Dark
+        categories: {
+          'Мясо и птица': '#4a5568', 'Мясо птицы': '#4a5568', 'Мясо': '#4a5568',
+          'Рыба и морепродукты': '#718096', 'Рыба': '#718096', 'Морепродукты': '#718096',
+          'Яйца': '#667eea', 'Молочные': '#9f7aea', 'Крупы и злаки': '#ecc94b', 'Крупы': '#ecc94b',
+          'Бобовые': '#48bb78', 'Овощи': '#38a169', 'Овощи (фрукт)': '#38a169', 'Фрукты': '#ed8936',
+          'Ягоды': '#805ad5', 'Орехи и семена': '#d69e2e', 'Орехи': '#d69e2e', 'Ореховые пасты': '#d69e2e',
+          'Масла и жиры': '#c05621', 'Масла': '#c05621', 'Сладости': '#e53e3e', 'Напитки': '#00b5d8',
+          'Вегетарианские': '#68d391', 'Супы': '#667eea', 'Замороженные': '#4299e1', 'Выпечка': '#ed8936',
+          'Соусы': '#b794f4', 'Снеки': '#f687b3', 'Специи': '#68d391'
+        },
+        stroke: '#1a202c',
+        grid: '#4a5568',
+        label: '#4a5568',
+        labelAlt: '#718096'
+      },
+      2: { // Steel
+        categories: {
+          'Мясо и птица': '#3182ce', 'Мясо птицы': '#3182ce', 'Мясо': '#3182ce',
+          'Рыба и морепродукты': '#00b5d8', 'Рыба': '#00b5d8', 'Морепродукты': '#00b5d8',
+          'Яйца': '#ed8936', 'Молочные': '#805ad5', 'Крупы и злаки': '#d69e2e', 'Крупы': '#d69e2e',
+          'Бобовые': '#38a169', 'Овощи': '#10b981', 'Овощи (фрукт)': '#10b981', 'Фрукты': '#ec4899',
+          'Ягоды': '#8b5cf6', 'Орехи и семена': '#f59e0b', 'Орехи': '#f59e0b', 'Ореховые пасты': '#f59e0b',
+          'Масла и жиры': '#eab308', 'Масла': '#eab308', 'Сладости': '#ef4444', 'Напитки': '#06b6d4',
+          'Вегетарианские': '#22c55e', 'Супы': '#6366f1', 'Замороженные': '#3b82f6', 'Выпечка': '#f97316',
+          'Соусы': '#a855f7', 'Снеки': '#ec4899', 'Специи': '#14b8a6'
+        },
+        stroke: '#1e293b',
+        grid: '#64748b',
+        label: '#64748b',
+        labelAlt: '#94a3b8'
+      },
+      3: { // Blue
+        categories: {
+          'Мясо и птица': '#3b82f6', 'Мясо птицы': '#3b82f6', 'Мясо': '#3b82f6',
+          'Рыба и морепродукты': '#06b6d4', 'Рыба': '#06b6d4', 'Морепродукты': '#06b6d4',
+          'Яйца': '#f59e0b', 'Молочные': '#8b5cf6', 'Крупы и злаки': '#f59e0b', 'Крупы': '#f59e0b',
+          'Бобовые': '#14b8a6', 'Овощи': '#22c55e', 'Овощи (фрукт)': '#22c55e', 'Фрукты': '#f472b6',
+          'Ягоды': '#a855f7', 'Орехи и семена': '#eab308', 'Орехи': '#eab308', 'Ореховые пасты': '#eab308',
+          'Масла и жиры': '#ca8a04', 'Масла': '#ca8a04', 'Сладости': '#ef4444', 'Напитки': '#0891b2',
+          'Вегетарианские': '#4ade80', 'Супы': '#6366f1', 'Замороженные': '#60a5fa', 'Выпечка': '#fb923c',
+          'Соусы': '#c084fc', 'Снеки': '#f9a8d4', 'Специи': '#2dd4bf'
+        },
+        stroke: '#1e3a8a',
+        grid: '#60a5fa',
+        label: '#1d4ed8',
+        labelAlt: '#3b82f6'
+      },
+      4: { // Turquoise
+        categories: {
+          'Мясо и птица': '#0891b2', 'Мясо птицы': '#0891b2', 'Мясо': '#0891b2',
+          'Рыба и морепродукты': '#06b6d4', 'Рыба': '#06b6d4', 'Морепродукты': '#06b6d4',
+          'Яйца': '#f59e0b', 'Молочные': '#7c3aed', 'Крупы и злаки': '#eab308', 'Крупы': '#eab308',
+          'Бобовые': '#10b981', 'Овощи': '#34d399', 'Овощи (фрукт)': '#34d399', 'Фрукты': '#2dd4bf',
+          'Ягоды': '#8b5cf6', 'Орехи и семена': '#fbbf24', 'Орехи': '#fbbf24', 'Ореховые пасты': '#fbbf24',
+          'Масла и жиры': '#65a30d', 'Масла': '#65a30d', 'Сладости': '#f43f5e', 'Напитки': '#14b8a6',
+          'Вегетарианские': '#6ee7b7', 'Супы': '#6366f1', 'Замороженные': '#22d3ee', 'Выпечка': '#fb923c',
+          'Соусы': '#a78bfa', 'Снеки': '#f472b6', 'Специи': '#5eead4'
+        },
+        stroke: '#134e4a',
+        grid: '#2dd4bf',
+        label: '#0d9488',
+        labelAlt: '#14b8a6'
+      },
+      5: { // Violet
+        categories: {
+          'Мясо и птица': '#7c3aed', 'Мясо птицы': '#7c3aed', 'Мясо': '#7c3aed',
+          'Рыба и морепродукты': '#8b5cf6', 'Рыба': '#8b5cf6', 'Морепродукты': '#8b5cf6',
+          'Яйца': '#f59e0b', 'Молочные': '#a855f7', 'Крупы и злаки': '#d97706', 'Крупы': '#d97706',
+          'Бобовые': '#22c55e', 'Овощи': '#4ade80', 'Овощи (фрукт)': '#4ade80', 'Фрукты': '#ec4899',
+          'Ягоды': '#c084fc', 'Орехи и семена': '#eab308', 'Орехи': '#eab308', 'Ореховые пасты': '#eab308',
+          'Масла и жиры': '#ca8a04', 'Масла': '#ca8a04', 'Сладости': '#e11d48', 'Напитки': '#06b6d4',
+          'Вегетарианские': '#86efac', 'Супы': '#a855f7', 'Замороженные': '#818cf8', 'Выпечка': '#fb923c',
+          'Соусы': '#c084fc', 'Снеки': '#f9a8d4', 'Специи': '#4ade80'
+        },
+        stroke: '#4c1d95',
+        grid: '#a78bfa',
+        label: '#7c3aed',
+        labelAlt: '#a855f7'
+      },
+      6: { // Red
+        categories: {
+          'Мясо и птица': '#dc2626', 'Мясо птицы': '#dc2626', 'Мясо': '#dc2626',
+          'Рыба и морепродукты': '#ef4444', 'Рыба': '#ef4444', 'Морепродукты': '#ef4444',
+          'Яйца': '#f59e0b', 'Молочные': '#ec4899', 'Крупы и злаки': '#f97316', 'Крупы': '#f97316',
+          'Бобовые': '#16a34a', 'Овощи': '#22c55e', 'Овощи (фрукт)': '#22c55e', 'Фрукты': '#f43f5e',
+          'Ягоды': '#e11d48', 'Орехи и семена': '#ea580c', 'Орехи': '#ea580c', 'Ореховые пасты': '#ea580c',
+          'Масла и жиры': '#c2410c', 'Масла': '#c2410c', 'Сладости': '#be123c', 'Напитки': '#f87171',
+          'Вегетарианские': '#4ade80', 'Супы': '#f43f5e', 'Замороженные': '#f87171', 'Выпечка': '#fb923c',
+          'Соусы': '#f472b6', 'Снеки': '#fb7185', 'Специи': '#86efac'
+        },
+        stroke: '#7f1d1d',
+        grid: '#f87171',
+        label: '#b91c1c',
+        labelAlt: '#dc2626'
+      },
+      7: { // Orange
+        categories: {
+          'Мясо и птица': '#ea580c', 'Мясо птицы': '#ea580c', 'Мясо': '#ea580c',
+          'Рыба и морепродукты': '#f97316', 'Рыба': '#f97316', 'Морепродукты': '#f97316',
+          'Яйца': '#eab308', 'Молочные': '#f59e0b', 'Крупы и злаки': '#d97706', 'Крупы': '#d97706',
+          'Бобовые': '#84cc16', 'Овощи': '#65a30d', 'Овощи (фрукт)': '#65a30d', 'Фрукты': '#fb923c',
+          'Ягоды': '#f59e0b', 'Орехи и семена': '#ca8a04', 'Орехи': '#ca8a04', 'Ореховые пасты': '#ca8a04',
+          'Масла и жиры': '#a16207', 'Масла': '#a16207', 'Сладости': '#dc2626', 'Напитки': '#fbbf24',
+          'Вегетарианские': '#a3e635', 'Супы': '#fb923c', 'Замороженные': '#fdba74', 'Выпечка': '#fcd34d',
+          'Соусы': '#fcd34d', 'Снеки': '#fdba74', 'Специи': '#a3e635'
+        },
+        stroke: '#7c2d12',
+        grid: '#fb923c',
+        label: '#c2410c',
+        labelAlt: '#ea580c'
+      },
+      8: { // Green
+        categories: {
+          'Мясо и птица': '#059669', 'Мясо птицы': '#059669', 'Мясо': '#059669',
+          'Рыба и морепродукты': '#14b8a6', 'Рыба': '#14b8a6', 'Морепродукты': '#14b8a6',
+          'Яйца': '#eab308', 'Молочные': '#22c55e', 'Крупы и злаки': '#84cc16', 'Крупы': '#84cc16',
+          'Бобовые': '#65a30d', 'Овощи': '#4ade80', 'Овощи (фрукт)': '#4ade80', 'Фрукты': '#22d3ee',
+          'Ягоды': '#10b981', 'Орехи и семена': '#a3e635', 'Орехи': '#a3e635', 'Ореховые пасты': '#a3e635',
+          'Масла и жиры': '#65a30d', 'Масла': '#65a30d', 'Сладости': '#ef4444', 'Напитки': '#06b6d4',
+          'Вегетарианские': '#86efac', 'Супы': '#4ade80', 'Замороженные': '#34d399', 'Выпечка': '#a3e635',
+          'Соусы': '#6ee7b7', 'Снеки': '#6ee7b7', 'Специи': '#34d399'
+        },
+        stroke: '#14532d',
+        grid: '#4ade80',
+        label: '#059669',
+        labelAlt: '#10b981'
+      },
+      9: { // Neon
+        categories: {
+          'Мясо и птица': '#ff0080', 'Мясо птицы': '#ff0080', 'Мясо': '#ff0080',
+          'Рыба и морепродукты': '#00ffff', 'Рыба': '#00ffff', 'Морепродукты': '#00ffff',
+          'Яйца': '#ffff00', 'Молочные': '#ff00ff', 'Крупы и злаки': '#ff8000', 'Крупы': '#ff8000',
+          'Бобовые': '#00ff80', 'Овощи': '#80ff00', 'Овощи (фрукт)': '#80ff00', 'Фрукты': '#ff0080',
+          'Ягоды': '#8000ff', 'Орехи и семена': '#ffff00', 'Орехи': '#ffff00', 'Ореховые пасты': '#ffff00',
+          'Масла и жиры': '#ffbf00', 'Масла': '#ffbf00', 'Сладости': '#ff0040', 'Напитки': '#00e5ff',
+          'Вегетарианские': '#00ff40', 'Супы': '#ff00ff', 'Замороженные': '#80dfff', 'Выпечка': '#ffc800',
+          'Соусы': '#bf00ff', 'Снеки': '#ff40a0', 'Специи': '#40ff80'
+        },
+        stroke: '#000000',
+        grid: '#ff00ff',
+        label: '#ff0080',
+        labelAlt: '#00ffff'
+      },
+      10: { // Warm Earth
+        categories: {
+          'Мясо и птица': '#92400e', 'Мясо птицы': '#92400e', 'Мясо': '#92400e',
+          'Рыба и морепродукты': '#0d9488', 'Рыба': '#0d9488', 'Морепродукты': '#0d9488',
+          'Яйца': '#d97706', 'Молочные': '#7c3aed', 'Крупы и злаки': '#a16207', 'Крупы': '#a16207',
+          'Бобовые': '#65a30d', 'Овощи': '#15803d', 'Овощи (фрукт)': '#15803d', 'Фрукты': '#c2410c',
+          'Ягоды': '#7e2f12', 'Орехи и семена': '#b45309', 'Орехи': '#b45309', 'Ореховые пасты': '#b45309',
+          'Масла и жиры': '#78350f', 'Масла': '#78350f', 'Сладости': '#991b1b', 'Напитки': '#0891b2',
+          'Вегетарианские': '#4d7c0f', 'Супы': '#c2410c', 'Замороженные': '#0369a1', 'Выпечка': '#c2410c',
+          'Соусы': '#9a3412', 'Снеки': '#ea580c', 'Специи': '#65a30d'
+        },
+        stroke: '#451a03',
+        grid: '#a16207',
+        label: '#92400e',
+        labelAlt: '#b45309'
+      },
+      11: { // Cool Mint
+        categories: {
+          'Мясо и птица': '#0f766e', 'Мясо птицы': '#0f766e', 'Мясо': '#0f766e',
+          'Рыба и морепродукты': '#14b8a6', 'Рыба': '#14b8a6', 'Морепродукты': '#14b8a6',
+          'Яйца': '#f59e0b', 'Молочные': '#6366f1', 'Крупы и злаки': '#eab308', 'Крупы': '#eab308',
+          'Бобовые': '#22c55e', 'Овощи': '#4ade80', 'Овощи (фрукт)': '#4ade80', 'Фрукты': '#2dd4bf',
+          'Ягоды': '#8b5cf6', 'Орехи и семена': '#fbbf24', 'Орехи': '#fbbf24', 'Ореховые пасты': '#fbbf24',
+          'Масла и жиры': '#ca8a04', 'Масла': '#ca8a04', 'Сладости': '#ec4899', 'Напитки': '#06b6d4',
+          'Вегетарианские': '#6ee7b7', 'Супы': '#2dd4bf', 'Замороженные': '#22d3ee', 'Выпечка': '#fb923c',
+          'Соусы': '#a78bfa', 'Снеки': '#f472b6', 'Специи': '#34d399'
+        },
+        stroke: '#134e4a',
+        grid: '#2dd4bf',
+        label: '#0f766e',
+        labelAlt: '#14b8a6'
+      },
+      12: { // Soft Pastel
+        categories: {
+          'Мясо и птица': '#93c5fd', 'Мясо птицы': '#93c5fd', 'Мясо': '#93c5fd',
+          'Рыба и морепродукты': '#67e8f9', 'Рыба': '#67e8f9', 'Морепродукты': '#67e8f9',
+          'Яйца': '#fcd34d', 'Молочные': '#c4b5fd', 'Крупы и злаки': '#fcd34d', 'Крупы': '#fcd34d',
+          'Бобовые': '#86efac', 'Овощи': '#bbf7d0', 'Овощи (фрукт)': '#bbf7d0', 'Фрукты': '#f9a8d4',
+          'Ягоды': '#d8b4fe', 'Орехи и семена': '#fde047', 'Орехи': '#fde047', 'Ореховые пасты': '#fde047',
+          'Масла и жиры': '#facc15', 'Масла': '#facc15', 'Сладости': '#fda4af', 'Напитки': '#7dd3fc',
+          'Вегетарианские': '#bbf7d0', 'Супы': '#c4b5fd', 'Замороженные': '#bae6fd', 'Выпечка': '#fed7aa',
+          'Соусы': '#e9d5ff', 'Снеки': '#fbcfe8', 'Специи': '#bbf7d0'
+        },
+        stroke: '#1e293b',
+        grid: '#cbd5e1',
+        label: '#64748b',
+        labelAlt: '#94a3b8'
+      },
+      13: { // Mono Red
+        categories: {
+          'Мясо и птица': '#b91c1c', 'Мясо птицы': '#b91c1c', 'Мясо': '#b91c1c',
+          'Рыба и морепродукты': '#dc2626', 'Рыба': '#dc2626', 'Морепродукты': '#dc2626',
+          'Яйца': '#f87171', 'Молочные': '#fca5a5', 'Крупы и злаки': '#ef4444', 'Крупы': '#ef4444',
+          'Бобовые': '#fecaca', 'Овощи': '#fecaca', 'Овощи (фрукт)': '#fecaca', 'Фрукты': '#f87171',
+          'Ягоды': '#fca5a5', 'Орехи и семена': '#ef4444', 'Орехи': '#ef4444', 'Ореховые пасты': '#ef4444',
+          'Масла и жиры': '#991b1b', 'Масла': '#991b1b', 'Сладости': '#7f1d1d', 'Напитки': '#f87171',
+          'Вегетарианские': '#fee2e2', 'Супы': '#f87171', 'Замороженные': '#fca5a5', 'Выпечка': '#fcd34d',
+          'Соусы': '#fecaca', 'Снеки': '#f87171', 'Специи': '#fee2e2'
+        },
+        stroke: '#450a0a',
+        grid: '#f87171',
+        label: '#b91c1c',
+        labelAlt: '#dc2626'
+      },
+      14: { // Mono Blue
+        categories: {
+          'Мясо и птица': '#1e3a8a', 'Мясо птицы': '#1e3a8a', 'Мясо': '#1e3a8a',
+          'Рыба и морепродукты': '#2563eb', 'Рыба': '#2563eb', 'Морепродукты': '#2563eb',
+          'Яйца': '#60a5fa', 'Молочные': '#93c5fd', 'Крупы и злаки': '#3b82f6', 'Крупы': '#3b82f6',
+          'Бобовые': '#bfdbfe', 'Овощи': '#bfdbfe', 'Овощи (фрукт)': '#bfdbfe', 'Фрукты': '#60a5fa',
+          'Ягоды': '#93c5fd', 'Орехи и семена': '#3b82f6', 'Орехи': '#3b82f6', 'Ореховые пасты': '#3b82f6',
+          'Масла и жиры': '#1e40af', 'Масла': '#1e40af', 'Сладости': '#172554', 'Напитки': '#60a5fa',
+          'Вегетарианские': '#dbeafe', 'Супы': '#60a5fa', 'Замороженные': '#93c5fd', 'Выпечка': '#bfdbfe',
+          'Соусы': '#c7d2fe', 'Снеки': '#60a5fa', 'Специи': '#dbeafe'
+        },
+        stroke: '#0c1929',
+        grid: '#60a5fa',
+        label: '#1e3a8a',
+        labelAlt: '#2563eb'
+      }
+    };
+
+    let currentPalette = 1; // Default to Dark
+    let searchQuery = '';
+
+    function getCategoryColor(cat) {
+      return palettes[currentPalette].categories[cat] || '#58A6FF';
+    }
+
+    function getPaletteStyles() {
+      return palettes[currentPalette];
+    }
+
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      searchQuery = e.target.value.toLowerCase();
+      if (searchQuery.length >= 3) {
+        renderAllCategories();
+      } else if (searchQuery.length === 0) {
+        renderAllCategories();
+      }
+    });
+
+    // Palette switcher event handlers
+    document.querySelectorAll('.palette-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.palette-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        currentPalette = parseInt(this.dataset.palette);
+        renderAllCategories();
+      });
+    });
+
+    const tooltip = document.getElementById('tooltip');
+
+    function groupByCategory(foods) {
+      const categories = {};
+      foods.forEach(food => {
+        const cat = food.category;
+        if (!categories[cat]) categories[cat] = [];
+        categories[cat].push(food);
+      });
+      return categories;
+    }
+
+    function getCategoryAvgNDI(foods) {
+      const sum = foods.reduce((acc, f) => acc + f.ndi, 0);
+      return Math.round(sum / foods.length);
+    }
+
+    function getNdiClass(avgNdi) {
+      if (avgNdi >= 85) return 'high';
+      if (avgNdi >= 70) return 'medium';
+      return 'low';
+    }
+
+    function calculateRadius(food) {
+      const cal = food.macros.calories;
+      return Math.max(2, Math.min(6, cal / 40)); // max diameter 12px = radius 6
+    }
+
+    function calculatePosition(food, foodsInGroup) {
+      const m = food.macros;
+      // Normalize relative to max in group
+      const maxP = Math.max(...foodsInGroup.map(f => f.macros.protein), 1);
+      const maxF = Math.max(...foodsInGroup.map(f => f.macros.fat), 1);
+      const maxC = Math.max(...foodsInGroup.map(f => f.macros.carbs), 1);
+      const maxCal = Math.max(...foodsInGroup.map(f => f.macros.calories), 1);
+      
+      const p = m.protein / maxP;
+      const f = m.fat / maxF;
+      const c = m.carbs / maxC;
+      const cal = m.calories / maxCal;
+      
+      // 5 axes: Б(0°), Ж(72°), У(144°), Ккал(216°), NDI(288°)
+      // Angle from normalized values - which macro dominates
+      const totalNorm = p + f + c + cal + (food.ndi / 100);
+      const weights = [p/totalNorm, f/totalNorm, c/totalNorm, cal/totalNorm, (food.ndi/100)/totalNorm];
+      const angles = [0, 2*Math.PI/5, 4*Math.PI/5, 6*Math.PI/5, 8*Math.PI/5];
+      
+      // Weighted angle
+      let angle = 0;
+      for (let i = 0; i < 5; i++) angle += weights[i] * angles[i];
+      
+      // Length = average normalized value (0-1 relative to group)
+      const length = (p + f + c + cal) / 4;
+      
+      // Convert polar to cartesian, shift to 0.5-1 range
+      const x = 0.1 + (length * 0.8 * Math.cos(angle - Math.PI/2) + 1) / 2 * 0.8;
+      const y = 0.1 + (length * 0.8 * Math.sin(angle - Math.PI/2) + 1) / 2 * 0.8;
+      
+      return { x: Math.max(0.1, Math.min(0.9, x)), y: Math.max(0.1, Math.min(0.9, y)), length, ndi: food.ndi };
+    }
+
+    function renderSquareDiagram(containerId, foods, categoryColor, sectionType) {
+      const container = document.getElementById(containerId);
+      const cx = 60, cy = 60;
+      const r = 48;
+      
+      const axes = [
+        { angle: -Math.PI/2, label: 'Б' },
+        { angle: -Math.PI/2 + 2*Math.PI/4, label: 'Ж' },
+        { angle: -Math.PI/2 + 4*Math.PI/4, label: 'У' },
+        { angle: -Math.PI/2 + 6*Math.PI/4, label: 'К' }
+      ];
+      
+      const pentPts = axes.map(a => `${(cx + r * Math.cos(a.angle)).toFixed(2)},${(cy + r * Math.sin(a.angle)).toFixed(2)}`).join(' ');
+      
+      let svg = `<svg viewBox="0 0 120 120" data-el-id="radar-diagram-${containerId}">`;
+      
+      // Diamond outline
+      svg += `<polygon points="${pentPts}" fill="none" stroke="${categoryColor}" stroke-width="1.5"/>`;
+      
+      // Grid (inner at 25%, 50%, 75%)
+      [0.25, 0.5, 0.75].forEach(s => {
+        const gridPts = axes.map(a => `${(cx + r*s * Math.cos(a.angle)).toFixed(2)},${(cy + r*s * Math.sin(a.angle)).toFixed(2)}`).join(' ');
+        svg += `<polygon points="${gridPts}" fill="none" stroke="${categoryColor}" stroke-width="0.75" opacity="0.4"/>`;
+      });
+      
+      // Axis lines from center
+      axes.forEach(a => {
+        svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(a.angle)}" y2="${cy + r * Math.sin(a.angle)}" stroke="${categoryColor}" stroke-width="0.9" opacity="0.5"/>`;
+      });
+      
+      // Axis labels - category color, font-size 10, aligned to corners
+      axes.forEach(a => {
+        const x = cx + (r + 14) * Math.cos(a.angle);
+        const y = cy + (r + 14) * Math.sin(a.angle);
+        let anchor = 'middle';
+        let dy = 0;
+        if (Math.abs(a.angle - (-Math.PI/2)) < 0.1) { anchor = 'middle'; dy = -3; }
+        else if (Math.abs(a.angle - 0) < 0.1) { anchor = 'start'; dy = 3; }
+        else if (Math.abs(a.angle - Math.PI/2) < 0.1) { anchor = 'middle'; dy = 10; }
+        else if (Math.abs(a.angle - Math.PI) < 0.1 || Math.abs(a.angle + Math.PI) < 0.1) { anchor = 'end'; dy = 3; }
+        svg += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" font-size="10" fill="${categoryColor}" font-family="IBM Plex Sans" font-weight="600" text-anchor="${anchor}">${a.label}</text>`;
+      });
+      
+      // Group max for normalization
+      const grpMax = {
+        p: Math.max(...foods.map(f => f.macros.protein), 1),
+        f: Math.max(...foods.map(f => f.macros.fat), 1),
+        c: Math.max(...foods.map(f => f.macros.carbs), 1),
+        cal: Math.max(...foods.map(f => f.macros.calories), 1),
+        ndi: Math.max(...foods.map(f => f.ndi), 1)
+      };
+      
+      // Food points - angle from Б/Ж/У only, distance = cal
+      foods.forEach(food => {
+        const m = food.macros;
+        const p = m.protein / grpMax.p;
+        const f = m.fat / grpMax.f;
+        const c = m.carbs / grpMax.c;
+        const cal = m.calories / grpMax.cal;
+        const ndi = food.ndi / grpMax.ndi;
+        
+        // Angle determined only by Б/Ж/У ratio
+        const macroTotal = p + f + c;
+        let angle = 0;
+        if (macroTotal > 0) {
+          angle = (p / macroTotal) * axes[0].angle + (f / macroTotal) * axes[1].angle + (c / macroTotal) * axes[2].angle;
+        }
+        
+        // Distance = normalized calories (0-100%)
+        const length = cal;
+        const px = cx + r * length * Math.cos(angle);
+        const py = cy + r * length * Math.sin(angle);
+        
+        // Radius: 2px for min NDI, 15px for max NDI in category
+        const minNdi = Math.min(...foods.map(f => f.ndi));
+        const maxNdi = Math.max(...foods.map(f => f.ndi));
+        const ndiRange = maxNdi - minNdi || 1;
+        const radius = 2 + ((food.ndi - minNdi) / ndiRange) * 13;
+        
+        const isMatch = searchQuery.length >= 3 && food.name.toLowerCase().includes(searchQuery);
+        const strokeWidth = isMatch ? 2.5 : 0.6;
+        const baseOpacity = sectionType === 'low' ? '0D' : '1A';
+        const fillOpacity = isMatch ? '40' : baseOpacity;
+        
+        svg += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="${radius.toFixed(2)}" 
+                  fill="${categoryColor}${fillOpacity}" 
+                  stroke="${isMatch ? '#ef4444' : categoryColor}" stroke-width="${strokeWidth}"
+                  style="cursor: pointer;"
+                  onmouseenter="showTooltip(event, ${food.id})"
+                  onmouseleave="hideTooltip()">
+                </circle>`;
+      });
+      
+      svg += `</svg>`;
+      container.innerHTML = svg;
+    }
+
+    function showTooltip(e, foodId) {
+      const food = allFoods.find(f => f.id === foodId);
+      if (!food) return;
+      
+      const m = food.macros;
+      const ndiClass = food.ndi >= 85 ? 'high' : food.ndi >= 70 ? 'medium' : 'low';
+      const ndiColor = food.ndi >= 85 ? '#22c55e' : food.ndi >= 70 ? '#f59e0b' : '#ef4444';
+      
+      tooltip.innerHTML = `
+        <div style="font-weight: 600; margin-bottom: 6px; font-size: 13px;">${food.name}</div>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-size: 11px; margin-bottom: 6px;">
+          <div><span style="color:#58A6FF">Б:</span> ${m.protein}г</div>
+          <div><span style="color:#D29922">Ж:</span> ${m.fat}г</div>
+          <div><span style="color:#3FB950">У:</span> ${m.carbs}г</div>
+          <div><span style="color:#64748b">Ккал:</span> ${m.calories}</div>
+        </div>
+        <div style="font-size: 11px; color: ${ndiColor}; font-weight: 600;">NDI: ${food.ndi}</div>
+      `;
+      
+      tooltip.style.left = (e.clientX + 15) + 'px';
+      tooltip.style.top = (e.clientY + 15) + 'px';
+      tooltip.classList.add('visible');
+    }
+
+    function hideTooltip() {
+      tooltip.classList.remove('visible');
+    }
+
+    function showClusterTooltip(e, names, count) {
+      tooltip.innerHTML = `
+        <div style="font-weight: 600; margin-bottom: 6px; font-size: 13px;">Кластер: ${count} продуктов</div>
+        <div style="font-size: 11px; color: #64748b; max-width: 200px;">
+          ${names.map(n => `<div style="margin-bottom:2px">• ${n}</div>`).join('')}
+          ${count > 5 ? `<div style="color:#9ca3af;margin-top:4px">+ ещё ${count - 5}</div>` : ''}
+        </div>
+        <div style="font-size: 10px; color: #9ca3af; margin-top: 6px;">Клик — показать в таблице</div>
+      `;
+      tooltip.style.left = (e.clientX + 15) + 'px';
+      tooltip.style.top = (e.clientY + 15) + 'px';
+      tooltip.classList.add('visible');
+    }
+
+    function showClusterFoods(ids) {
+      const tbody = document.getElementById('popupTableBody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      // Move matching rows to top and highlight
+      const sorted = rows.sort((a, b) => {
+        const aId = parseInt(a.dataset.foodId);
+        const bId = parseInt(b.dataset.foodId);
+        const aIn = ids.includes(aId);
+        const bIn = ids.includes(bId);
+        if (aIn && !bIn) return -1;
+        if (!aIn && bIn) return 1;
+        return 0;
+      });
+      sorted.forEach((row, i) => {
+        const foodId = parseInt(row.dataset.foodId);
+        if (ids.includes(foodId)) {
+          row.classList.add('cluster-highlight');
+        } else {
+          row.classList.remove('cluster-highlight');
+        }
+      });
+      tbody.innerHTML = '';
+      sorted.forEach(row => tbody.appendChild(row));
+      // Scroll to top
+      document.querySelector('.popup-table-wrapper').scrollTop = 0;
+    }
+
+    // Radar zoom & pan
+    function initRadarZoom() {
+      const container = document.getElementById('radarZoomContainer');
+      if (!container) return;
+      
+      container._radarZoom = { scale: 1, panX: 0, panY: 0, lastClusterCount: 0 };
+      
+      const svg = container.querySelector('svg');
+      if (!svg) return;
+      
+      function updateTransform() {
+        const z = container._radarZoom;
+        svg.style.transform = `translate(${z.panX}px, ${z.panY}px) scale(${z.scale})`;
+        const invScale = 1 / z.scale;
+        svg.querySelectorAll('circle[data-orig-r]').forEach(c => {
+          const origR = parseFloat(c.dataset.origR) || 8;
+          const newR = Math.max(2, origR * invScale);
+          c.setAttribute('r', newR.toFixed(2));
+        });
+        svg.querySelectorAll('text[data-orig-fs]').forEach(t => {
+          const origSize = parseFloat(t.dataset.origFs) || 8;
+          const newSize = Math.max(5, origSize * invScale);
+          t.setAttribute('font-size', newSize.toFixed(1));
+        });
+        
+        // Re-cluster if zoom changed significantly
+        const targetCount = Math.max(20, Math.min(200, Math.round(20 * Math.pow(z.scale, 1.5))));
+        if (Math.abs(targetCount - z.lastClusterCount) >= 3 && container._radarFoods) {
+          z.lastClusterCount = targetCount;
+          renderRadarClusters(container._radarFoods, container._radarColor, targetCount);
+        }
+      }
+      
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const z = container._radarZoom;
+        const delta = e.deltaY > 0 ? 0.967 : 1.033;
+        z.scale = Math.min(4, Math.max(0.5, z.scale * delta));
+        updateTransform();
+      }, { passive: false });
+      
+      container.addEventListener('mousedown', (e) => {
+        const z = container._radarZoom;
+        z.isDragging = true;
+        z.startX = e.clientX - z.panX;
+        z.startY = e.clientY - z.panY;
+      });
+      
+      window.addEventListener('mousemove', (e) => {
+        const z = container._radarZoom;
+        if (!z.isDragging) return;
+        z.panX = e.clientX - z.startX;
+        z.panY = e.clientY - z.startY;
+        updateTransform();
+      });
+      
+      window.addEventListener('mouseup', () => {
+        const z = container._radarZoom;
+        if (z) z.isDragging = false;
+      });
+      
+      container.addEventListener('dblclick', resetRadarZoom);
+      
+      const fitBtn = document.getElementById('radarFitBtn');
+      if (fitBtn) fitBtn.addEventListener('click', resetRadarZoom);
+    }
+
+    function resetRadarZoom() {
+      const container = document.getElementById('radarZoomContainer');
+      if (!container) return;
+      const svg = container.querySelector('svg');
+      if (!svg) return;
+      // Reset JS state
+      container._radarZoom = { scale: 1, panX: 0, panY: 0, lastClusterCount: 0 };
+      // Reset DOM
+      svg.style.transform = 'translate(0px, 0px) scale(1)';
+      // Re-render at base cluster count
+      if (container._radarFoods && container._radarColor) {
+        renderRadarClusters(container._radarFoods, container._radarColor, 20);
+      }
+    }
+
+    function renderRadarClusters(foods, color, clusterCount) {
+      const container = document.getElementById('radarZoomContainer');
+      const svg = container?.querySelector('svg');
+      if (!svg || !foods.length) return;
+      
+      const cx = 250, cy = 250, r = 200;
+      const axes = [
+        { angle: -Math.PI/2, label: 'Б' },
+        { angle: -Math.PI/2 + 2*Math.PI/3, label: 'У' },
+        { angle: -Math.PI/2 + 4*Math.PI/3, label: 'Ж' }
+      ];
+      
+      // Cluster foods by Б У Ж profile (ternary)
+      const normFoods = foods.map(f => {
+        const total = f.macros.protein + f.macros.carbs + f.macros.fat || 1;
+        return {
+          food: f,
+          b: f.macros.protein / total,
+          u: f.macros.carbs / total,
+          z: f.macros.fat / total,
+          ndi: f.ndi / 100
+        };
+      });
+      
+      // K-means on ternary coordinates
+      let centroids = [];
+      const step = Math.floor(normFoods.length / clusterCount);
+      for (let i = 0; i < clusterCount; i++) {
+        const idx = Math.min(i * step + Math.floor(step / 2), normFoods.length - 1);
+        const nf = normFoods[idx];
+        centroids.push({ b: nf.b, u: nf.u, z: nf.z, ndi: nf.ndi, members: [], color: color });
+      }
+      
+      normFoods.forEach(nf => {
+        let bestDist = Infinity, bestIdx = 0;
+        centroids.forEach((c, ci) => {
+          const d = (nf.b - c.b) ** 2 + (nf.u - c.u) ** 2 + (nf.z - c.z) ** 2;
+          if (d < bestDist) { bestDist = d; bestIdx = ci; }
+        });
+        centroids[bestIdx].members.push(nf.food);
+      });
+      
+      centroids.forEach(c => {
+        if (c.members.length === 0) return;
+        c.b = c.members.reduce((s, f) => s + (f.macros.protein / (f.macros.protein + f.macros.carbs + f.macros.fat || 1)), 0) / c.members.length;
+        c.u = c.members.reduce((s, f) => s + (f.macros.carbs / (f.macros.protein + f.macros.carbs + f.macros.fat || 1)), 0) / c.members.length;
+        c.z = c.members.reduce((s, f) => s + (f.macros.fat / (f.macros.protein + f.macros.carbs + f.macros.fat || 1)), 0) / c.members.length;
+        c.ndi = c.members.reduce((s, f) => s + f.ndi / 100, 0) / c.members.length;
+      });
+      
+      // Remove old cluster elements, keep grid/axes
+      svg.querySelectorAll('.cluster-element').forEach(el => el.remove());
+      
+      // Render clusters as ternary plot: top=Б, bottom-right=У, bottom-left=Ж
+      centroids.forEach(c => {
+        if (c.members.length === 0) return;
+        const sum = c.b + c.u + c.z || 1;
+        const px = cx + r * ((c.b * Math.cos(axes[0].angle) + c.u * Math.cos(axes[1].angle) + c.z * Math.cos(axes[2].angle)) / sum);
+        const py = cy + r * ((c.b * Math.sin(axes[0].angle) + c.u * Math.sin(axes[1].angle) + c.z * Math.sin(axes[2].angle)) / sum);
+        
+        // Split large clusters into sub-clusters of max 10
+        const maxPerCluster = 10;
+        const subClusters = [];
+        for (let i = 0; i < c.members.length; i += maxPerCluster) {
+          subClusters.push(c.members.slice(i, i + maxPerCluster));
+        }
+        
+        subClusters.forEach((members, si) => {
+          const subCount = members.length;
+          const subNdi = members.reduce((s, f) => s + f.ndi / 100, 0) / subCount;
+          const memberIds = members.map(f => f.id).join(',');
+          
+          // Position: original centroid + random offset
+          let subPx, subPy;
+          if (subClusters.length === 1) {
+            subPx = px;
+            subPy = py;
+          } else {
+            const angle = (si / subClusters.length) * Math.PI * 2 + Math.random() * 0.5;
+            const spread = 15 + Math.random() * 10; // px spread around centroid
+            subPx = px + spread * Math.cos(angle);
+            subPy = py + spread * Math.sin(angle);
+          }
+          
+          const radius = 4 + subNdi * 12;
+          
+          const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+          g.classList.add('cluster-element');
+          
+          const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          txt.setAttribute('x', subPx.toFixed(2));
+          txt.setAttribute('y', (subPy + 3).toFixed(2));
+          txt.setAttribute('font-size', '8');
+          txt.setAttribute('fill', color);
+          txt.setAttribute('font-family', 'IBM Plex Mono');
+          txt.setAttribute('font-weight', '600');
+          txt.setAttribute('text-anchor', 'middle');
+          txt.setAttribute('data-orig-fs', '8');
+          txt.textContent = subCount;
+          g.appendChild(txt);
+          
+          const circ = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circ.setAttribute('cx', subPx.toFixed(2));
+          circ.setAttribute('cy', subPy.toFixed(2));
+          circ.setAttribute('r', radius.toFixed(2));
+          circ.setAttribute('data-orig-r', radius.toFixed(2));
+          circ.setAttribute('fill', color + '20');
+          circ.setAttribute('stroke', color);
+          circ.setAttribute('stroke-width', '0.1');
+          circ.style.cursor = 'pointer';
+          circ.setAttribute('onclick', `showClusterFoods([${memberIds}])`);
+          circ.setAttribute('onmouseenter', `showClusterTooltip(event, [${members.slice(0, 5).map(f => `"${f.name.replace(/"/g, '\\"')}"`).join(',')}], ${subCount})`);
+          circ.setAttribute('onmouseleave', 'hideTooltip()');
+          g.appendChild(circ);
+          
+          svg.appendChild(g);
+        });
+      });
+    }
+
+    function calcSectionStats(entries) {
+      const allFoods = entries.flatMap(e => e.foods);
+      const avgP = (allFoods.reduce((s, f) => s + f.macros.protein, 0) / allFoods.length).toFixed(1);
+      const avgF = (allFoods.reduce((s, f) => s + f.macros.fat, 0) / allFoods.length).toFixed(1);
+      const avgC = (allFoods.reduce((s, f) => s + f.macros.carbs, 0) / allFoods.length).toFixed(1);
+      const avgCal = Math.round(allFoods.reduce((s, f) => s + f.macros.calories, 0) / allFoods.length);
+      const avgNdi = Math.round(allFoods.reduce((s, f) => s + f.ndi, 0) / allFoods.length);
+      // R² = variance of NDI / max possible variance
+      const meanNdi = avgNdi;
+      const variance = allFoods.reduce((s, f) => s + Math.pow(f.ndi - meanNdi, 2), 0) / allFoods.length;
+      const r2 = (1 - variance / 625).toFixed(2); // max variance for 0-100 range
+      return { cats: entries.length, foods: allFoods.length, avgP, avgF, avgC, avgCal, avgNdi, r2 };
+    }
+
+    function renderAllCategories() {
+      const categories = groupByCategory(allFoods);
+      const container = document.getElementById('categorySections');
+      
+      // Group categories by average NDI
+      const categoryEntries = Object.entries(categories).map(([name, foods]) => ({
+        name,
+        foods,
+        avgNdi: getCategoryAvgNDI(foods)
+      }));
+
+      const high = categoryEntries.filter(c => c.avgNdi >= 85).sort((a, b) => b.avgNdi - a.avgNdi);
+      const medium = categoryEntries.filter(c => c.avgNdi >= 70 && c.avgNdi < 85).sort((a, b) => b.avgNdi - a.avgNdi);
+      const low = categoryEntries.filter(c => c.avgNdi < 70).sort((a, b) => b.avgNdi - a.avgNdi);
+
+      const hStats = calcSectionStats(high);
+      const mStats = calcSectionStats(medium);
+      const lStats = calcSectionStats(low);
+
+      let html = '';
+
+      if (high.length) {
+        html += `<div class="category-section">
+          <div class="section-title high">Полезные (NDI ≥ 85) <span class="section-meta">${hStats.cats} кат. · ${hStats.foods} прод. · Б${hStats.avgP}/Ж${hStats.avgF}/У${hStats.avgC} · ${hStats.avgCal} ккал · NDI ${hStats.avgNdi} · R² ${hStats.r2}</span></div>
+          <div class="category-grid">
+            ${high.map(c => renderCategoryCard(c.name, c.foods)).join('')}
+          </div>
+        </div>`;
+      }
+
+      if (medium.length) {
+        html += `<div class="category-section">
+          <div class="section-title medium">Нейтральные (70 ≤ NDI < 85) <span class="section-meta">${mStats.cats} кат. · ${mStats.foods} прод. · Б${mStats.avgP}/Ж${mStats.avgF}/У${mStats.avgC} · ${mStats.avgCal} ккал · NDI ${mStats.avgNdi} · R² ${mStats.r2}</span></div>
+          <div class="category-grid">
+            ${medium.map(c => renderCategoryCard(c.name, c.foods)).join('')}
+          </div>
+        </div>`;
+      }
+
+      if (low.length) {
+        html += `<div class="category-section">
+          <div class="section-title low">Вредные (NDI < 70) <span class="section-meta">${lStats.cats} кат. · ${lStats.foods} прод. · Б${lStats.avgP}/Ж${lStats.avgF}/У${lStats.avgC} · ${lStats.avgCal} ккал · NDI ${lStats.avgNdi} · R² ${lStats.r2}</span></div>
+          <div class="category-grid">
+            ${low.map(c => renderCategoryCard(c.name, c.foods)).join('')}
+          </div>
+        </div>`;
+      }
+
+      container.innerHTML = html;
+
+      // Render diagrams
+      setTimeout(() => {
+        high.forEach(({name, foods}) => {
+          const safeId = name.replace(/\s+/g, '-');
+          renderSquareDiagram(`diagram-${safeId}`, foods.slice(0, 8), getCategoryColor(name), 'high');
+        });
+        medium.forEach(({name, foods}) => {
+          const safeId = name.replace(/\s+/g, '-');
+          renderSquareDiagram(`diagram-${safeId}`, foods.slice(0, 8), getCategoryColor(name), 'medium');
+        });
+        low.forEach(({name, foods}) => {
+          const safeId = name.replace(/\s+/g, '-');
+          renderSquareDiagram(`diagram-${safeId}`, foods.slice(0, 8), getCategoryColor(name), 'low');
+        });
+      }, 50);
+    }
+
+    function renderCategoryCard(category, foods) {
+      const color = getCategoryColor(category);
+      return `
+        <div class="category-card" onclick="openCategoryPopup('${category}')">
+          <div class="category-header">
+            <span class="category-name" style="color: ${color}">${category}</span>
+            <span class="category-count" style="color: ${color}">${foods.length}</span>
+          </div>
+          <div class="square-diagram" id="diagram-${category.replace(/\s+/g, '-')}"></div>
+        </div>
+      `;
+    }
+
+    let currentSort = { key: 'name', dir: 1 };
+
+    function sortTable(key) {
+      if (currentSort.key === key) {
+        currentSort.dir *= -1;
+      } else {
+        currentSort.key = key;
+        currentSort.dir = 1;
+      }
+      document.querySelectorAll('.sort-arrow').forEach(el => el.textContent = '');
+      const arrow = document.getElementById('sort-' + key);
+      if (arrow) arrow.textContent = currentSort.dir === 1 ? '▲' : '▼';
+      
+      const tbody = document.getElementById('popupTableBody');
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+      rows.sort((a, b) => {
+        let aVal, bVal;
+        const cells = a.querySelectorAll('td');
+        const cellsB = b.querySelectorAll('td');
+        if (key === 'name') {
+          aVal = cells[0].textContent;
+          bVal = cellsB[0].textContent;
+          return aVal.localeCompare(bVal) * currentSort.dir;
+        }
+        aVal = parseFloat(cells[['protein','fat','carbs','calories','ndi'].indexOf(key) + 1].textContent);
+        bVal = parseFloat(cellsB[['protein','fat','carbs','calories','ndi'].indexOf(key) + 1].textContent);
+        return (aVal - bVal) * currentSort.dir;
+      });
+      rows.forEach(row => tbody.appendChild(row));
+    }
+
+    function openCategoryPopup(category) {
+      const categories = groupByCategory(allFoods);
+      const foods = categories[category] || [];
+      const color = getCategoryColor(category);
+      
+      document.getElementById('popupTitle').textContent = category;
+      document.getElementById('popupTitle').style.color = color;
+      document.getElementById('popupSubtitle').textContent = `${foods.length} продуктов`;
+      
+      // Category descriptions and facts
+      const catInfo = {
+        'Молочные': {
+          desc: 'Молочные продукты — источник полноценного белка, кальция и витаминов B2, B12. Содержат пробиотики (йогурт, кефир), поддерживающие микробиом кишечника.',
+          facts: [
+            'Средний NDI категории: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Среднее содержание белка: ' + (foods.reduce((s,f) => s + f.macros.protein, 0) / foods.length).toFixed(1) + 'г на 100г',
+            'Средняя калорийность: ' + Math.round(foods.reduce((s,f) => s + f.macros.calories, 0) / foods.length) + ' ккал',
+            'Твёрдые сыры содержат до 25г белка на 100г — больше, чем в мясе',
+            'Кефир и йогурт содержат живые культуры пробиотиков',
+            'Лактоза в молоке способствует усвоению кальция'
+          ]
+        },
+        'Мясо и птица': {
+          desc: 'Мясо и птица — основной источник полноценного белка, железа (гемового), витамина B12 и цинка. Содержат все незаменимые аминокислоты.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Среднее содержание белка: ' + (foods.reduce((s,f) => s + f.macros.protein, 0) / foods.length).toFixed(1) + 'г на 100г',
+            'Средняя калорийность: ' + Math.round(foods.reduce((s,f) => s + f.macros.calories, 0) / foods.length) + ' ккал',
+            'Гемовое железо из мяса усваивается в 3-6 раз лучше, чем из растений',
+            'Куриная грудка — один из самых lean источников белка (31г, 3.6г жира)',
+            'Печень — рекордсмен по витамину A и B12'
+          ]
+        },
+        'Рыба и морепродукты': {
+          desc: 'Рыба и морепродукты богаты омега-3 жирными кислотами (EPA, DHA), йодом, селеном и витамином D. Морепродукты — низкокалорийный источник белка.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Лосось содержит до 2г омега-3 на 100г',
+            'Треска — один из самых низкокалорийных источников белка (82 ккал)',
+            'Морепродукты богаты йодом — до 100% дневной нормы',
+            'Сардины и анчоусы содержат кальций из костей',
+            'Рыбий жир — лучший источник витамина D'
+          ]
+        },
+        'Овощи': {
+          desc: 'Овощи — источник клетчатки, витаминов C, K, фолиевой кислоты и минералов. Низкокалорийны, богаты антиоксидантами и фитонутриентами.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Средняя калорийность: ' + Math.round(foods.reduce((s,f) => s + f.macros.calories, 0) / foods.length) + ' ккал',
+            'Шпинат — лидер по NDI (98) среди овощей',
+            'Брокколи содержит сульфорафан — мощный антиоксидант',
+            'Тёмно-зелёные овощи содержат больше витаминов, чем светлые',
+            'Термическая обработка повышает биодоступность ликопина в томатах'
+          ]
+        },
+        'Фрукты': {
+          desc: 'Фрукты — источник витамина C, калия, клетчатки и природных антиоксидантов. Содержат фруктозу, но в умеренных количествах полезны.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Яблоко содержит пектин — растворимую клетчатку',
+            'Банан — лидер по калию (358мг на 100г)',
+            'Цитрусовые — богатейший источник витамина C',
+            'Цельные фрукты полезнее сока (больше клетчатки)',
+            'Авокадо — единственный фрукт с высоким содержанием полезных жиров'
+          ]
+        },
+        'Ягоды': {
+          desc: 'Ягоды — суперфуд с высокой концентрацией антиоксидантов, витамина C и полифенолов. Низкокалорийны, имеют низкий гликемический индекс.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Черника содержит антоцианы — мощные антиоксиданты',
+            'Клубника — больше витамина C, чем в апельсине (на 100г)',
+            'Малина — лидер по клетчатке среди ягод (6.5г)',
+            'Ягоды замедляют старение мозга (исследование Harvard)',
+            'Замороженные ягоды сохраняют 90% витаминов'
+          ]
+        },
+        'Орехи и семена': {
+          desc: 'Орехи и семена — концентрированный источник полезных жиров, белка, витамина E, магния и селена. Высококалорийны, но полезны в умеренных количествах.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Миндаль — лидер по витамину E среди орехов',
+            'Грецкий орех — единственный орех с омега-3 (ALA)',
+            'Бразильский орех — рекордсмен по селену (1 орех = 100% дневной нормы)',
+            'Семена чиа содержат в 5 раз больше кальция, чем молоко',
+            '30г орехов в день снижают риск сердечных заболеваний на 30%'
+          ]
+        },
+        'Бобовые': {
+          desc: 'Бобовые — отличный источник растительного белка, клетчатки, фолиевой кислоты и железа. Низкий гликемический индекс, подходят для диабетиков.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Среднее содержание белка: ' + (foods.reduce((s,f) => s + f.macros.protein, 0) / foods.length).toFixed(1) + 'г на 100г',
+            'Чечевица — лидер по белку среди бобовых (9г варёная)',
+            'Нут содержит все 9 незаменимых аминокислот',
+            'Бобовые снижают холестерин на 5-10%',
+            'Замачивание и проращивание увеличивают биодоступность нутриентов'
+          ]
+        },
+        'Крупы и злаки': {
+          desc: 'Крупы и злаки — основной источник сложных углеводов, клетчатки и витаминов группы B. Цельнозерновые варианты содержат больше нутриентов.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Киноа — единственный злак с полным аминокислотным профилем',
+            'Овсянка содержит бета-глюкан — растворимую клетчатку',
+            'Гречка — безглютеновая крупа с высоким содержанием рутина',
+            'Бурый рис сохраняет отрубную оболочку с витаминами',
+            'Охлаждённый рис содержит резистентный крахмал (пребиотик)'
+          ]
+        },
+        'Яйца': {
+          desc: 'Яйца — эталонный источник белка с полным аминокислотным профилем. Содержат холин, витамины A, D, B12 и лютеин для здоровья глаз.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Одно яйцо содержит 6г белка и всего 78 ккал',
+            'Желток — богатейший пищевой источник холина',
+            'Яйца содержат лютеин и зеаксантин для здоровья глаз',
+            'Варёные яйца усваиваются на 91%, сырые — на 50%',
+            'Яйца — один из немногих пищевых источников витамина D'
+          ]
+        },
+        'Масла и жиры': {
+          desc: 'Масла и жиры — концентрированный источник энергии и жирорастворимых витаминов (A, D, E, K). Оливковое масло — основа средиземноморской диеты.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Оливковое масло extra virgin содержит 30+ полифенолов',
+            'Кокосовое масло на 90% состоит из насыщенных жиров',
+            'Льняное масло — рекордсмен по омега-3 (53% ALA)',
+            'Сливочное масло содержит CLA — конъюгированную линолевую кислоту',
+            'Масла холодного отжима сохраняют больше нутриентов'
+          ]
+        },
+        'Напитки': {
+          desc: 'Напитки варьируются от полезных (зелёный чай, кефир) до вредных (сладкая газировка). Зелёный чай — лидер по антиоксидантам.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Зелёный чай содержит EGCG — мощный антиоксидант',
+            'Кофе — крупнейший источник антиоксидантов в западной диете',
+            'Кефир содержит до 61 штамма пробиотических бактерий',
+            'Сладкая газировка содержит до 10 ч.л. сахара на банку',
+            'Вода с лимоном улучшает абсорбцию железа из пищи'
+          ]
+        },
+        'Сладости': {
+          desc: 'Сладости — источник быстрых углеводов с низким содержанием нутриентов. Тёмный шоколад (70%+) — исключение с антиоксидантами.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Тёмный шоколад 85% содержит 11г клетчатки на 100г',
+            'Какао — один из богатейших источников полифенолов',
+            'Мёд содержит ферменты и антибактериальные вещества',
+            'Сахар вызывает выброс дофамина — формирует привыкание',
+            'Фруктоза из фруктов ≠ фруктоза из добавленного сахара'
+          ]
+        },
+        'Супы': {
+          desc: 'Супы — питательные блюда с высокой усвояемостью. Костный бульон богат коллагеном, овощные супы — клетчаткой и витаминами.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Костный бульон содержит коллаген и глицин',
+            'Супы на 80-90% состоят из воды — помогают гидратации',
+            'Том Ям — один из самых полезных супов мира',
+            'Длительная варка разрушает витамин C, но сохраняет минералы',
+            'Суп перед едой снижает общее потребление калорий на 20%'
+          ]
+        },
+        'Вегетарианские': {
+          desc: 'Вегетарианские блюда — растительные комбинации с полным аминокислотным профилем. Темпе и тофу — отличные источники белка.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Темпе — ферментированный соевый продукт с пробиотиками',
+            'Сейтан — 75г белка на 100г (больше, чем в мясе)',
+            'Комбинация рис + бобовые = полный аминокислотный профиль',
+            'Вегетарианская диета снижает риск диабета 2 типа на 50%',
+            'Ферментация увеличивает биодоступность нутриентов в 2-3 раза'
+          ]
+        },
+        'Замороженные': {
+          desc: 'Замороженные продукты сохраняют до 90% витаминов. Шоковая заморозка сразу после сбора — лучший способ сохранения нутриентов.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Замороженные ягоды содержат столько же витамина C, как свежие',
+            'Шоковая заморозка сохраняет структуру клеток',
+            'Замороженная рыба сохраняет омега-3 без потерь',
+            'Размораживание при комнатной температуре теряет больше нутриентов',
+            'Замороженные овощи часто свежее «свежих» из супермаркета'
+          ]
+        },
+        'Выпечка': {
+          desc: 'Выпечка — источник быстрых углеводов с низким содержанием нутриентов. Цельнозерновая выпечка содержит больше клетчатки и витаминов группы B.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Цельнозерновой хлеб содержит в 3 раза больше клетчатки',
+            'Закваска снижает гликемический индекс хлеба на 25%',
+            'Дрожжевая ферментация увеличивает биодоступность минералов',
+            'Круассан содержит больше жира, чем белка',
+            'Домашняя выпечка содержит на 40% меньше добавок, чем магазинная'
+          ]
+        },
+        'Соусы': {
+          desc: 'Соусы варьируются от полезных (оливковое масло, соевый соус) до калорийных (майонез). Ферментированные соусы содержат пробиотики.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Соевый соус содержит 1500+ ароматических соединений',
+            'Оливковое масло + лимон = идеальная заправка для железа',
+            'Майонез — 680 ккал на 100г (почти чистый жир)',
+            'Ферментированные соусы содержат живые пробиотики',
+            'Томатный соус содержит больше ликопина, чем свежие томаты'
+          ]
+        },
+        'Снеки': {
+          desc: 'Снеки — от полезных (орехи, сухофрукты) до вредных (чипсы). Ореховые миксы — лучший снек по соотношению польза/калории.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Попкорн без масла — цельнозерновой снек с клетчаткой',
+            'Чипсы содержат акриламид — потенциальный канцероген',
+            'Тёмный шоколад 70%+ — антиоксидантный снек',
+            'Орехи снижают чувство голода на 2-3 часа',
+            'Сухофрукты содержат в 3-5 раз больше сахара, чем свежие'
+          ]
+        },
+        'Специи': {
+          desc: 'Специи — концентрированные источники антиоксидантов и биоактивных соединений. Куркумин, капсаицин, эвгенол — мощные противовоспалительные вещества.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Куркума содержит куркумин — 2000% биодоступности с чёрным перцем',
+            'Корица снижает уровень сахара в крови на 10-29%',
+            'Имбирь снижает мышечную боль после тренировок на 25%',
+            'Чеснок содержит аллицин — природный антибиотик',
+            'Специи — самые богатые антиоксидантами продукты на планете'
+          ]
+        },
+        'Мясо': {
+          desc: 'Мясо — источник полноценного белка, гемового железа, B12 и цинка. Постное мясо (говядина, телятина) содержит больше нутриентов на калорию.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Говядина — лидер по цинку среди всех продуктов',
+            'Печень содержит 600% дневной нормы витамина A',
+            'Красное мясо содержит креатин — топливо для мышц',
+            'Мясо травяного откорма содержит в 5 раз больше омега-3',
+            'Маринование мяса снижает образование канцерогенов при жарке на 90%'
+          ]
+        },
+        'Мясо птицы': {
+          desc: 'Мясо птицы — lean источник белка с низким содержанием жира. Куриная грудка — золотой стандарт спортивного питания.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Куриная грудка — 31г белка, всего 165 ккал',
+            'Индейка содержит триптофан — предшественник серотонина',
+            'Утка — самая жирная птица (33г жира), но богата железом',
+            'Кожура курицы содержит коллаген',
+            'Мясо птицы усваивается на 95% — лучше, чем говядина'
+          ]
+        },
+        'Рыба': {
+          desc: 'Рыба — источник омега-3, белка и витамина D. Жирная рыба (лосось, сёмга) содержит больше нутриентов, но и больше калорий.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Лосось содержит 2.3г омега-3 на 100г',
+            'Тунец — лидер по белку среди рыб (25г)',
+            'Сардины — один из немногих источников кальция из рыбы',
+            'Дикая рыба содержит в 2 раза меньше токсинов, чем фермерская',
+            'Рыба 2 раза в неделю снижает риск инфаркта на 36%'
+          ]
+        },
+        'Морепродукты': {
+          desc: 'Морепродукты — низкокалорийный источник белка, йода и селена. Креветки — 99 ккал, 24г белка, 0.3г жира.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Креветки — 99% белка, практически 0 жира',
+            'Устрицы — рекордсмен по цинку (16мг на 100г)',
+            'Мидии содержат в 10 раз больше B12, чем говядина',
+            'Морепродукты — самый низкокалорийный источник белка',
+            'Йод из морепродуктов критичен для щитовидной железы'
+          ]
+        },
+        'Орехи': {
+          desc: 'Орехи — концентрированный источник полезных жиров, белка и минералов. Каждый вид ореха имеет уникальный нутриентный профиль.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Миндаль — 21г белка, 49г жира, витамин E',
+            'Грецкий орех — единственный орех с омега-3',
+            'Кешью — самый сладкий орех (углеводы 30г)',
+            'Бразильский орех — 1 орех = 100% селена',
+            'Фисташки — самый низкокалорийный орех (560 ккал)'
+          ]
+        },
+        'Крупы': {
+          desc: 'Крупы — основной источник сложных углеводов и клетчатки. Цельнозерновые крупы содержат витамины группы B, железо и магний.',
+          facts: [
+            'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+            'Киноа — полный аминокислотный профиль',
+            'Гречка — без глютена, с высоким содержанием рутина',
+            'Овсянка — бета-глюкан снижает холестерин',
+            'Рис — основной источник энергии для 3.5 млрд людей',
+            'Амарант содержит в 2 раза больше кальция, чем молоко'
+          ]
+        }
+      };
+      
+      const info = catInfo[category] || {
+        desc: `Категория «${category}» содержит ${foods.length} продуктов. Средний NDI: ${Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length)}.`,
+        facts: [
+          'Средний NDI: ' + Math.round(foods.reduce((s,f) => s + f.ndi, 0) / foods.length) + '/100',
+          'Среднее содержание белка: ' + (foods.reduce((s,f) => s + f.macros.protein, 0) / foods.length).toFixed(1) + 'г',
+          'Средняя калорийность: ' + Math.round(foods.reduce((s,f) => s + f.macros.calories, 0) / foods.length) + ' ккал'
+        ]
+      };
+      
+      document.getElementById('popupKbzhu').innerHTML = `
+        <h4>О ${category.toLowerCase()}</h4>
+        <div style="margin-bottom:8px">${info.desc}</div>
+        ${info.facts.map(f => `<div class="fact">${f}</div>`).join('')}
+      `;
+      
+      // Render popup diagram as triangular radar (К Б Ж ternary plot)
+      const cx = 250, cy = 250, r = 200;
+      // Triangle: Ккал (top), Белки (bottom-right), Жиры (bottom-left)
+      const axes = [
+        { angle: -Math.PI/2, label: 'Б' },
+        { angle: -Math.PI/2 + 2*Math.PI/3, label: 'У' },
+        { angle: -Math.PI/2 + 4*Math.PI/3, label: 'Ж' }
+      ];
+      const triPts = axes.map(a => `${(cx + r * Math.cos(a.angle)).toFixed(2)},${(cy + r * Math.sin(a.angle)).toFixed(2)}`).join(' ');
+      
+      let svg = `<svg viewBox="0 0 500 500" data-el-id="popup-radar-diagram">`;
+      // Triangle outline
+      svg += `<polygon points="${triPts}" fill="none" stroke="${color}" stroke-width="1"/>`;
+      // Inner grid
+      [0.25, 0.5, 0.75].forEach(s => {
+        const gridPts = axes.map(a => `${(cx + r*s * Math.cos(a.angle)).toFixed(2)},${(cy + r*s * Math.sin(a.angle)).toFixed(2)}`).join(' ');
+        svg += `<polygon points="${gridPts}" fill="none" stroke="${color}" stroke-width="0.5" opacity="0.4"/>`;
+      });
+      // Axis labels at corners
+      axes.forEach(a => {
+        const x = cx + (r + 16) * Math.cos(a.angle);
+        const y = cy + (r + 16) * Math.sin(a.angle);
+        let anchor = 'middle';
+        let dy = 0;
+        if (Math.abs(a.angle - (-Math.PI/2)) < 0.1) { anchor = 'middle'; dy = -4; }
+        else if (a.angle > 0) { anchor = 'start'; dy = 4; }
+        else { anchor = 'end'; dy = 4; }
+        svg += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" font-size="10" fill="${color}" font-family="IBM Plex Sans" font-weight="600" text-anchor="${anchor}">${a.label}</text>`;
+      });
+      // Axis lines from center
+      axes.forEach(a => {
+        svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(a.angle)}" y2="${cy + r * Math.sin(a.angle)}" stroke="${color}" stroke-width="0.5" opacity="0.4"/>`;
+      });
+      
+      // Cluster foods by Б У Ж profile (ternary)
+      const clusterCount = 20;
+      const normFoods = foods.map(f => {
+        const total = f.macros.protein + f.macros.carbs + f.macros.fat || 1;
+        return {
+          food: f,
+          b: f.macros.protein / total,
+          u: f.macros.carbs / total,
+          z: f.macros.fat / total,
+          ndi: f.ndi / 100
+        };
+      });
+      
+      // K-means on ternary coordinates
+      let centroids = [];
+      const step = Math.floor(normFoods.length / clusterCount);
+      for (let i = 0; i < clusterCount; i++) {
+        const idx = Math.min(i * step + Math.floor(step / 2), normFoods.length - 1);
+        const nf = normFoods[idx];
+        centroids.push({ b: nf.b, u: nf.u, z: nf.z, ndi: nf.ndi, members: [], color: color });
+      }
+      
+      normFoods.forEach(nf => {
+        let bestDist = Infinity, bestIdx = 0;
+        centroids.forEach((c, ci) => {
+          const d = (nf.b - c.b) ** 2 + (nf.u - c.u) ** 2 + (nf.z - c.z) ** 2;
+          if (d < bestDist) { bestDist = d; bestIdx = ci; }
+        });
+        centroids[bestIdx].members.push(nf.food);
+      });
+      
+      centroids.forEach(c => {
+        if (c.members.length === 0) return;
+        c.b = c.members.reduce((s, f) => s + (f.macros.protein / (f.macros.protein + f.macros.carbs + f.macros.fat || 1)), 0) / c.members.length;
+        c.u = c.members.reduce((s, f) => s + (f.macros.carbs / (f.macros.protein + f.macros.carbs + f.macros.fat || 1)), 0) / c.members.length;
+        c.z = c.members.reduce((s, f) => s + (f.macros.fat / (f.macros.protein + f.macros.carbs + f.macros.fat || 1)), 0) / c.members.length;
+        c.ndi = c.members.reduce((s, f) => s + f.ndi / 100, 0) / c.members.length;
+      });
+      
+      // Render clusters as ternary plot: top=Б, bottom-right=У, bottom-left=Ж
+      centroids.forEach(c => {
+        if (c.members.length === 0) return;
+        const sum = c.b + c.u + c.z || 1;
+        const px = cx + r * ((c.b * Math.cos(axes[0].angle) + c.u * Math.cos(axes[1].angle) + c.z * Math.cos(axes[2].angle)) / sum);
+        const py = cy + r * ((c.b * Math.sin(axes[0].angle) + c.u * Math.sin(axes[1].angle) + c.z * Math.sin(axes[2].angle)) / sum);
+        const radius = 4 + c.ndi * 12;
+        const count = c.members.length;
+        const memberIds = c.members.map(f => f.id).join(',');
+        
+        svg += `<text x="${px.toFixed(2)}" y="${(py + 3).toFixed(2)}" font-size="8" fill="${color}" font-family="IBM Plex Mono" font-weight="600" text-anchor="middle" data-orig-fs="8">${count}</text>`;
+        svg += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="${radius.toFixed(2)}" data-orig-r="${radius.toFixed(2)}"
+                  fill="${color}20" stroke="${color}" stroke-width="0.1"
+                  style="cursor: pointer;"
+                  onclick="showClusterFoods([${memberIds}])"
+                  onmouseenter="showClusterTooltip(event, [${c.members.slice(0, 5).map(f => `"${f.name.replace(/"/g, '\\"')}"`).join(',')}], ${count})"
+                  onmouseleave="hideTooltip()"></circle>`;
+      });
+      svg += `</svg>`;
+      document.getElementById('popupDiagram').innerHTML = svg;
+      
+      // Store foods and color for dynamic re-clustering on zoom
+      const container = document.getElementById('radarZoomContainer');
+      if (container) {
+        container._radarFoods = foods;
+        container._radarColor = color;
+        if (!container._radarZoom) container._radarZoom = { scale: 1, panX: 0, panY: 0, lastClusterCount: 0 };
+        container._radarZoom.lastClusterCount = 20;
+      }
+      
+      const tableBody = document.getElementById('popupTableBody');
+      tableBody.innerHTML = foods.map(food => {
+        let ndiClass = 'high';
+        if (food.ndi < 70) ndiClass = 'low';
+        else if (food.ndi < 85) ndiClass = 'medium';
+        
+        // Normalize values for radar (0-1 scale)
+        const m = food.macros;
+        const maxP = 50, maxF = 50, maxC = 50, maxCal = 600;
+        const p = Math.min(m.protein / maxP, 1);
+        const f = Math.min(m.fat / maxF, 1);
+        const c = Math.min(m.carbs / maxC, 1);
+        const cal = Math.min(m.calories / maxCal, 1);
+        const ndi = food.ndi / 100;
+        
+        // Radar points
+        const r = 10;
+        const cx = 12, cy = 12;
+        const pts = [
+          [cx + r * Math.sin(0), cy - r * Math.cos(0)],           // Б (top)
+          [cx + r * Math.sin(2*Math.PI/5), cy - r * Math.cos(2*Math.PI/5)],  // Ж
+          [cx + r * Math.sin(4*Math.PI/5), cy - r * Math.cos(4*Math.PI/5)],  // У
+          [cx + r * Math.sin(6*Math.PI/5), cy - r * Math.cos(6*Math.PI/5)],  // Ккал
+          [cx + r * Math.sin(8*Math.PI/5), cy - r * Math.cos(8*Math.PI/5)]  // NDI
+        ].map(pt => `${pt[0]},${pt[1]}`).join(' ');
+        
+        const radarFill = `${color}15`;
+        const radarStroke = color;
+        
+        const radarSvg = `<svg width="24" height="24" viewBox="0 0 24 24" style="cursor:pointer" onclick="openRadarPopup(${food.id}, '${color}')">
+          <polygon points="${pts}" fill="${radarFill}" stroke="${radarStroke}" stroke-width="0.5"/>
+          <circle cx="${cx + r * p * Math.sin(0)}" cy="${cy - r * p * Math.cos(0)}" r="1.5" fill="#58A6FF"/>
+          <circle cx="${cx + r * f * Math.sin(2*Math.PI/5)}" cy="${cy - r * f * Math.cos(2*Math.PI/5)}" r="1.5" fill="#D29922"/>
+          <circle cx="${cx + r * c * Math.sin(4*Math.PI/5)}" cy="${cy - r * c * Math.cos(4*Math.PI/5)}" r="1.5" fill="#3FB950"/>
+          <circle cx="${cx + r * cal * Math.sin(6*Math.PI/5)}" cy="${cy - r * cal * Math.cos(6*Math.PI/5)}" r="1.5" fill="#64748b"/>
+          <circle cx="${cx + r * ndi * Math.sin(8*Math.PI/5)}" cy="${cy - r * ndi * Math.cos(8*Math.PI/5)}" r="1.5" fill="${ndiClass === 'high' ? '#22c55e' : ndiClass === 'medium' ? '#f59e0b' : '#ef4444'}"/>
+        </svg>`;
+        
+        return `
+          <tr data-food-id="${food.id}">
+            <td class="product-name">${food.name}</td>
+            <td class="product-macro">${m.protein}</td>
+            <td class="product-macro">${m.fat}</td>
+            <td class="product-macro">${m.carbs}</td>
+            <td class="product-cal">${m.calories}</td>
+            <td><span class="product-ndi ${ndiClass}">${food.ndi}</span></td>
+            <td>${radarSvg}</td>
+          </tr>
+        `;
+      }).join('');
+      
+      document.getElementById('popup').classList.add('active');
+      // Init radar zoom after SVG is rendered
+      requestAnimationFrame(() => initRadarZoom());
+    }
+
+    function closePopup() {
+      document.getElementById('popup').classList.remove('active');
+      // Exit fullscreen if active
+      const content = document.querySelector('.popup-content');
+      if (content) content.classList.remove('fullscreen');
+    }
+
+    function togglePopupFullscreen() {
+      const content = document.querySelector('.popup-content');
+      if (!content) return;
+      content.classList.toggle('fullscreen');
+    }
+
+    function estimateFiber(food) {
+      const cat = food.category;
+      const fiberMap = {
+        'Овощи': 2.5, 'Овощи (фрукт)': 2.0, 'Фрукты': 2.4, 'Ягоды': 5.0,
+        'Крупы': 3.0, 'Крупы и злаки': 4.0, 'Бобовые': 7.0,
+        'Орехи': 7.0, 'Орехи и семена': 8.0, 'Ореховые пасты': 5.0,
+        'Мясо птицы': 0, 'Мясо': 0, 'Мясо и птица': 0,
+        'Рыба': 0, 'Рыба и морепродукты': 0, 'Морепродукты': 0,
+        'Яйца': 0, 'Молочные': 0, 'Масла': 0, 'Масла и жиры': 0,
+        'Напитки': 0, 'Сладости': 1.0, 'Супы': 1.5,
+        'Вегетарианские': 3.0, 'Замороженные': 2.0,
+        'Выпечка': 1.5, 'Соусы': 1.0, 'Снеки': 2.0, 'Специи': 10.0
+      };
+      return fiberMap[cat] ?? 1.0;
+    }
+
+    function openRadarPopup(foodId, color) {
+      const food = allFoods.find(f => f.id === foodId);
+      if (!food) return;
+      
+      const m = food.macros;
+      const fiber = estimateFiber(food);
+      
+      document.getElementById('radarProductName').textContent = food.name;
+      document.getElementById('radarProductCategory').textContent = food.category;
+      document.getElementById('radarProductName').style.color = color;
+      
+      const size = 300;
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = 100;
+      const n = 6;
+      
+      const axes = [
+        { name: 'Белки', short: 'Б', value: m.protein, max: 50, color: '#58A6FF', angle: -Math.PI/2 },
+        { name: 'Жиры', short: 'Ж', value: m.fat, max: 50, color: '#D29922', angle: -Math.PI/2 + 2*Math.PI/n },
+        { name: 'Углеводы', short: 'У', value: m.carbs, max: 50, color: '#3FB950', angle: -Math.PI/2 + 4*Math.PI/n },
+        { name: 'Клетчатка', short: 'Кл', value: fiber, max: 15, color: '#a855f7', angle: -Math.PI/2 + 6*Math.PI/n },
+        { name: 'Ккал', short: 'К', value: m.calories, max: 600, color: '#64748b', angle: -Math.PI/2 + 8*Math.PI/n },
+        { name: 'NDI', short: 'N', value: food.ndi, max: 100, color: food.ndi >= 85 ? '#22c55e' : food.ndi >= 70 ? '#f59e0b' : '#ef4444', angle: -Math.PI/2 + 10*Math.PI/n }
+      ];
+      
+      const normVals = axes.map(a => Math.min(a.value / a.max, 1));
+      
+      let svg = `<svg viewBox="0 0 ${size} ${size}" style="width:100%;height:100%">`;
+      
+      // Concentric hexagon grid
+      [0.2, 0.4, 0.6, 0.8, 1].forEach(scale => {
+        const pts = axes.map(a => {
+          const px = cx + r * scale * Math.cos(a.angle);
+          const py = cy + r * scale * Math.sin(a.angle);
+          return `${px.toFixed(2)},${py.toFixed(2)}`;
+        }).join(' ');
+        svg += `<polygon points="${pts}" fill="none" stroke="#e5e7eb" stroke-width="1"/>`;
+      });
+      
+      // Axis lines
+      axes.forEach(a => {
+        svg += `<line x1="${cx}" y1="${cy}" x2="${(cx + r * Math.cos(a.angle)).toFixed(2)}" y2="${(cy + r * Math.sin(a.angle)).toFixed(2)}" stroke="#e5e7eb" stroke-width="1"/>`;
+      });
+      
+      // Scale labels on one axis
+      [0, 25, 50, 75, 100].forEach(pct => {
+        const scale = pct / 100;
+        const x = cx + r * scale * Math.cos(axes[1].angle);
+        const y = cy + r * scale * Math.sin(axes[1].angle);
+        svg += `<text x="${(x + 6).toFixed(1)}" y="${(y + 3).toFixed(1)}" font-size="9" fill="#9ca3af" font-family="IBM Plex Mono">${pct}</text>`;
+      });
+      
+      // Axis labels at tips
+      axes.forEach(a => {
+        const x = cx + (r + 18) * Math.cos(a.angle);
+        const y = cy + (r + 18) * Math.sin(a.angle);
+        const anchor = x < cx - 5 ? 'end' : x > cx + 5 ? 'start' : 'middle';
+        svg += `<text x="${x.toFixed(1)}" y="${(y + 3).toFixed(1)}" font-size="11" fill="${a.color}" font-family="IBM Plex Sans" font-weight="600" text-anchor="${anchor}">${a.name}</text>`;
+      });
+      
+      // Data polygon
+      const dataPts = axes.map((a, i) => {
+        const px = cx + r * normVals[i] * Math.cos(a.angle);
+        const py = cy + r * normVals[i] * Math.sin(a.angle);
+        return `${px.toFixed(2)},${py.toFixed(2)}`;
+      }).join(' ');
+      
+      svg += `<polygon points="${dataPts}" fill="${color}" fill-opacity="0.25" stroke="${color}" stroke-width="2"/>`;
+      
+      // Data points
+      axes.forEach((a, i) => {
+        const px = cx + r * normVals[i] * Math.cos(a.angle);
+        const py = cy + r * normVals[i] * Math.sin(a.angle);
+        svg += `<circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="4" fill="${a.color}" stroke="#fff" stroke-width="1.5"/>`;
+      });
+      
+      svg += `</svg>`;
+      
+      // Legend - 6 columns
+      let legendHtml = `<div style="margin-top:12px;font-size:12px;font-family:'IBM Plex Sans',sans-serif">
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:center">`;
+      axes.forEach(a => {
+        const unit = a.name === 'Ккал' ? '' : a.name === 'NDI' ? '' : 'г';
+        legendHtml += `<div>
+          <div style="color:${a.color};font-weight:500;margin-bottom:4px;font-size:10px">${a.name}</div>
+          <div style="font-weight:600;color:#1f2937;font-size:14px;font-family:'IBM Plex Mono',monospace">${a.value}<span style="font-size:10px;color:#9ca3af">${unit}</span></div>
+        </div>`;
+      });
+      legendHtml += `</div></div>`;
+      
+      document.getElementById('radarLarge').innerHTML = svg + legendHtml;
+      document.getElementById('radarPopup').classList.add('active');
+    }
+
+    function closeRadarPopup() {
+      document.getElementById('radarPopup').classList.remove('active');
+    }
+
+    document.getElementById('popup').addEventListener('click', function(e) {
+      if (e.target === this) closePopup();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { closePopup(); closeRadarPopup(); }
+    });
+
+    document.getElementById('radarPopup').addEventListener('click', function(e) {
+      if (e.target === this) closeRadarPopup();
+    });
+
+    renderAllCategories();
+  </script>
+</body>
+</html>

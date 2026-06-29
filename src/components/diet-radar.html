@@ -1,0 +1,735 @@
+<!-- Hero Diet Radar Component -->
+<div class="hero-diet-radar" data-el-id="hero-diet-radar">
+  <style>
+    .hero-diet-radar {
+      --hrd-primary: #1e293b;
+      --hrd-secondary: #64748b;
+      --hrd-border: #e2e8f0;
+      --hrd-accent: #3b82f6;
+      --hrd-ndi-high: #22c55e;
+      --hrd-ndi-medium: #f59e0b;
+      --hrd-ndi-low: #ef4444;
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin-bottom: 24px;
+    }
+    .hrd-radar-svg circle {
+      transition: transform 6s ease-in-out;
+    }
+    .hrd-radar-svg circle.animated {
+      animation: hrd-float 12s ease infinite;
+      animation-delay: var(--hrd-delay, 0s);
+      animation-iteration-count: 2;
+    }
+    @keyframes hrd-float {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(var(--hrd-dx, 4px), var(--hrd-dy, 4px)); }
+      50% { transform: translate(0, 0); }
+      75% { transform: translate(calc(var(--hrd-dx, 4px) * -1), calc(var(--hrd-dy, 4px) * -1)); }
+      100% { transform: translate(0, 0); }
+    }
+    .hrd-container {
+      display: flex;
+      gap: 16px;
+      align-items: flex-end;
+      width: 500px;
+    }
+    .hrd-diets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      flex-shrink: 0;
+      max-height: 220px;
+      margin-top: 8px;
+    }
+    .hrd-pill.pevzner-group {
+      grid-column: span 2;
+      position: relative;
+    }
+    .hrd-pill {
+      padding: 4px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 500;
+      border: 1px solid var(--hrd-border);
+      background: #fff;
+      color: var(--hrd-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .hrd-pill:hover {
+      border-color: var(--hrd-accent);
+      color: var(--hrd-accent);
+    }
+    .hrd-pill.active {
+      background: var(--hrd-accent);
+      color: #fff;
+      border-color: var(--hrd-accent);
+    }
+    .hrd-pill.pevzner {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+    }
+    .hrd-pill.group-header {
+      background: #f1f5f9;
+      color: var(--hrd-secondary);
+      cursor: default;
+      font-weight: 600;
+    }
+    .hrd-pill.group-header:hover {
+      border-color: var(--hrd-border);
+      color: var(--hrd-secondary);
+    }
+    .hrd-pill.pevzner-group {
+      position: relative;
+    }
+    .hrd-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      border: 1px solid var(--hrd-border);
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      z-index: 100;
+      min-width: 180px;
+      padding: 4px 0;
+    }
+    .hrd-dropdown.show { display: block; }
+    .hrd-dropdown-item {
+      padding: 6px 10px;
+      font-size: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .hrd-dropdown-item.active {
+      background: #e0e7ff;
+      color: #4338ca;
+      font-weight: 600;
+    }
+    .hrd-center {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .hrd-radar svg {
+      width: 270px;
+      height: 270px;
+    }
+    .hrd-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 180px;
+      padding: 3px;
+      margin-top: 10px;
+    }
+    .hrd-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 4px;
+      border-radius: 2px;
+      font-size: 9px;
+      background: #f8fafc;
+      border: 1px solid var(--hrd-border);
+    }
+    .hrd-badge-color {
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .hrd-badge-name {
+      color: var(--hrd-primary);
+    }
+    .hrd-badge-ndi {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8px;
+      padding: 1px 3px;
+      border-radius: 2px;
+      margin-left: auto;
+    }
+    .hrd-badge-ndi.high { background: #dcfce7; color: #166534; }
+    .hrd-badge-ndi.medium { background: #fef3c7; color: #92400e; }
+    .hrd-badge-ndi.low { background: #fee2e2; color: #991b1b; }
+    .hrd-stats-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .hrd-stat-mini {
+      font-size: 11px;
+      padding: 2px 5px;
+      background: #f1f5f9;
+      border-radius: 3px;
+    }
+    .hrd-stat-mini span { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+    .hrd-diet-info {
+      width: 280px;
+      min-width: 280px;
+      max-width: 280px;
+      overflow: hidden;
+      margin-top: 8px;
+      padding: 8px;
+      background: #f8fafc;
+      border-radius: 6px;
+      border-left: 3px solid var(--hrd-accent);
+      text-align: left;
+    }
+    .hrd-diet-desc {
+      font-size: 11px;
+      color: var(--hrd-primary);
+      margin-bottom: 4px;
+      max-width: 280px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+    .hrd-diet-rec {
+      font-size: 10px;
+      color: var(--hrd-secondary);
+      font-style: italic;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      cursor: pointer;
+      overflow: hidden;
+      max-width: 280px;
+    }
+    .hrd-tooltip {
+      position: fixed;
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.15s;
+      max-width: 280px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .hrd-tooltip.visible { opacity: 1; }
+    .hrd-tooltip-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hrd-tooltip-ndi {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .hrd-tooltip-ndi.high { background: #22c55e; color: #fff; }
+    .hrd-tooltip-ndi.medium { background: #f59e0b; color: #fff; }
+    .hrd-tooltip-ndi.low { background: #ef4444; color: #fff; }
+    .hrd-tooltip-desc {
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+    .hrd-tooltip-fact {
+      background: rgba(59, 130, 246, 0.15);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border-left: 3px solid #3b82f6;
+    }
+    .hrd-tooltip-fact-label {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .hrd-tooltip-rec {
+      background: rgba(34, 197, 94, 0.15);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border-left: 3px solid #22c55e;
+    }
+    .hrd-tooltip-rec-label {
+      font-size: 10px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 550px) {
+      .hrd-container { flex-direction: column; }
+      .hrd-diets { flex-direction: row; flex-wrap: wrap; max-height: none; }
+      .hrd-center { flex-direction: column; align-items: center; }
+      .hrd-badges { max-width: 200px; }
+    }
+  </style>
+  <div class="hrd-container">
+    <div>
+      <div class="hrd-diet-info" id="hrdDietInfo" style="margin-bottom: 8px;"></div>
+      <div class="hrd-stats-bar" id="hrdStats"></div>
+      <div class="hrd-diets" id="hrdDiets"></div>
+    </div>
+    <div class="hrd-center">
+      <div class="hrd-radar" id="hrdRadar"></div>
+      <div>
+        <div class="hrd-badges" id="hrdBadges"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hrd-tooltip" id="hrdTooltip"></div>
+</div>
+
+<script>
+(function() {
+  if (window.HeroDietRadarInitialized) return;
+  window.HeroDietRadarInitialized = true;
+
+  const diets = [
+    { id: 'keto', name: 'Кето', color: '#8b5cf6', desc: 'Высокожировая, низкоуглеводная диета для похудения и энергии', rec: 'Переводит организм в состояние кетоза, сжигая жиры вместо углеводов для энергии и быстрого похудения', products: [
+      { name: 'Лосось', desc: 'Жирная рыба с Омега-3', fact: 'До 20% жира', rec: 'Завтрак с яйцами', macros: { p: 22, f: 13, c: 0, cal: 208 }, ndi: 88 },
+      { name: 'Авокадо', desc: 'Полезные жиры', fact: 'Более 20% жиров', rec: 'Салаты и смузи', macros: { p: 2, f: 15, c: 9, cal: 160 }, ndi: 91 },
+      { name: 'Яйца', desc: 'Биологическая ценность', fact: 'Все 9 аминокислот', rec: 'Лучший завтрак', macros: { p: 13, f: 11, c: 1.1, cal: 155 }, ndi: 85 },
+      { name: 'Сыр чеддер', desc: 'Твердый сыр', fact: 'Кальций и витамин D', rec: 'Закуска', macros: { p: 25, f: 33, c: 1.3, cal: 402 }, ndi: 72 },
+      { name: 'Оливковое масло', desc: 'Масло первого отжима', fact: 'Полифенолы', rec: 'Заправка салатов', macros: { p: 0, f: 100, c: 0, cal: 884 }, ndi: 89 },
+      { name: 'Кокосовое масло', desc: 'МСТ-жиры', fact: 'Быстрая энергия', rec: 'Для жарки', macros: { p: 0, f: 100, c: 0, cal: 862 }, ndi: 82 },
+      { name: 'Сливочное масло', desc: 'Натуральный жир', fact: 'Витамин А', rec: 'Готовка', macros: { p: 0.8, f: 81, c: 0.1, cal: 717 }, ndi: 70 },
+      { name: 'Бекон', desc: 'Копченый жир', fact: 'Вкус и сытость', rec: 'Завтрак', macros: { p: 37, f: 42, c: 1.4, cal: 541 }, ndi: 65 },
+      { name: 'Ломтик миндаля', desc: 'Орех с жирами', fact: 'Витамин Е', rec: 'Перекус', macros: { p: 6, f: 14, c: 6, cal: 164 }, ndi: 76 },
+      { name: 'Сыр пармезан', desc: 'Твердый выдержанный', fact: 'Интенсивный вкус', rec: 'Посыпка', macros: { p: 38, f: 28, c: 4, cal: 431 }, ndi: 68 }
+    ]},
+    { id: 'vegan', name: 'Веган', color: '#22c55e', desc: 'Полностью растительное питание: овощи, фрукты, бобовые, орехи', rec: 'Этичное питание без продуктов животного происхождения, богатое клетчаткой, витаминами и антиоксидантами', products: [
+      { name: 'Брокколи', desc: 'Крестоцветный', fact: 'Сульфорафан', rec: 'Лучший овощ', macros: { p: 2.8, f: 0.4, c: 7, cal: 34 }, ndi: 95 },
+      { name: 'Чечевица', desc: 'Бобовая культура', fact: '25% белка', rec: 'Основа белка', macros: { p: 9, f: 0.4, c: 20, cal: 116 }, ndi: 86 },
+      { name: 'Тофу', desc: 'Соевый творог', fact: 'Все аминокислоты', rec: 'Универсально', macros: { p: 16, f: 9, c: 4, cal: 144 }, ndi: 84 },
+      { name: 'Киноа', desc: 'Псевдозлак', fact: 'Больше белка', rec: 'Альтернатива рису', macros: { p: 4.4, f: 1.9, c: 21, cal: 120 }, ndi: 88 },
+      { name: 'Шпинат', desc: 'Листовая зелень', fact: 'Больше железа', rec: 'Зеленые коктейли', macros: { p: 2.9, f: 0.4, c: 3.6, cal: 23 }, ndi: 97 },
+      { name: 'Нут', desc: 'Бобовая культура', fact: 'Богата клетчаткой', rec: 'Для хумуса', macros: { p: 8.9, f: 2.6, c: 19, cal: 164 }, ndi: 83 },
+      { name: 'Миндаль', desc: 'Орех', fact: 'Витамин Е', rec: 'Перекус', macros: { p: 21, f: 49, c: 22, cal: 575 }, ndi: 78 },
+      { name: 'Банан', desc: 'Фрукт', fact: 'Калий', rec: 'Энергия', macros: { p: 1.1, f: 0.3, c: 23, cal: 89 }, ndi: 68 },
+      { name: 'Морковь', desc: 'Корнеплод', fact: 'Бета-каротин', rec: 'Сырым и вареным', macros: { p: 0.9, f: 0.2, c: 10, cal: 41 }, ndi: 85 },
+      { name: 'Яблоко', desc: 'Фрукт', fact: 'Клетчатка', rec: 'Перекус', macros: { p: 0.3, f: 0.2, c: 14, cal: 52 }, ndi: 80 }
+    ]},
+    { id: 'paleo', name: 'Палео', color: '#f59e0b', desc: 'Питание как у древних людей: мясо, рыба, овощи, орехи', rec: 'Возврат к питанию предков - только натуральные продукты: мясо, рыба, овощи, фрукты, орехи без обработки', products: [
+      { name: 'Стейк', desc: 'Красное мясо', fact: '22% белка', rec: 'Основной белок', macros: { p: 26, f: 15, c: 0, cal: 250 }, ndi: 75 },
+      { name: 'Дикий лосось', desc: 'Рыба с Омега-3', fact: 'В 2 раза больше Омега', rec: 'Идеально', macros: { p: 23, f: 12, c: 0, cal: 206 }, ndi: 92 },
+      { name: 'Сладкий картофель', desc: 'Корнеплод', fact: 'Бета-каротин', rec: 'Лучшие углеводы', macros: { p: 1.6, f: 0.1, c: 20, cal: 86 }, ndi: 82 },
+      { name: 'Миндаль', desc: 'Орех с витамином Е', fact: 'Около 50% жиров', rec: 'Перекус', macros: { p: 21, f: 49, c: 22, cal: 575 }, ndi: 78 },
+      { name: 'Курица', desc: 'Птица без кожи', fact: 'Чистый белок', rec: 'Основа рациона', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 90 },
+      { name: 'Банан', desc: 'Фрукт с калием', fact: 'Быстрая энергия', rec: 'До тренировки', macros: { p: 1.1, f: 0.3, c: 23, cal: 89 }, ndi: 68 },
+      { name: 'Яйца', desc: 'Цельные', fact: 'Все питательные вещества', rec: 'Универсально', macros: { p: 13, f: 11, c: 1.1, cal: 155 }, ndi: 88 },
+      { name: 'Индейка', desc: 'Постное мясо', fact: 'Низкий жир', rec: 'Основа меню', macros: { p: 29, f: 1, c: 0, cal: 135 }, ndi: 85 },
+      { name: 'Авокадо', desc: 'Полезные жиры', fact: 'Мононенасыщенные', rec: 'Салаты', macros: { p: 2, f: 15, c: 9, cal: 160 }, ndi: 91 },
+      { name: 'Клубника', desc: 'Ягода', fact: 'Антиоксиданты', rec: 'Десерт', macros: { p: 0.7, f: 0.3, c: 8, cal: 32 }, ndi: 88 }
+    ]},
+    { id: 'mediterranean', name: 'Средиземноморская', color: '#06b6d4', desc: 'Традиционное питание Греции, Италии и Испании', rec: 'Долголетие, снижение риска диабета и сердечных заболеваний, простота приготовления и отличный вкус', products: [
+      { name: 'Оливковое масло', desc: 'Основа диеты', fact: 'Олеокантал', rec: 'Для всего', macros: { p: 0, f: 100, c: 0, cal: 884 }, ndi: 95 },
+      { name: 'Сардины', desc: 'Жирная рыба', fact: 'Больше кальция', rec: 'С костями', macros: { p: 25, f: 11, c: 0, cal: 208 }, ndi: 91 },
+      { name: 'Помидоры', desc: 'Овощ с ликопином', fact: 'Ликопин после готовки', rec: 'Основа соусов', macros: { p: 0.9, f: 0.2, c: 3.9, cal: 18 }, ndi: 90 },
+      { name: 'Цельнозерновые', desc: 'Злаки с оболочкой', fact: 'В 4 раза больше клетчатки', rec: 'Основа углеводов', macros: { p: 12, f: 3, c: 60, cal: 280 }, ndi: 76 },
+      { name: 'Грецкие орехи', desc: 'Орех с Омега-3', fact: 'Содержит мелатонин', rec: 'Для мозга', macros: { p: 15, f: 65, c: 14, cal: 654 }, ndi: 87 },
+      { name: 'Фасоль', desc: 'Бобовая культура', fact: 'Белок и клетчатка', rec: 'Для рагу', macros: { p: 8.7, f: 0.5, c: 19.5, cal: 115 }, ndi: 81 },
+      { name: 'Лосось', desc: 'Жирная рыба', fact: 'Омега-3', rec: 'Основное блюдо', macros: { p: 22, f: 13, c: 0, cal: 208 }, ndi: 88 },
+      { name: 'Лимоны', desc: 'Цитрусовые', fact: 'Витамин С', rec: 'Заправка', macros: { p: 1.1, f: 0.3, c: 9, cal: 29 }, ndi: 85 },
+      { name: 'Чеснок', desc: 'Пряный овощ', fact: 'Аллицин', rec: 'Приправа', macros: { p: 6.4, f: 0.5, c: 33, cal: 149 }, ndi: 90 },
+      { name: 'Огурец', desc: 'Свежий овощ', fact: 'Вода и витамины', rec: 'Салаты', macros: { p: 0.7, f: 0.1, c: 3, cal: 15 }, ndi: 88 }
+    ]},
+    { id: 'lowcarb', name: 'Низкоуглеводная', color: '#ec4899', desc: 'Ограничение углеводов до 100г/день: мясо, рыба, зелень, яйца', rec: 'Ограничение углеводов помогает контролировать уровень сахара в крови и обеспечивает стабильную энергию', products: [
+      { name: 'Куриная грудка', desc: 'Обезжиренное мясо', fact: '31% белка', rec: 'Основа рациона', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 92 },
+      { name: 'Тунец', desc: 'Обезжиренная рыба', fact: '32% белка', rec: 'Для похудения', macros: { p: 32, f: 1, c: 0, cal: 144 }, ndi: 89 },
+      { name: 'Творог', desc: 'Кисломолочный', fact: 'Медленный белок', rec: 'На ночь', macros: { p: 17, f: 0.5, c: 3.5, cal: 85 }, ndi: 81 },
+      { name: 'Капуста', desc: 'Низкокалорийный овощ', fact: 'Витамин С и К', rec: 'Гарнир', macros: { p: 1.3, f: 0.1, c: 5, cal: 25 }, ndi: 94 },
+      { name: 'Бекон', desc: 'Мясной продукт', fact: 'Холин для мозга', rec: 'В яичницу', macros: { p: 37, f: 42, c: 1.4, cal: 541 }, ndi: 65 },
+      { name: 'Рыба', desc: 'Белок и Омега-3', fact: 'Полезные жиры', rec: 'Основа меню', macros: { p: 20, f: 8, c: 0, cal: 160 }, ndi: 87 },
+      { name: 'Яйца', desc: 'Цельные', fact: 'Полный белок', rec: 'Завтрак', macros: { p: 13, f: 11, c: 1.1, cal: 155 }, ndi: 85 },
+      { name: 'Шпинат', desc: 'Зелень', fact: 'Железо', rec: 'Салаты', macros: { p: 2.9, f: 0.4, c: 3.6, cal: 23 }, ndi: 97 },
+      { name: 'Сыр', desc: 'Твердый', fact: 'Белок и жир', rec: 'Перекус', macros: { p: 25, f: 30, c: 2, cal: 380 }, ndi: 72 },
+      { name: 'Говядина', desc: 'Красное мясо', fact: 'Железо', rec: 'Основное блюдо', macros: { p: 26, f: 15, c: 0, cal: 250 }, ndi: 75 }
+    ]},
+    { id: 'harvard', name: 'Гарвардская тарелка', color: '#0ea5e9', desc: 'Сбалансированное питание Harvard: 50% овощи, 25% белок, 25% крупы', rec: 'Тарелка Harvard учит правильно делить тарелку: 50% овощи и фрукты, 25% белок, 25% цельнозерновые', products: [
+      { name: 'Брокколи', desc: 'Овощи (50% тарелки)', fact: 'Клетчатка и витамины', rec: 'Половина тарелки', macros: { p: 2.8, f: 0.4, c: 7, cal: 34 }, ndi: 95 },
+      { name: 'Лосось', desc: 'Белок рыбы', fact: 'Омега-3', rec: 'Четверть тарелки', macros: { p: 22, f: 13, c: 0, cal: 208 }, ndi: 88 },
+      { name: 'Киноа', desc: 'Цельнозерновые', fact: 'Сложные углеводы', rec: 'Четверть тарелки', macros: { p: 4.4, f: 1.9, c: 21, cal: 120 }, ndi: 88 },
+      { name: 'Шпинат', desc: 'Листовая зелень', fact: 'Железо', rec: 'В салат', macros: { p: 2.9, f: 0.4, c: 3.6, cal: 23 }, ndi: 97 },
+      { name: 'Курица', desc: 'Постный белок', fact: 'Без кожи', rec: 'Альтернатива рыбе', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 90 },
+      { name: 'Оливковое масло', desc: 'Полезные жиры', fact: 'Ненасыщенные', rec: 'Заправка', macros: { p: 0, f: 100, c: 0, cal: 884 }, ndi: 89 },
+      { name: 'Помидоры', desc: 'Овощи', fact: 'Ликопин', rec: 'В салат', macros: { p: 0.9, f: 0.2, c: 3.9, cal: 18 }, ndi: 90 },
+      { name: 'Морковь', desc: 'Овощи', fact: 'Бета-каротин', rec: 'В салат', macros: { p: 0.9, f: 0.2, c: 10, cal: 41 }, ndi: 85 },
+      { name: 'Индейка', desc: 'Белок', fact: 'Постное мясо', rec: 'Четверть тарелки', macros: { p: 29, f: 1, c: 0, cal: 135 }, ndi: 85 },
+      { name: 'Гречка', desc: 'Цельнозерновые', fact: 'Белок и клетчатка', rec: 'Альтернатива', macros: { p: 4.5, f: 0.6, c: 21, cal: 110 }, ndi: 86 }
+    ]},
+    { id: 'dukan', name: 'Дюкан', color: '#f43f5e', desc: 'Белковая диета с 4 фазами: атака, круиз, закрепление, стабилизация', rec: 'Белковая диета Дюкана обеспечивает быстрое похудение без чувства голода за счет чистого протеина', products: [
+      { name: 'Яичные белки', desc: 'Чистый белок', fact: '0 жира, 100% белок', rec: 'Основа fase 1', macros: { p: 11, f: 0, c: 0.2, cal: 52 }, ndi: 92 },
+      { name: 'Обезжиренный творог', desc: 'Молочный белок', fact: 'Белок и кальций', rec: 'Ежедневно', macros: { p: 18, f: 0.2, c: 3, cal: 80 }, ndi: 86 },
+      { name: 'Куриная грудка', desc: 'Постное мясо', fact: 'Высокий белок', rec: 'Основной продукт', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 92 },
+      { name: 'Рыба', desc: 'Белок рыбы', fact: 'Можно без ограничений', rec: 'Неограниченно', macros: { p: 20, f: 5, c: 0, cal: 130 }, ndi: 88 },
+      { name: 'Отруби овсяные', desc: 'Клетчатка', fact: 'Клетчатка для сытости', rec: '1-2 ст.ложки', macros: { p: 5, f: 2, c: 20, cal: 100 }, ndi: 75 },
+      { name: 'Тунец', desc: 'Консервированный', fact: 'Белок без жира', rec: 'Перекус', macros: { p: 28, f: 1, c: 0, cal: 130 }, ndi: 90 },
+      { name: 'Индейка', desc: 'Постное мясо', fact: 'Низкий жир', rec: 'Чередование', macros: { p: 29, f: 1, c: 0, cal: 135 }, ndi: 88 },
+      { name: 'Соя', desc: 'Растительный белок', fact: 'Полный аминокислот', rec: 'Чередование', macros: { p: 36, f: 20, c: 20, cal: 400 }, ndi: 80 },
+      { name: 'Яйца', desc: 'Цельные', fact: 'Белок и лецитин', rec: 'Ограниченно', macros: { p: 13, f: 11, c: 1.1, cal: 155 }, ndi: 82 },
+      { name: 'Сельдерей', desc: 'Овощ', fact: 'Низкокалорийный', rec: 'Перекус', macros: { p: 0.7, f: 0.2, c: 1.8, cal: 14 }, ndi: 92 }
+    ]},
+    { id: 'weightloss', name: 'Похудение', color: '#84cc16', desc: 'Дефицит калорий 300-500ккал/день, контроль порций, больше белка', rec: 'Создание дефицита калорий при достаточном белке сохраняет мышцы и эффективно снижает вес', products: [
+      { name: 'Куриная грудка', desc: 'Постное мясо', fact: 'Высокий белок, низкий жир', rec: 'Основной белок', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 92 },
+      { name: 'Яйца', desc: 'Цельные', fact: 'Полный белок', rec: 'Завтрак', macros: { p: 13, f: 11, c: 1.1, cal: 155 }, ndi: 85 },
+      { name: 'Овощи', desc: 'Клетчатка и витамины', fact: 'Низкокалорийные', rec: '50% тарелки', macros: { p: 2, f: 0.3, c: 8, cal: 35 }, ndi: 92 },
+      { name: 'Гречка', desc: 'Сложные углеводы', fact: 'Белок и клетчатка', rec: 'Гарнир', macros: { p: 4.5, f: 0.6, c: 21, cal: 110 }, ndi: 86 },
+      { name: 'Яблоки', desc: 'Фрукт', fact: 'Клетчатка', rec: 'Перекус', macros: { p: 0.3, f: 0.2, c: 14, cal: 52 }, ndi: 80 },
+      { name: 'Кефир', desc: 'Кисломолочный', fact: 'Пробиотики', rec: 'На ночь', macros: { p: 3.6, f: 1, c: 4.5, cal: 30 }, ndi: 78 },
+      { name: 'Рыба', desc: 'Белок и Омега-3', fact: 'Полезные жиры', rec: 'Обед/ужин', macros: { p: 20, f: 8, c: 0, cal: 160 }, ndi: 88 },
+      { name: 'Творог', desc: 'Нежирный', fact: 'Белок и кальций', rec: 'Перекус', macros: { p: 18, f: 0.5, c: 3.5, cal: 85 }, ndi: 82 },
+      { name: 'Зелень', desc: 'Листовая', fact: 'Микроэлементы', rec: 'Салаты', macros: { p: 2, f: 0.2, c: 3, cal: 18 }, ndi: 95 },
+      { name: 'Ягоды', desc: 'Антиоксиданты', fact: 'Низкий сахар', rec: 'Десерт', macros: { p: 0.8, f: 0.4, c: 10, cal: 45 }, ndi: 90 }
+    ]},
+    { id: 'pev1', name: 'Стол 1 (язва)', color: '#6366f1', desc: 'Диета при язвенной болезни желудка и 12-перстной кишки', rec: 'Щадящее питание с измельченной пищей снижает нагрузку на желудок и способствует заживлению язв', products: [
+      { name: 'Овсянка', desc: 'Слизистый отвар', fact: 'Щадит слизистую', rec: 'На завтрак', macros: { p: 3, f: 2, c: 15, cal: 90 }, ndi: 85 },
+      { name: 'Куриное филе', desc: 'Отварное мясо', fact: 'Легко усваивается', rec: 'На обед', macros: { p: 30, f: 4, c: 0, cal: 165 }, ndi: 88 },
+      { name: 'Творог', desc: 'Нежирный', fact: 'Кальций и белок', rec: 'Полдник', macros: { p: 17, f: 0.5, c: 3.5, cal: 85 }, ndi: 82 },
+      { name: 'Рыба', desc: 'Нежирная', fact: 'Омега-3', rec: 'Ужин', macros: { p: 18, f: 4, c: 0, cal: 110 }, ndi: 86 },
+      { name: 'Кисель', desc: 'Ягодный', fact: 'Обволакивает', rec: 'На ночь', macros: { p: 0.3, f: 0, c: 25, cal: 100 }, ndi: 78 },
+      { name: 'Сухари', desc: 'Пшеничные', fact: 'Сухая форма', rec: 'Перекус', macros: { p: 10, f: 2, c: 70, cal: 350 }, ndi: 65 },
+      { name: 'Манная каша', desc: 'Слизистая', fact: 'Легко усваивается', rec: 'Завтрак', macros: { p: 3, f: 1, c: 15, cal: 80 }, ndi: 72 },
+      { name: 'Паровой омлет', desc: 'Белковый', fact: 'Нежная текстура', rec: 'Завтрак', macros: { p: 14, f: 8, c: 2, cal: 140 }, ndi: 80 },
+      { name: 'Отварная морковь', desc: 'Овощ', fact: 'Витамин А', rec: 'Гарнир', macros: { p: 0.9, f: 0.2, c: 10, cal: 41 }, ndi: 82 },
+      { name: 'Некрепкий чай', desc: 'Напиток', fact: 'Без раздражения', rec: 'Питье', macros: { p: 0, f: 0, c: 0, cal: 2 }, ndi: 90 }
+    ]},
+    { id: 'pev5', name: 'Стол 5 (печень)', color: '#14b8a6', desc: 'Диета при заболеваниях печени и желчевыводящих путей', rec: 'Диета №5 ограничивает жиры и увеличивает клетчатку, восстанавливая функцию печени и желчного пузыря', products: [
+      { name: 'Овощной суп', desc: 'Вегетарианский', fact: 'Без бульона', rec: 'На обед', macros: { p: 3, f: 2, c: 10, cal: 60 }, ndi: 90 },
+      { name: 'Гречка', desc: 'Отварная', fact: 'Легкая для печени', rec: 'Гарнир', macros: { p: 4.5, f: 0.6, c: 21, cal: 110 }, ndi: 88 },
+      { name: 'Курица', desc: 'Запеченная', fact: 'Без кожи', rec: 'Основное блюдо', macros: { p: 30, f: 5, c: 0, cal: 170 }, ndi: 85 },
+      { name: 'Творог', desc: 'Нежирный', fact: 'Метионин', rec: 'Полдник', macros: { p: 18, f: 1, c: 3, cal: 85 }, ndi: 84 },
+      { name: 'Яблоки', desc: 'Печеные', fact: 'Пектин', rec: 'Десерт', macros: { p: 0.5, f: 0.3, c: 12, cal: 50 }, ndi: 92 },
+      { name: 'Растительное масло', desc: 'Подсолнечное', fact: 'Ненасыщенные жиры', rec: 'Заправка', macros: { p: 0, f: 100, c: 0, cal: 884 }, ndi: 80 },
+      { name: 'Рыба', desc: 'Отварная', fact: 'Легкий белок', rec: 'Обед/ужин', macros: { p: 18, f: 4, c: 0, cal: 110 }, ndi: 86 },
+      { name: 'Овсянка', desc: 'На воде', fact: 'Клетчатка', rec: 'Завтрак', macros: { p: 3, f: 2, c: 15, cal: 90 }, ndi: 85 },
+      { name: 'Салат овощной', desc: 'Свежий', fact: 'Витамины', rec: 'Гарнир', macros: { p: 1, f: 0.1, c: 5, cal: 20 }, ndi: 92 },
+      { name: 'Компот', desc: 'Из сухофруктов', fact: 'Без сахара', rec: 'Питье', macros: { p: 0.5, f: 0, c: 20, cal: 80 }, ndi: 88 }
+    ]},
+    { id: 'pev8', name: 'Стол 8 (ожирение)', color: '#f97316', desc: 'Диета при ожирении и избыточном весе различного генеза', rec: 'Низкокалорийная диета до 1200-1500 ккал/день с ограничением углеводов и жиров эффективно снижает вес', products: [
+      { name: 'Огурец', desc: 'Свежий', fact: 'Низкокалорийный', rec: 'Перекус', macros: { p: 0.7, f: 0.1, c: 3, cal: 15 }, ndi: 95 },
+      { name: 'Грейпфрут', desc: 'Цитрусовый', fact: 'Сжигает жир', rec: 'Завтрак', macros: { p: 0.9, f: 0.2, c: 9, cal: 42 }, ndi: 88 },
+      { name: 'Куриная грудка', desc: 'Отварная', fact: 'Чистый белок', rec: 'Обед', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 92 },
+      { name: 'Капуста', desc: 'Тушеная', fact: 'Клетчатка', rec: 'Ужин', macros: { p: 2, f: 0.5, c: 8, cal: 40 }, ndi: 85 },
+      { name: 'Творог', desc: 'Обезжиренный', fact: 'Белок без жира', rec: 'Перекус', macros: { p: 18, f: 0.2, c: 3, cal: 80 }, ndi: 86 },
+      { name: 'Зеленый чай', desc: 'Напиток', fact: 'Ускоряет метаболизм', rec: 'Питье', macros: { p: 0, f: 0, c: 0, cal: 2 }, ndi: 94 },
+      { name: 'Сельдерей', desc: 'Стебли', fact: 'Отрицательная калорийность', rec: 'Перекус', macros: { p: 0.7, f: 0.2, c: 1.8, cal: 14 }, ndi: 96 },
+      { name: 'Гречка', desc: 'Без масла', fact: 'Сложные углеводы', rec: 'Гарнир', macros: { p: 4.5, f: 0.6, c: 21, cal: 110 }, ndi: 82 },
+      { name: 'Рыба', desc: 'На пару', fact: 'Белок без жира', rec: 'Ужин', macros: { p: 20, f: 5, c: 0, cal: 130 }, ndi: 88 },
+      { name: 'Яблоко', desc: 'Зеленое', fact: 'Клетчатка', rec: 'Перекус', macros: { p: 0.3, f: 0.2, c: 14, cal: 52 }, ndi: 80 }
+    ]},
+    { id: 'pev9', name: 'Стол 9 (диабет)', color: '#e11d48', desc: 'Диета при сахарном диабете 1 и 2 типа, нарушении толерантности к глюкозе', rec: 'Диета с исключением сахара и низким гликемическим индексом контролирует уровень глюкозы в крови', products: [
+      { name: 'Овсянка', desc: 'Без сахара', fact: 'Низкий гликемический', rec: 'Завтрак', macros: { p: 3, f: 2, c: 15, cal: 90 }, ndi: 82 },
+      { name: 'Гречка', desc: 'Отварная', fact: 'Сложные углеводы', rec: 'Гарнир', macros: { p: 4.5, f: 0.6, c: 21, cal: 110 }, ndi: 86 },
+      { name: 'Рыба', desc: 'Запеченная', fact: 'Без масла', rec: 'Обед', macros: { p: 20, f: 5, c: 0, cal: 130 }, ndi: 88 },
+      { name: 'Брокколи', desc: 'На пару', fact: 'Клетчатка', rec: 'Овощи', macros: { p: 2.8, f: 0.4, c: 7, cal: 34 }, ndi: 94 },
+      { name: 'Яблоко', desc: 'Зеленое', fact: 'Клетчатка', rec: 'Перекус', macros: { p: 0.3, f: 0.2, c: 14, cal: 52 }, ndi: 80 },
+      { name: 'Творог', desc: 'Нежирный', fact: 'Медленный сахар', rec: 'Полдник', macros: { p: 18, f: 1, c: 3, cal: 85 }, ndi: 83 },
+      { name: 'Курица', desc: 'Отварная', fact: 'Чистый белок', rec: 'Обед', macros: { p: 31, f: 3.6, c: 0, cal: 165 }, ndi: 90 },
+      { name: 'Капуста', desc: 'Свежая', fact: 'Клетчатка', rec: 'Овощи', macros: { p: 1.3, f: 0.1, c: 5, cal: 25 }, ndi: 92 },
+      { name: 'Помидор', desc: 'Свежий', fact: 'Ликопин', rec: 'Овощи', macros: { p: 0.9, f: 0.2, c: 3.9, cal: 18 }, ndi: 90 },
+      { name: 'Чай', desc: 'Без сахара', fact: 'Антиоксиданты', rec: 'Питье', macros: { p: 0, f: 0, c: 0, cal: 1 }, ndi: 95 }
+    ]},
+    { id: 'pev10', name: 'Стол 10 (сердце)', color: '#0891b2', desc: 'Диета при сердечно-сосудистых заболеваниях: гипертония, аритмия, ИБС', rec: 'Диета с ограничением соли и животных жиров, богатая калием, нормализует давление и работу сердца', products: [
+      { name: 'Индейка', desc: 'Отварная', fact: 'Низкое содержание жира', rec: 'Основное блюдо', macros: { p: 29, f: 1, c: 0, cal: 135 }, ndi: 90 },
+      { name: 'Овсянка', desc: 'На воде', fact: 'Растворимая клетчатка', rec: 'Завтрак', macros: { p: 3, f: 2, c: 15, cal: 90 }, ndi: 85 },
+      { name: 'Брокколи', desc: 'На пару', fact: 'Калий и магний', rec: 'Овощи', macros: { p: 2.8, f: 0.4, c: 7, cal: 34 }, ndi: 92 },
+      { name: 'Творог', desc: 'Нежирный', fact: 'Кальций', rec: 'Полдник', macros: { p: 18, f: 1, c: 3, cal: 85 }, ndi: 82 },
+      { name: 'Банан', desc: 'Спелый', fact: 'Калий для сердца', rec: 'Фрукт', macros: { p: 1.1, f: 0.3, c: 23, cal: 89 }, ndi: 75 },
+      { name: 'Хлеб', desc: 'Цельнозерновой', fact: 'Клетчатка', rec: 'Перекус', macros: { p: 8, f: 2, c: 40, cal: 200 }, ndi: 78 },
+      { name: 'Рыба', desc: 'Отварная', fact: 'Омега-3', rec: 'Ужин', macros: { p: 20, f: 5, c: 0, cal: 130 }, ndi: 88 },
+      { name: 'Морковь', desc: 'Вареная', fact: 'Бета-каротин', rec: 'Гарнир', macros: { p: 0.8, f: 0.2, c: 8, cal: 35 }, ndi: 84 },
+      { name: 'Яблоко', desc: 'Печеное', fact: 'Пектин', rec: 'Десерт', macros: { p: 0.4, f: 0.2, c: 12, cal: 45 }, ndi: 82 },
+      { name: 'Компот', desc: 'Без сахара', fact: 'Витамины', rec: 'Питье', macros: { p: 0.2, f: 0, c: 10, cal: 40 }, ndi: 90 }
+    ]}
+  ];
+
+  let currentDiet = 'keto';
+  let pevznerOpen = false;
+
+  function renderDiets() {
+    const container = document.getElementById('hrdDiets');
+    if (!container) return;
+    
+    const mainDiets = diets.filter(d => d.id !== 'pevzner_group' && !d.id.startsWith('pev'));
+    const pevznerDiets = diets.filter(d => d.id.startsWith('pev'));
+    
+    let html = mainDiets.map(d => {
+      let classes = '';
+      if (d.id === currentDiet) classes += ' active';
+      return `<button class="hrd-pill ${classes}" data-diet="${d.id}">${d.name}</button>`;
+    }).join('');
+    
+    html += `<div class="hrd-pill pevzner-group" id="pevznerGroup">
+      <button class="hrd-pill group-header${currentDiet.startsWith('pev') ? ' active' : ''}" data-diet="pevzner_group">Столы Певзнера ▾</button>
+      <div class="hrd-dropdown" id="pevznerDropdown">
+        ${pevznerDiets.map(d => `<div class="hrd-dropdown-item${d.id === currentDiet ? ' active' : ''}" data-diet="${d.id}">${d.name}</div>`).join('')}
+      </div>
+    </div>`;
+    
+    container.innerHTML = html;
+    
+    const dropdown = document.getElementById('pevznerDropdown');
+    const groupBtn = document.querySelector('#pevznerGroup button');
+    
+    if (groupBtn) {
+      groupBtn.classList.toggle('active', currentDiet.startsWith('pev'));
+      
+      groupBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dropdown.classList.toggle('show');
+        pevznerOpen = dropdown.classList.contains('show');
+      });
+    }
+    
+    dropdown.querySelectorAll('.hrd-dropdown-item').forEach(item => {
+      item.addEventListener('click', () => {
+        currentDiet = item.dataset.diet;
+        dropdown.classList.remove('show');
+        pevznerOpen = false;
+        renderDiets();
+        renderRadar();
+        renderBadges();
+        renderStats();
+      });
+    });
+    
+    document.addEventListener('click', () => {
+      dropdown.classList.remove('show');
+      pevznerOpen = false;
+    });
+    
+    container.querySelectorAll('.hrd-pill[data-diet]:not(.group-header)').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.diet === 'pevzner_group') return;
+        currentDiet = btn.dataset.diet;
+        renderDiets();
+        renderRadar();
+        renderBadges();
+        renderStats();
+      });
+    });
+  }
+
+  function renderRadar() {
+    const radarEl = document.getElementById('hrdRadar');
+    if (!radarEl) return;
+    
+    const diet = diets.find(d => d.id === currentDiet);
+    const products = diet.products.slice(0, 30);
+    const cx = 135, cy = 135, r = 110;
+    const axes = [
+      { angle: -Math.PI/2, label: 'Б' },
+      { angle: -Math.PI/2 + 2*Math.PI/3, label: 'Ж' },
+      { angle: -Math.PI/2 + 4*Math.PI/3, label: 'У' }
+    ];
+    
+    const triPts = axes.map(a => 
+      `${(cx + r * Math.cos(a.angle)).toFixed(1)},${(cy + r * Math.sin(a.angle)).toFixed(1)}`
+    ).join(' ');
+    
+    let svg = `<svg class="hrd-radar-svg" viewBox="0 0 270 270">`;
+    
+    svg += `<polygon points="${triPts}" fill="none" stroke="${diet.color}" stroke-width="1.5"/>`;
+    [0.33, 0.66].forEach(s => {
+      const gridPts = axes.map(a => 
+        `${(cx + r*s * Math.cos(a.angle)).toFixed(1)},${(cy + r*s * Math.sin(a.angle)).toFixed(1)}`
+      ).join(' ');
+      svg += `<polygon points="${gridPts}" fill="none" stroke="${diet.color}" stroke-width="0.5" opacity="0.3"/>`;
+    });
+    
+    axes.forEach(a => {
+      svg += `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(a.angle)}" y2="${cy + r * Math.sin(a.angle)}" stroke="${diet.color}" stroke-width="0.5" opacity="0.3"/>`;
+      const x = cx + (r + 18) * Math.cos(a.angle);
+      const y = cy + (r + 18) * Math.sin(a.angle);
+      svg += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="11" fill="${diet.color}" font-weight="600" text-anchor="middle" dominant-baseline="middle">${a.label}</text>`;
+    });
+    
+    const maxP = Math.max(...products.map(p => p.macros.p), 1);
+    const maxF = Math.max(...products.map(p => p.macros.f), 1);
+    const maxC = Math.max(...products.map(p => p.macros.c), 1);
+    const maxCal = Math.max(...products.map(p => p.macros.cal), 1);
+    const minNdi = Math.min(...products.map(p => p.ndi)) || 1;
+    const maxNdi = Math.max(...products.map(p => p.ndi)) || 100;
+    const ndiRange = maxNdi - minNdi || 1;
+    
+    products.forEach((p, i) => {
+      const pNorm = p.macros.p / maxP;
+      const fNorm = p.macros.f / maxF;
+      const cNorm = p.macros.c / maxC;
+      const calNorm = p.macros.cal / maxCal;
+      
+      const macroTotal = pNorm + fNorm + cNorm;
+      let angle = 0;
+      if (macroTotal > 0) {
+        angle = (pNorm/macroTotal)*axes[0].angle + (fNorm/macroTotal)*axes[1].angle + (cNorm/macroTotal)*axes[2].angle;
+      }
+      
+      const length = calNorm * 0.75 + 0.15;
+      const px = cx + r * length * Math.cos(angle);
+      const py = cy + r * length * Math.sin(angle);
+      
+      const radius = 3 + ((p.ndi - minNdi) / ndiRange) * 14;
+      
+      const isAnimated = i < 4;
+      const dx = (Math.random() - 0.5) * 18;
+      const dy = (Math.random() - 0.5) * 18;
+      const delay = i * 2;
+      const animClass = isAnimated ? ' animated' : '';
+      const animStyle = isAnimated ? `--hrd-dx:${dx.toFixed(1)}px;--hrd-dy:${dy.toFixed(1)}px;--hrd-delay:${delay}s;` : '';
+      
+      svg += `<circle class="${animClass}" style="cursor:pointer;${animStyle}" data-idx="${i}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${radius.toFixed(1)}" 
+        fill="${diet.color}" fill-opacity="0.1" stroke="${diet.color}" stroke-width="0.7"/>`;
+    });
+    
+    svg += `</svg>`;
+    radarEl.innerHTML = svg;
+    
+    document.querySelectorAll('#hrdRadar circle').forEach(circle => {
+      circle.addEventListener('mouseenter', e => showTooltip(e, parseInt(circle.dataset.idx)));
+      circle.addEventListener('mouseleave', hideTooltip);
+    });
+    
+    let cycleCount = 0;
+    const circles = radarEl.querySelectorAll('circle');
+    const totalCircles = circles.length;
+    
+    function randomizeAnimatedCircles() {
+      circles.forEach(c => c.classList.remove('animated'));
+      if (totalCircles < 4) return;
+      
+      const indices = [];
+      while (indices.length < 4) {
+        const idx = Math.floor(Math.random() * totalCircles);
+        if (!indices.includes(idx)) indices.push(idx);
+      }
+      
+      indices.forEach(idx => {
+        const dx = (Math.random() - 0.5) * 18;
+        const dy = (Math.random() - 0.5) * 18;
+        circles[idx].style.setProperty('--hrd-dx', dx.toFixed(1) + 'px');
+        circles[idx].style.setProperty('--hrd-dy', dy.toFixed(1) + 'px');
+        circles[idx].classList.add('animated');
+      });
+    }
+    
+    if (totalCircles >= 4) {
+      randomizeAnimatedCircles();
+      setInterval(() => {
+        cycleCount++;
+        if (cycleCount >= 3) {
+          cycleCount = 0;
+          randomizeAnimatedCircles();
+        }
+      }, 9000);
+    }
+  }
+
+  function renderBadges() {
+    const badgesEl = document.getElementById('hrdBadges');
+    if (!badgesEl) return;
+    
+    const diet = diets.find(d => d.id === currentDiet);
+    const products = diet.products.slice(0, 30);
+    
+    badgesEl.innerHTML = products.map((p, i) => {
+      const ndiClass = p.ndi >= 85 ? 'high' : p.ndi >= 70 ? 'medium' : 'low';
+      return `<div class="hrd-badge">
+        <span class="hrd-badge-color" style="background:${diet.color}"></span>
+        <span class="hrd-badge-name" data-idx="${i}">${p.name}</span>
+        <span class="hrd-badge-ndi ${ndiClass}">${p.ndi}</span>
+      </div>`;
+    }).join('');
+    
+    document.querySelectorAll('.hrd-badge-name[data-idx]').forEach(el => {
+      el.addEventListener('mouseenter', () => highlightCircle(parseInt(el.dataset.idx), true));
+      el.addEventListener('mouseleave', () => highlightCircle(parseInt(el.dataset.idx), false));
+    });
+  }
+  
+  function highlightCircle(idx, highlight) {
+    const circle = document.querySelector(`#hrdRadar circle[data-idx="${idx}"]`);
+    if (circle) {
+      circle.setAttribute('fill-opacity', highlight ? '0.5' : '0.1');
+      circle.setAttribute('stroke-width', highlight ? '2' : '0.7');
+    }
+  }
+
+  function renderStats() {
+    const diet = diets.find(d => d.id === currentDiet);
+    const products = diet.products;
+    
+    const avgP = products.reduce((s, p) => s + p.macros.p, 0) / products.length;
+    const avgF = products.reduce((s, p) => s + p.macros.f, 0) / products.length;
+    const avgC = products.reduce((s, p) => s + p.macros.c, 0) / products.length;
+    const avgNdi = Math.round(products.reduce((s, p) => s + p.ndi, 0) / products.length);
+    
+    const statsEl = document.getElementById('hrdStats');
+    const dietInfoEl = document.getElementById('hrdDietInfo');
+    
+    const fmt = v => v > 2 ? Math.round(v) : v.toFixed(1);
+    
+    if (statsEl) {
+      statsEl.innerHTML = `
+        <div class="hrd-stat-mini"><span style="color:#8B4513">Б: ${fmt(avgP)}г</span></div>
+        <div class="hrd-stat-mini"><span style="color:#a78bfa">Ж: ${fmt(avgF)}г</span></div>
+        <div class="hrd-stat-mini"><span style="color:#f97316">У: ${fmt(avgC)}г</span></div>
+        <div class="hrd-stat-mini"><span style="color:#06b6d4">NDI: ${avgNdi}</span></div>
+      `;
+    }
+    
+    if (dietInfoEl) {
+      const fullDesc = diet.desc || '';
+      const fullRec = diet.rec || '';
+      dietInfoEl.innerHTML = `
+        <div class="hrd-diet-desc" title="${fullDesc}">${fullDesc}</div>
+        <div class="hrd-diet-rec" title="${fullRec}">${fullRec}</div>
+      `;
+    }
+  }
+
+  const tooltip = document.getElementById('hrdTooltip');
+  
+  function showTooltip(e, idx) {
+    const diet = diets.find(d => d.id === currentDiet);
+    const p = diet.products[idx];
+    const ndiClass = p.ndi >= 85 ? 'high' : p.ndi >= 70 ? 'medium' : 'low';
+    
+    tooltip.innerHTML = `
+      <div class="hrd-tooltip-title">
+        ${p.name}
+        <span class="hrd-tooltip-ndi ${ndiClass}">NDI ${p.ndi}</span>
+      </div>
+      <div class="hrd-tooltip-desc">${p.desc}</div>
+      <div class="hrd-tooltip-fact">
+        <div class="hrd-tooltip-fact-label">Интересный факт</div>
+        ${p.fact}
+      </div>
+      <div class="hrd-tooltip-rec">
+        <div class="hrd-tooltip-rec-label">Рекомендация</div>
+        ${p.rec}
+      </div>
+    `;
+    
+    tooltip.style.left = (e.clientX + 15) + 'px';
+    tooltip.style.top = (e.clientY + 15) + 'px';
+    tooltip.classList.add('visible');
+  }
+  
+  function hideTooltip() {
+    tooltip.classList.remove('visible');
+  }
+
+  renderDiets();
+  renderRadar();
+  renderBadges();
+  renderStats();
+})();
+</script>

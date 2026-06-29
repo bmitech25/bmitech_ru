@@ -3,6 +3,12 @@
  * Основной файл приложения
  */
 
+import Chart from 'chart.js/auto';
+import { SankeyController, Flow } from 'chartjs-chart-sankey';
+import { TreemapController, TreemapElement } from 'chartjs-chart-treemap';
+
+Chart.register(SankeyController, Flow, TreemapController, TreemapElement);
+
 // SVG Icon Library with animations
 const SvgIcons = {
   code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-code">
@@ -247,6 +253,111 @@ const SvgIcons = {
     <animate attributeName="d" 
       values="M2 12h2l2-6 3 12 3-8 2 4h7;M2 12h2l2-6 3 12 3-8 2 4h7;M2 12h2l2-6 3 12 3-8 2 4h7" 
       dur="2s" repeatCount="indefinite"/>
+  </svg>`,
+
+  // Disease icons
+  obesity: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-icon svg-icon-obesity">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M12 12v6"/>
+    <ellipse cx="12" cy="19" rx="6" ry="3"/>
+    <circle cx="12" cy="19" r="6" stroke-dasharray="3 2">
+      <animate attributeName="r" values="6;6.5;6" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  diabetes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-diabetes">
+    <circle cx="12" cy="6" r="3"/>
+    <circle cx="12" cy="16" r="4"/>
+    <line x1="12" y1="9" x2="12" y2="12"/>
+    <circle cx="12" cy="16" r="2" fill="currentColor">
+      <animate attributeName="r" values="2;2.5;2" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-heart">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+    <path d="M12 5.67L12 5.67" stroke-linecap="round">
+      <animate attributeName="d" values="M12 5.67 L12 5.67;M10 5.67 L14 5.67;M12 5.67 L12 5.67" dur="0.8s" repeatCount="indefinite"/>
+    </path>
+  </svg>`,
+
+  blood_pressure: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-blood_pressure">
+    <rect x="6" y="4" width="12" height="16" rx="2"/>
+    <line x1="12" y1="8" x2="12" y2="12"/>
+    <polyline points="8 14 10 16 12 12 14 18 16 14"/>
+    <circle cx="12" cy="16" r="1" fill="currentColor">
+      <animate attributeName="cy" values="16;14;18;16" dur="1s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  cancer: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-cancer">
+    <circle cx="12" cy="12" r="5"/>
+    <circle cx="12" cy="12" r="2"/>
+    <line x1="12" y1="2" x2="12" y2="7"/>
+    <line x1="12" y1="17" x2="12" y2="22"/>
+    <line x1="2" y1="12" x2="7" y2="12"/>
+    <line x1="17" y1="12" x2="22" y2="12"/>
+    <circle cx="12" cy="12" r="5" stroke-dasharray="2 2">
+      <animateTransform attributeName="transform" type="rotate" values="0 12 12;360 12 12" dur="10s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  liver: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-icon svg-icon-liver">
+    <path d="M18 10c0-3-2-5-5-5s-5 2-5 5c0 4 2 8 5 9s5-5 5-9z"/>
+    <circle cx="11" cy="10" r="1" fill="currentColor">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="14" cy="11" r="1.2" fill="currentColor">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  gallbladder: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-gallbladder">
+    <ellipse cx="12" cy="14" rx="5" ry="7"/>
+    <line x1="12" y1="7" x2="12" y2="3"/>
+    <circle cx="12" cy="14" r="2" fill="currentColor">
+      <animate attributeName="r" values="2;2.5;2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  joint: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-joint">
+    <circle cx="9" cy="9" r="3"/>
+    <circle cx="15" cy="15" r="3"/>
+    <line x1="11" y1="11" x2="13" y2="13"/>
+    <path d="M9 12v3a3 3 0 0 0 3 3h0"/>
+    <circle cx="9" cy="9" r="1" fill="currentColor">
+      <animate attributeName="r" values="1;1.5;1" dur="1s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  lungs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-icon svg-icon-lungs">
+    <path d="M12 4v8"/>
+    <path d="M12 12c-3 0-5 2-5 5s2 4 5 4 5-1 5-4-2-5-5-5z"/>
+    <path d="M12 12c3 0 5 2 5 5s-2 4-5 4"/>
+    <ellipse cx="10" cy="15" rx="2" ry="3">
+      <animate attributeName="rx" values="2;2.5;2" dur="2s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="14" cy="15" rx="2" ry="3">
+      <animate attributeName="rx" values="2;2.5;2" dur="2s" repeatCount="indefinite"/>
+    </ellipse>
+  </svg>`,
+
+  reproductive: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="svg-icon svg-icon-reproductive">
+    <circle cx="12" cy="10" r="4"/>
+    <path d="M12 14v6"/>
+    <path d="M9 18h6"/>
+    <circle cx="12" cy="10" r="1.5" fill="currentColor">
+      <animate attributeName="r" values="1.5;2;1.5" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+  </svg>`,
+
+  dementia: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="svg-icon svg-icon-dementia">
+    <path d="M12 4c-4 0-7 3-7 7 0 3 2 5 4 6v2h6v-2c2-1 4-3 4-6 0-4-3-7-7-7z"/>
+    <path d="M9 10h6"/>
+    <path d="M9 13h6"/>
+    <circle cx="9" cy="16" r="0.5" fill="currentColor"/>
+    <circle cx="15" cy="16" r="0.5" fill="currentColor"/>
+    <path d="M10 7c0-1 1-2 2-2s2 1 2 2" stroke-dasharray="2 1"/>
   </svg>`
 };
 
@@ -413,38 +524,78 @@ class ContentRenderer {
       ctaSecondary.href = content.ctaSecondary.link;
     }
 
-    // Render promo banner
-    if (content.promoBanner) {
-      const heroContent = document.getElementById('heroContent');
-      if (heroContent) {
-        const existingBanner = heroContent.querySelector('.hero-promo-banner');
-        if (existingBanner) existingBanner.remove();
-        
+    // Render promo banners (supports both single promoBanner and array promoBanners)
+    const heroContent = document.getElementById('heroContent');
+    if (heroContent && (content.promoBanners || content.promoBanner)) {
+      // Remove existing banners container
+      heroContent.querySelectorAll('.hero-promo-banners').forEach(el => el.remove());
+      
+      // Get banners array (support both formats)
+      const banners = content.promoBanners || (content.promoBanner ? [content.promoBanner] : []);
+      
+      // Create container
+      const container = document.createElement('div');
+      container.className = 'hero-promo-banners';
+      
+      // Render each banner
+      banners.forEach((promo) => {
         const banner = document.createElement('div');
         banner.className = 'hero-promo-banner';
         banner.innerHTML = `
-          ${content.promoBanner.logo ? `<img src="${content.promoBanner.logo}" alt="NutriChat" class="hero-promo-logo">` : ''}
-          <div class="hero-promo-title">${content.promoBanner.title}</div>
-          <div class="hero-promo-subtitle">${content.promoBanner.subtitle}</div>
+          ${promo.logo ? `<img src="${promo.logo}" alt="${promo.title}" class="hero-promo-logo">` : ''}
+          <div class="hero-promo-title">${promo.title}</div>
+          <div class="hero-promo-subtitle">${promo.subtitle}</div>
+          ${promo.badges ? `
           <div class="hero-promo-badges chart-badges">
-            ${content.promoBanner.badges.map(badge => `
+            ${promo.badges.map(badge => `
               <span class="chart-badge badge-${badge.color}">
                 <span class="badge-label">${badge.label}</span>
                 <span class="badge-value">${badge.value}</span>
               </span>
             `).join('')}
           </div>
-          ${content.promoBanner.features ? `
+          ` : ''}
+          ${promo.features ? `
             <ul class="hero-promo-features">
-              ${content.promoBanner.features.map(f => `<li>${f}</li>`).join('')}
+              ${promo.features.map(f => `<li>${f}</li>`).join('')}
             </ul>
           ` : ''}
-          <a href="${content.promoBanner.url}" target="${content.promoBanner.target || '_blank'}" class="hero-promo-cta">
-            Попробовать NutriChat →
+          <a href="${promo.url}" target="${promo.target || '_blank'}" class="hero-promo-cta">
+            Подробнее →
           </a>
         `;
-        heroContent.appendChild(banner);
+        container.appendChild(banner);
+      });
+      
+      heroContent.appendChild(container);
+    }
+    
+    // Load diet-radar component
+    const dietRadarEl = document.querySelector('[data-component="diet-radar"]');
+    if (dietRadarEl) {
+      console.log('[DietRadar] Found element, loading...');
+      try {
+        const response = await fetch('/components/diet-radar.html');
+        console.log('[DietRadar] Fetch status:', response.status);
+        if (response.ok) {
+          const html = await response.text();
+          console.log('[DietRadar] HTML length:', html.length);
+          dietRadarEl.innerHTML = html;
+          
+          // Execute inline scripts
+          dietRadarEl.querySelectorAll('script').forEach(oldScript => {
+            const newScript = document.createElement('script');
+            newScript.textContent = oldScript.textContent;
+            newScript.type = oldScript.type;
+            oldScript.replaceWith(newScript);
+          });
+          console.log('[DietRadar] Scripts executed');
+        }
+      } catch (e) {
+        console.warn('Failed to load diet-radar component:', e);
       }
+    } else {
+      console.log('[DietRadar] Element not found');
     }
   }
 
@@ -681,6 +832,806 @@ class ContentRenderer {
           ${sub.badges ? `<div class="badges-bottom">${sub.badges.map(b => `<span class="badge badge-pill" title="${b.title}">${b.abbr}</span>`).join('')}</div>` : ''}
         </article>
       `).join('');
+    }
+  }
+
+  // Disease color map — shared across all charts and widgets
+  diseaseColors = {
+    diabetes:     { bg: 'rgba(88, 166, 255, 0.15)', border: '#58A6FF', text: '#58A6FF' },
+    cvd:          { bg: 'rgba(239, 68, 68, 0.15)',  border: '#EF4444', text: '#EF4444' },
+    hypertension: { bg: 'rgba(249, 115, 22, 0.15)', border: '#F97316', text: '#F97316' },
+    cancer:       { bg: 'rgba(236, 72, 153, 0.15)', border: '#EC4899', text: '#EC4899' },
+    nafld:        { bg: 'rgba(16, 185, 129, 0.15)', border: '#10B981', text: '#10B981' },
+    gallbladder:  { bg: 'rgba(139, 92, 246, 0.15)', border: '#8B5CF6', text: '#8B5CF6' },
+    gout:         { bg: 'rgba(245, 158, 11, 0.15)', border: '#F59E0B', text: '#F59E0B' },
+    apnea:        { bg: 'rgba(6, 182, 212, 0.15)',  border: '#06B6D4', text: '#06B6D4' },
+    depression:   { bg: 'rgba(168, 85, 247, 0.15)', border: '#A855F7', text: '#A855F7' },
+    arthritis:    { bg: 'rgba(34, 197, 94, 0.15)',  border: '#22C55E', text: '#22C55E' },
+    infertility:  { bg: 'rgba(244, 63, 94, 0.15)',  border: '#F43F5E', text: '#F43F5E' },
+    dementia:     { bg: 'rgba(99, 102, 241, 0.15)', border: '#6366F1', text: '#6366F1' },
+  };
+
+  // Render Diseases Visualization
+  async renderDiseases() {
+    const data = await this.loader.load('home/diseases.json');
+    if (!data) return;
+    if (!this.checkSectionStatus(data, 'diseases')) return;
+
+    const content = data.content;
+    
+    this.setText('[data-content="diseases-heading"]', content.heading);
+    this.setText('[data-content="diseases-subtitle"]', content.subtitle);
+
+    const items = content.items || [];
+    
+    this.renderDiseasesBubble(items);
+    this.renderDiseaseWidgets(items, 'bubbleWidgetsLeft', 'bubbleWidgetsRight');
+    this.renderDiseaseLegend(items);
+    this.setupDiseasesViewSwitcher(items);
+  }
+
+  renderDiseaseLegend(items) {
+    const el = document.getElementById('diseasesLegend');
+    if (!el) return;
+    el.innerHTML = items.map(item => {
+      const c = this.diseaseColors[item.id] || this.diseaseColors.diabetes;
+      return `<span class="legend-item" data-disease="${item.id}" style="--legend-color:${c.border}; --legend-bg:${c.bg};">
+        <span class="legend-dot" style="background:${c.border}; border-color:${c.border};"></span>
+        <span class="legend-name">${item.shortName}</span>
+        <span class="legend-icd">${item.icd}</span>
+      </span>`;
+    }).join('');
+
+    el.querySelectorAll('.legend-item').forEach(li => {
+      li.addEventListener('click', () => {
+        const item = items.find(i => i.id === li.dataset.disease);
+        if (item) this.openDiseaseModal(item);
+      });
+    });
+  }
+
+  renderDiseaseWidgets(items, leftId, rightId) {
+    const midPoint = Math.ceil(items.length / 2);
+    const leftItems = items.slice(0, midPoint);
+    const rightItems = items.slice(midPoint);
+
+    const widgetHTML = (item) => {
+      const c = this.diseaseColors[item.id] || this.diseaseColors.diabetes;
+      return `
+        <article class="disease-widget" data-disease="${item.id}" style="--widget-color:${c.border}; --widget-bg:${c.bg};">
+          <div class="disease-widget-header">
+            <span class="disease-widget-name" style="color:${c.text}">${item.shortName}</span>
+            <span class="disease-widget-risk">${item.riskMultiplier}</span>
+          </div>
+          <div class="disease-widget-badges">
+            <span class="widget-badge widget-badge-icd">МКБ: ${item.icd}</span>
+            <a href="${item.whoLink}" target="_blank" rel="noopener" class="widget-badge widget-badge-who" title="WHO">WHO ↗</a>
+          </div>
+          <div class="disease-widget-stats">
+            <span class="widget-stat" style="color:${c.text}">${item.percent}</span>
+            <span class="widget-stat-label">пациентов</span>
+          </div>
+        </article>
+      `;
+    };
+
+    const leftEl = document.getElementById(leftId);
+    const rightEl = document.getElementById(rightId);
+    if (leftEl) leftEl.innerHTML = leftItems.map(widgetHTML).join('');
+    if (rightEl) rightEl.innerHTML = rightItems.map(widgetHTML).join('');
+
+    const allWidgets = [...(leftEl?.querySelectorAll('.disease-widget') || []), ...(rightEl?.querySelectorAll('.disease-widget') || [])];
+    allWidgets.forEach(widget => {
+      widget.addEventListener('click', (e) => {
+        if (e.target.closest('.widget-badge-who')) return;
+        const item = items.find(i => i.id === widget.dataset.disease);
+        if (item) this.openDiseaseModal(item);
+      });
+    });
+  }
+
+  renderDiseasesBubble(items) {
+    const canvas = document.getElementById('diseasesBubbleChart');
+    if (!canvas) return;
+
+    if (this._bubbleChart) this._bubbleChart.destroy();
+
+    const parsePercent = (str) => {
+      const match = str.match(/(\d+)/);
+      return match ? parseInt(match[1]) : 0;
+    };
+
+    const parseRisk = (str) => {
+      const parts = str.match(/(\d+)/g);
+      if (!parts) return 0;
+      return parts.reduce((a, b) => a + parseInt(b), 0) / parts.length;
+    };
+
+    const parseAbsolute = (str) => {
+      const num = str.match(/[\d.]+/);
+      if (!num) return 0;
+      let val = parseFloat(num[0]);
+      if (str.includes('млрд')) val *= 1000;
+      return val;
+    };
+
+    const data = items.map(item => {
+      const c = this.diseaseColors[item.id] || this.diseaseColors.diabetes;
+      return {
+        x: parsePercent(item.percent),
+        y: parseRisk(item.riskMultiplier),
+        r: Math.max(10, Math.min(39, parseAbsolute(item.absolute) / 20 * 1.3)),
+        id: item.id,
+        name: item.shortName,
+        icd: item.icd,
+        absolute: item.absolute,
+        risk: item.riskMultiplier,
+        color: c.border
+      };
+    });
+
+    const bgColors = data.map(d => d.color + '99');
+    const borderColors = data.map(d => d.color);
+
+    this._bubbleChart = new Chart(canvas, {
+      type: 'bubble',
+      data: {
+        datasets: [{
+          label: 'Заболевания',
+          data: data,
+          backgroundColor: bgColors,
+          borderColor: 'transparent',
+          borderWidth: 0,
+          hoverRadius: 5,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 1.6,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: 'rgba(13, 17, 23, 0.95)',
+            titleColor: '#F0F6FC',
+            bodyColor: '#8B949E',
+            borderColor: '#30363D',
+            borderWidth: 1,
+            cornerRadius: 6,
+            padding: 12,
+            callbacks: {
+              title: (ctx) => {
+                const d = ctx[0].raw;
+                return d.name;
+              },
+              label: (ctx) => {
+                const d = ctx.raw;
+                return [
+                  `МКБ-10: ${d.icd}`,
+                  `Риск: ${d.risk}`,
+                  `Пациентов с ожирением: ${d.x}%`,
+                  `В мире: ${d.absolute}`
+                ];
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: {
+              display: true,
+              text: 'Пациентов с ожирением (%)',
+              color: '#6B7280',
+              font: { size: 11, weight: 500 }
+            },
+            min: 0,
+            max: 100,
+            grid: { color: 'rgba(48, 54, 61, 0.3)' },
+            ticks: { color: '#6B7280', font: { size: 10, family: "'IBM Plex Mono', monospace" } }
+          },
+          y: {
+            title: {
+              display: true,
+              text: 'Мультипликатор риска',
+              color: '#6B7280',
+              font: { size: 11, weight: 500 }
+            },
+            min: 0,
+            max: 8,
+            grid: { color: 'rgba(48, 54, 61, 0.3)' },
+            ticks: {
+              color: '#6B7280',
+              font: { size: 10, family: "'IBM Plex Mono', monospace" },
+              callback: (v) => v + '×'
+            }
+          }
+        },
+        onClick: (evt, elements) => {
+          if (elements.length > 0) {
+            const idx = elements[0].index;
+            const item = items.find(i => i.id === data[idx].id);
+            if (item) this.openDiseaseModal(item);
+          }
+        }
+      },
+      plugins: [{
+        id: 'bubbleLabels',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          chart.data.datasets[0].data.forEach((d, i) => {
+            const meta = chart.getDatasetMeta(0);
+            const el = meta.data[i];
+            if (!el) return;
+            ctx.save();
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim() || '#F0F6FC';
+            ctx.font = "600 9px 'IBM Plex Sans', sans-serif";
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(d.name, el.x, el.y - 6);
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim() || '#6B7280';
+            ctx.font = "7px 'IBM Plex Mono', monospace";
+            ctx.fillText('МКБ: ' + d.icd, el.x, el.y + 6);
+            ctx.restore();
+          });
+        }
+      }]
+    });
+  }
+
+  setupDiseasesInteractivity(items) {
+    const container = document.getElementById('diseasesNetwork');
+    const leftContainer = document.getElementById('diseasesWidgetsLeft');
+    const rightContainer = document.getElementById('diseasesWidgetsRight');
+    if (!container) return;
+
+    const allWidgets = [...(leftContainer?.querySelectorAll('.disease-widget') || []), ...(rightContainer?.querySelectorAll('.disease-widget') || [])];
+    const nodes = container.querySelectorAll('.disease-node');
+    const lines = container.querySelectorAll('.network-line');
+
+    const itemsMap = {};
+    items.forEach(item => { itemsMap[item.id] = item; });
+
+    nodes.forEach(node => {
+      const diseaseId = node.dataset.disease;
+      const item = itemsMap[diseaseId];
+      
+      const highlight = () => {
+        node.classList.add('active');
+        lines.forEach(line => {
+          if (line.dataset.disease === diseaseId) {
+            line.classList.add('active');
+          }
+        });
+        allWidgets.forEach(w => {
+          if (w.dataset.disease === diseaseId) {
+            w.classList.add('highlight');
+          }
+        });
+      };
+      
+      const unhighlight = () => {
+        node.classList.remove('active');
+        lines.forEach(line => line.classList.remove('active'));
+        allWidgets.forEach(w => w.classList.remove('highlight'));
+      };
+
+      const openModal = () => {
+        if (item) this.openDiseaseModal(item);
+      };
+
+      node.addEventListener('mouseenter', highlight);
+      node.addEventListener('mouseleave', unhighlight);
+      node.addEventListener('click', openModal);
+    });
+
+    allWidgets.forEach(widget => {
+      const diseaseId = widget.dataset.disease;
+      const item = itemsMap[diseaseId];
+      
+      const highlight = () => {
+        widget.classList.add('highlight');
+        const node = container.querySelector(`[data-disease="${diseaseId}"]`);
+        if (node) node.classList.add('active');
+        lines.forEach(line => {
+          if (line.dataset.disease === diseaseId) {
+            line.classList.add('active');
+          }
+        });
+      };
+      
+      const unhighlight = () => {
+        widget.classList.remove('highlight');
+        nodes.forEach(n => n.classList.remove('active'));
+        lines.forEach(line => line.classList.remove('active'));
+      };
+
+      widget.addEventListener('mouseenter', highlight);
+      widget.addEventListener('mouseleave', unhighlight);
+      widget.addEventListener('click', () => { if (item) this.openDiseaseModal(item); });
+    });
+  }
+
+  openDiseaseModal(item) {
+    const existing = document.querySelector('.disease-modal-overlay');
+    if (existing) existing.remove();
+
+    const formattedDetail = item.detail
+      ? item.detail.split('\n').map(line => {
+          if (line.startsWith('• ')) return `<li>${line.substring(2)}</li>`;
+          if (line.trim() === '') return '';
+          return `<p>${line}</p>`;
+        }).filter(l => l).join('')
+      : '';
+
+    const modal = document.createElement('div');
+    modal.className = 'disease-modal-overlay';
+    modal.innerHTML = `
+      <div class="disease-modal" role="dialog" aria-modal="true" aria-labelledby="modal-disease-title">
+        <button class="disease-modal-close" aria-label="Закрыть">&times;</button>
+        <div class="disease-modal-header">
+          <h3 class="disease-modal-title" id="modal-disease-title">${item.name}</h3>
+          <div class="disease-modal-badges">
+            <span class="modal-badge modal-badge-icd">МКБ-10: ${item.icd}</span>
+            <span class="modal-badge modal-badge-risk">Риск: ${item.riskMultiplier}</span>
+          </div>
+        </div>
+        <div class="disease-modal-stats">
+          <div class="modal-stat">
+            <span class="modal-stat-value">${item.percent}</span>
+            <span class="modal-stat-label">пациентов с ожирением</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value">${item.absolute}</span>
+            <span class="modal-stat-label">в мире</span>
+          </div>
+          <div class="modal-stat">
+            <span class="modal-stat-value">${item.riskMultiplier}</span>
+            <span class="modal-stat-label">мультипликатор риска</span>
+          </div>
+        </div>
+        <div class="disease-modal-body">
+          <div class="modal-section">
+            <h4>Описание</h4>
+            <p>${item.description}</p>
+          </div>
+          <div class="modal-section">
+            <h4>Механизм связи с ожирением</h4>
+            <p class="modal-mechanism">${item.mechanism}</p>
+          </div>
+          ${formattedDetail ? `
+          <div class="modal-section">
+            <h4>Связь с питанием</h4>
+            <div class="modal-detail">${formattedDetail}</div>
+          </div>` : ''}
+          <div class="modal-section">
+            <h4>Источник</h4>
+            <p class="modal-source">${item.source}</p>
+          </div>
+        </div>
+        <div class="disease-modal-footer">
+          <a href="${item.whoLink}" target="_blank" rel="noopener" class="modal-who-link">
+            Подробнее на WHO.org ↗
+          </a>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(modal);
+    document.body.style.overflow = 'hidden';
+
+    modal.querySelector('.disease-modal-close').addEventListener('click', () => this.closeDiseaseModal());
+    modal.addEventListener('click', (e) => { if (e.target === modal) this.closeDiseaseModal(); });
+    document.addEventListener('keydown', (handler) => {
+      if (handler.key === 'Escape') this.closeDiseaseModal();
+    }, { once: true });
+  }
+
+  closeDiseaseModal() {
+    const modal = document.querySelector('.disease-modal-overlay');
+    if (modal) modal.remove();
+    document.body.style.overflow = '';
+  }
+
+  renderDiseasesSankey(items) {
+    const canvas = document.getElementById('diseasesSankeyChart');
+    if (!canvas) return;
+
+    if (this._sankeyChart) this._sankeyChart.destroy();
+
+    const dc = (id) => (this.diseaseColors[id] || this.diseaseColors.diabetes).border;
+
+    const groupColors = {
+      'Генетика': '#8B5CF6',
+      'Нарушения питания': '#F59E0B',
+      'Жиры и мясо': '#EC4899',
+      'Вредные привычки': '#6B7280',
+      'Малоподвижность': '#10B981',
+      'Стресс и воспаление': '#06B6D4',
+      'Механические факторы': '#A855F7',
+      'Дефициты': '#14B8A6',
+    };
+
+    const causeGroups = {
+      'Генетика': ['Генетика'],
+      'Нарушения питания': ['Низкокалорийные диеты', 'Быстрое похудение', 'Западный тип питания', 'Неправильное питание', 'Избыток сахара', 'Фруктоза'],
+      'Жиры и мясо': ['Трансжиры', 'Насыщенные жиры', 'Красное мясо', 'Пурины'],
+      'Вредные привычки': ['Курение', 'Алкоголь'],
+      'Малоподвижность': ['Малоподвижность'],
+      'Стресс и воспаление': ['Стресс', 'Воспаление', 'Дисбиоз'],
+      'Механические факторы': ['Механическая нагрузка', 'Избыток натрия', 'Поздний приём пищи', 'Позднее обращение'],
+      'Дефициты': ['Дефицит микроэлементов'],
+    };
+
+    const reverseMap = {};
+    Object.entries(causeGroups).forEach(([group, causes]) => {
+      causes.forEach(c => { reverseMap[c] = group; });
+    });
+
+    const nonDependable = ['Генетика'];
+
+    const nodeColorMap = {};
+    nodeColorMap['Не зависимые'] = '#6B7280';
+    nodeColorMap['Зависимые'] = '#58A6FF';
+    nodeColorMap['Ожирение'] = '#EF4444';
+    Object.entries(groupColors).forEach(([group, color]) => {
+      nodeColorMap[group] = color;
+    });
+    items.forEach(item => {
+      nodeColorMap[item.shortName] = dc(item.id);
+    });
+
+    const flows = [];
+
+    /* Layer 2→3: groups → Ожирение */
+    const groupFlows = {};
+    Object.keys(causeGroups).forEach(group => {
+      const count = causeGroups[group].reduce((sum, origCause) => {
+        return sum + items.filter(item => (item.sankeyCauses || []).includes(origCause)).length;
+      }, 0);
+      if (count > 0) {
+        groupFlows[group] = count;
+        flows.push({ from: group, to: 'Ожирение', flow: count });
+      }
+    });
+
+    /* Layer 1→2: categories → groups */
+    Object.keys(causeGroups).forEach(group => {
+      const isNonDep = nonDependable.includes(group);
+      const cat = isNonDep ? 'Не зависимые' : 'Зависимые';
+      const count = groupFlows[group] || 0;
+      if (count > 0) {
+        flows.push({ from: cat, to: group, flow: count });
+      }
+    });
+
+    /* Layer 3→4: Ожирение → diseases (normalized to match total inflow to Ожирение) */
+    const parsePercent = (str) => {
+      const match = str.match(/(\d+)/);
+      return match ? parseInt(match[1]) : 10;
+    };
+    const totalInflow = Object.values(groupFlows).reduce((a, b) => a + b, 0);
+    const totalPercent = items.reduce((sum, item) => sum + parsePercent(item.percent), 0);
+    const scaleFactor = totalInflow / totalPercent;
+
+    items.forEach(item => {
+      flows.push({ from: 'Ожирение', to: item.shortName, flow: Math.round(parsePercent(item.percent) * scaleFactor) });
+    });
+
+    /* Build column assignments: col 0 = categories, col 1 = groups, col 2 = Ожирение, col 3 = diseases */
+    const columnAssignments = {
+      'Не зависимые': 0,
+      'Зависимые': 0,
+      'Ожирение': 2,
+    };
+    Object.keys(causeGroups).forEach(group => {
+      columnAssignments[group] = 1;
+    });
+    items.forEach(item => {
+      columnAssignments[item.shortName] = 3;
+    });
+
+    this._sankeyChart = new Chart(canvas, {
+      type: 'sankey',
+      data: {
+        datasets: [{
+          data: flows,
+          colorMode: 'gradient',
+          size: 'max',
+          column: columnAssignments,
+          colorFrom: (c) => {
+            if (!c?.dataset?.data?.[c.dataIndex]) return '#58A6FF';
+            const from = c.dataset.data[c.dataIndex].from;
+            return nodeColorMap[from] || '#58A6FF';
+          },
+          colorTo: (c) => {
+            if (!c?.dataset?.data?.[c.dataIndex]) return '#58A6FF';
+            const to = c.dataset.data[c.dataIndex].to;
+            return nodeColorMap[to] || '#58A6FF';
+          },
+          labels: {
+            display: true,
+            color: '#8B949E',
+            font: { size: 10, weight: '500', family: "'IBM Plex Sans', sans-serif" },
+            padding: 4
+          }
+        }]
+      },
+      options: {
+        responsive: false,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: 'rgba(13, 17, 23, 0.95)',
+            titleColor: '#F0F6FC',
+            bodyColor: '#8B949E',
+            borderColor: '#30363D',
+            borderWidth: 1,
+            cornerRadius: 6,
+            callbacks: {
+              title: (ctx) => {
+                const d = ctx[0].dataset.data[ctx[0].dataIndex];
+                return `${d.from} → ${d.to}`;
+              },
+              label: () => 'Фактор риска'
+            }
+          }
+        },
+        onClick: (evt, elements) => {
+          if (elements.length > 0) {
+            const idx = elements[0].index;
+            const d = elements[0].element.$context?.dataset?.data?.[idx];
+            if (d) {
+              const item = items.find(i => i.shortName === d.to);
+              if (item) this.openDiseaseModal(item);
+            }
+          }
+        }
+      }
+    });
+  }
+
+  renderDiseasesTile() {
+    const canvas = document.getElementById('diseasesForecastChart');
+    if (!canvas) return;
+
+    if (this._forecastChart) this._forecastChart.destroy();
+
+    const years = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029, 2030];
+    const forecastStart = 2026;
+
+    const obesityPrevalence = [10.8, 11.2, 11.7, 12.2, 12.8, 13.2, 13.5, 13.9, 14.2, 14.6, 15.1, 15.7, 16.3, 17.0, 17.7, 18.5];
+    const healthTechMarket = [340, 385, 435, 492, 557, 630, 712, 806, 909, 1028, 1162, 1314, 1486, 1681, 1901, 2150];
+    const wellnessTechMarket = [16, 18, 20, 23, 26, 30, 34, 39, 44, 50, 57, 65, 74, 84, 96, 109];
+    const digitalHealthMarket = [84, 102, 124, 151, 185, 225, 274, 334, 408, 499, 607, 740, 902, 1100, 1341, 1635];
+
+    const isForecast = years.map(y => y >= forecastStart);
+
+    const makeSegments = (data) => {
+      const segments = [];
+      for (let i = 0; i < data.length - 1; i++) {
+        segments.push({
+          start: data[i],
+          end: data[i + 1],
+          isForecast: isForecast[i] || isForecast[i + 1]
+        });
+      }
+      return segments;
+    };
+
+    this._forecastChart = new Chart(canvas, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'HealthTech ($ млрд)',
+            data: healthTechMarket,
+            borderColor: 'rgba(88, 166, 255, 0.5)',
+            backgroundColor: 'rgba(88, 166, 255, 0.06)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointBackgroundColor: '#58A6FF',
+            borderWidth: 4,
+            yAxisID: 'y',
+            segment: {
+              borderDash: ctx => isForecast[ctx.p0DataIndex] || isForecast[ctx.p1DataIndex] ? [6, 4] : undefined,
+            }
+          },
+          {
+            label: 'Wellness Tech ($ млрд)',
+            data: wellnessTechMarket,
+            borderColor: 'rgba(16, 185, 129, 0.5)',
+            backgroundColor: 'rgba(16, 185, 129, 0.06)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointBackgroundColor: '#10B981',
+            borderWidth: 4,
+            yAxisID: 'y',
+            segment: {
+              borderDash: ctx => isForecast[ctx.p0DataIndex] || isForecast[ctx.p1DataIndex] ? [6, 4] : undefined,
+            }
+          },
+          {
+            label: 'Digital Health & Wellness ($ млрд)',
+            data: digitalHealthMarket,
+            borderColor: 'rgba(245, 158, 11, 0.5)',
+            backgroundColor: 'rgba(245, 158, 11, 0.06)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointBackgroundColor: '#F59E0B',
+            borderWidth: 4,
+            yAxisID: 'y',
+            segment: {
+              borderDash: ctx => isForecast[ctx.p0DataIndex] || isForecast[ctx.p1DataIndex] ? [6, 4] : undefined,
+            }
+          },
+          {
+            label: 'Диагностированное ожирение (%)',
+            data: obesityPrevalence,
+            borderColor: 'rgba(239, 68, 68, 0.5)',
+            backgroundColor: 'rgba(239, 68, 68, 0.06)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            pointBackgroundColor: '#EF4444',
+            borderWidth: 4,
+            yAxisID: 'y1',
+            segment: {
+              borderDash: ctx => isForecast[ctx.p0DataIndex] || isForecast[ctx.p1DataIndex] ? [6, 4] : undefined,
+            }
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        aspectRatio: 1.72,
+        interaction: {
+          mode: 'index',
+          intersect: false,
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: '#8B949E',
+              font: { size: 10, family: "'IBM Plex Sans', sans-serif" },
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 16,
+            }
+          },
+          tooltip: {
+            backgroundColor: 'rgba(13, 17, 23, 0.95)',
+            titleColor: '#F0F6FC',
+            bodyColor: '#8B949E',
+            borderColor: '#30363D',
+            borderWidth: 1,
+            cornerRadius: 6,
+            padding: 12,
+            callbacks: {
+              title: (ctx) => {
+                const year = ctx[0].label;
+                return year >= forecastStart ? `${year} (прогноз)` : year;
+              },
+              label: (ctx) => {
+                const val = ctx.parsed.y;
+                const label = ctx.dataset.label;
+                if (label.includes('%')) return `${label}: ${val}%`;
+                return `${label}: $${val} млрд`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { color: 'rgba(48, 54, 61, 0.2)' },
+            ticks: {
+              color: '#6B7280',
+              font: { size: 9, family: "'IBM Plex Mono', monospace" },
+              maxRotation: 0,
+              callback: (v, i) => years[i],
+            }
+          },
+          y: {
+            type: 'linear',
+            position: 'left',
+            title: {
+              display: true,
+              text: 'Рынок ($ млрд)',
+              color: '#8B949E',
+              font: { size: 10 }
+            },
+            grid: { color: 'rgba(48, 54, 61, 0.2)' },
+            ticks: { color: '#8B949E', font: { size: 9, family: "'IBM Plex Mono', monospace" } },
+            min: 0,
+          },
+          y1: {
+            type: 'linear',
+            position: 'right',
+            title: {
+              display: true,
+              text: 'Ожирение (%)',
+              color: '#EF4444',
+              font: { size: 10 }
+            },
+            grid: { drawOnChartArea: false },
+            ticks: { color: '#EF4444', font: { size: 9, family: "'IBM Plex Mono', monospace" } },
+            min: 0,
+          }
+        }
+      },
+      plugins: [{
+        id: 'forecastDivider',
+        afterDraw(chart) {
+          const xScale = chart.scales.x;
+          const idx = years.indexOf(forecastStart);
+          if (idx < 0) return;
+          const x = xScale.getPixelForValue(idx - 0.5);
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(139, 92, 246, 0.4)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x, chart.chartArea.top);
+          ctx.lineTo(x, chart.chartArea.bottom);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(139, 92, 246, 0.7)';
+          ctx.font = "600 10px 'IBM Plex Sans', sans-serif";
+          ctx.textAlign = 'center';
+          ctx.fillText('← Факт | Прогноз →', x, chart.chartArea.top - 8);
+          ctx.restore();
+        }
+      }]
+    });
+  }
+
+  setupDiseasesViewSwitcher(items) {
+    const switcher = document.querySelector('.diseases-view-switcher');
+    if (!switcher) return;
+
+    switcher.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switcher.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const view = btn.dataset.view;
+        document.getElementById('layoutBubble').style.display = view === 'bubble' ? '' : 'none';
+        document.getElementById('layoutSankey').style.display = view === 'sankey' ? '' : 'none';
+        document.getElementById('layoutTile').style.display = view === 'tile' ? '' : 'none';
+
+        if (view === 'bubble') {
+          this.renderDiseasesBubble(items);
+          this.renderDiseaseWidgets(items, 'bubbleWidgetsLeft', 'bubbleWidgetsRight');
+        }
+        if (view === 'sankey') {
+          this.renderDiseasesSankey(items);
+          this.renderDiseaseWidgets(items, 'sankeyWidgetsLeft', 'sankeyWidgetsRight');
+        }
+        if (view === 'tile') {
+          this.renderDiseasesTile();
+          this.renderDiseaseWidgets(items, 'tileWidgetsLeft', 'tileWidgetsRight');
+        }
+      });
+    });
+
+    const slider = document.getElementById('tileSlider');
+    if (slider) {
+      slider.addEventListener('input', () => {
+        this.renderDiseasesTile(items, slider.value === '1' ? 'economic' : 'diseases');
+      });
     }
   }
 
@@ -977,9 +1928,41 @@ class ContentRenderer {
         </div>
       `;
     }
-  }
 
-  // Render Advantages
+    // Render promo banners
+    const promoContainer = document.getElementById('productPromoBanners');
+    if (promoContainer && content.promoBanners) {
+      promoContainer.innerHTML = `
+        <div class="hero-promo-banners">
+          ${content.promoBanners.map(promo => `
+            <div class="hero-promo-banner">
+              ${promo.logo ? `<img src="${promo.logo}" alt="${promo.title}" class="hero-promo-logo">` : ''}
+              <div class="hero-promo-title">${promo.title}</div>
+              <div class="hero-promo-subtitle">${promo.subtitle}</div>
+              ${promo.badges ? `
+              <div class="hero-promo-badges chart-badges">
+                ${promo.badges.map(badge => `
+                  <span class="chart-badge badge-${badge.color}">
+                    <span class="badge-label">${badge.label}</span>
+                    <span class="badge-value">${badge.value}</span>
+                  </span>
+                `).join('')}
+              </div>
+              ` : ''}
+              ${promo.features ? `
+                <ul class="hero-promo-features">
+                  ${promo.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+              ` : ''}
+              <a href="${promo.url}" target="${promo.target || '_blank'}" class="hero-promo-cta">
+                Подробнее →
+              </a>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+  }
   async renderAdvantages() {
     const data = await this.loader.load('home/advantages.json');
     if (!data) return;
@@ -1206,17 +2189,151 @@ class ContentRenderer {
       this.renderNavigation(),
       this.renderHero(),
       this.renderBanners(),
+      this.renderProduct(),
       this.renderAbout(),
       this.renderResearch(),
+      this.renderDiseases(),
+      this.renderMarketSankey(),
       this.renderCharts(),
       this.renderServices(),
-      this.renderProduct(),
       this.renderAdvantages(),
       this.renderPartners(),
       this.renderTariffs(),
       this.renderContact(),
       this.renderFooter()
     ]);
+  }
+
+  // ============================================
+  // MARKET SANKEY
+  // ============================================
+  async renderMarketSankey() {
+    const canvas = document.getElementById('marketSankeyChart');
+    if (!canvas) return;
+
+    const { SankeyController, Flow } = await import('chartjs-chart-sankey');
+    if (!SankeyController) return;
+
+    // Market data: Science → BigTech → SME → Target Markets
+    const scienceItems = [
+      { name: 'Academic Research', value: 2 },
+      { name: 'PubMed/Clinical', value: 0.5 },
+      { name: 'Biobanks', value: 1 },
+      { name: 'Gov Grants', value: 5 },
+      { name: 'Pharma R&D', value: 10 }
+    ];
+    const bigtechItems = [
+      { name: 'Google/Calico', value: 1 },
+      { name: 'Microsoft', value: 0.5 },
+      { name: 'Amazon', value: 0.3 },
+      { name: 'Apple', value: 0.2 },
+      { name: 'NVIDIA', value: 0.5 }
+    ];
+    const smeItems = [
+      { name: 'Human Longevity', value: 0.05 },
+      { name: 'InsideTracker', value: 0.02 },
+      { name: 'GliaTwin AI ⭐', value: 0.01, highlight: true },
+      { name: 'TruDiagnostic', value: 0.01 },
+      { name: 'BioAge Labs', value: 0.03 }
+    ];
+    const targetItems = [
+      { name: 'Pharma R&D', value: 2 },
+      { name: 'Longevity Clinics', value: 1 },
+      { name: 'D2C Premium', value: 0.5 }
+    ];
+
+    // Build flows
+    const flows = [];
+    const nodeColors = {};
+
+    // Science → BigTech flows
+    scienceItems.forEach(s => {
+      bigtechItems.forEach(b => {
+        const flow = Math.min(s.value * 0.15, b.value);
+        flows.push({ from: s.name, to: b.name, flow: flow * 10 });
+      });
+    });
+
+    // BigTech → SME flows
+    bigtechItems.forEach(b => {
+      smeItems.forEach(s => {
+        const flow = b.value * 0.1;
+        flows.push({ from: b.name, to: s.name, flow: flow * 10 });
+      });
+    });
+
+    // SME → Target Markets flows
+    smeItems.forEach(s => {
+      targetItems.forEach(t => {
+        const flow = s.value * 0.3;
+        flows.push({ from: s.name, to: t.name, flow: flow * 10 });
+      });
+    });
+
+    // Node colors
+    scienceItems.forEach(s => nodeColors[s.name] = '#3b82f6');
+    bigtechItems.forEach(b => nodeColors[b.name] = '#8b5cf6');
+    smeItems.forEach(s => nodeColors[s.name] = s.highlight ? '#22c55e' : '#10b981');
+    targetItems.forEach(t => nodeColors[t.name] = '#f59e0b');
+
+    // Column assignments
+    const columnAssignments = {};
+    scienceItems.forEach(s => columnAssignments[s.name] = 0);
+    bigtechItems.forEach(b => columnAssignments[b.name] = 1);
+    smeItems.forEach(s => columnAssignments[s.name] = 2);
+    targetItems.forEach(t => columnAssignments[t.name] = 3);
+
+    new Chart(canvas, {
+      type: 'sankey',
+      data: {
+        datasets: [{
+          data: flows,
+          colorMode: 'gradient',
+          size: 'max',
+          column: columnAssignments,
+          colorFrom: (c) => {
+            if (!c?.dataset?.data?.[c.dataIndex]) return '#58A6FF';
+            const from = c.dataset.data[c.dataIndex].from;
+            return nodeColors[from] || '#58A6FF';
+          },
+          colorTo: (c) => {
+            if (!c?.dataset?.data?.[c.dataIndex]) return '#58A6FF';
+            const to = c.dataset.data[c.dataIndex].to;
+            return nodeColors[to] || '#58A6FF';
+          },
+          labels: {
+            display: true,
+            color: '#8B949E',
+            font: { size: 9, weight: '500', family: "'IBM Plex Sans', sans-serif" },
+            padding: 4
+          }
+        }]
+      },
+      options: {
+        responsive: false,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            enabled: true,
+            backgroundColor: 'rgba(13, 17, 23, 0.95)',
+            titleColor: '#F0F6FC',
+            bodyColor: '#8B949E',
+            borderColor: '#30363D',
+            borderWidth: 1,
+            cornerRadius: 6,
+            callbacks: {
+              title: (ctx) => {
+                const d = ctx[0].dataset.data[ctx[0].dataIndex];
+                return `${d.from} → ${d.to}`;
+              },
+              label: () => '$M инвестиций'
+            }
+          }
+        }
+      }
+    });
   }
 }
 
@@ -1300,10 +2417,136 @@ class SmoothScroll {
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
+          
+          // Notify UrlHashOnScroll that user is scrolling manually
+          if (window.urlHashOnScroll) {
+            window.urlHashOnScroll.onManualScrollStart();
+          }
+          
           target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          
+          // Update URL immediately on click
+          history.pushState(null, '', href);
+          
+          // Re-enable hash tracking after scroll completes
+          if (window.urlHashOnScroll) {
+            setTimeout(() => {
+              window.urlHashOnScroll.onManualScrollEnd();
+              window.urlHashOnScroll.currentHash = href.slice(1);
+              window.urlHashOnScroll.updateActiveNav();
+            }, 800);
+          }
         }
       });
     });
+  }
+}
+
+// ============================================
+// URL HASH ON SCROLL
+// ============================================
+class UrlHashOnScroll {
+  constructor() {
+    this.sections = [];
+    this.currentHash = '';
+    this.isScrolling = false;
+    this.init();
+  }
+
+  init() {
+    // Find all sections with IDs
+    this.sections = Array.from(document.querySelectorAll('section[id], div[id]')).filter(el => {
+      return !el.closest('.header') && !el.closest('.footer') && !el.closest('.modal');
+    });
+
+    if (this.sections.length === 0) return;
+
+    // Set initial hash from URL if exists
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      this.currentHash = hash;
+    }
+
+    // Track scroll position
+    this.handleScroll = this.throttle(this.updateHash.bind(this), 100);
+    window.addEventListener('scroll', this.handleScroll, { passive: true });
+
+    // Handle browser back/forward
+    window.addEventListener('popstate', () => {
+      this.currentHash = window.location.hash.slice(1);
+      this.updateActiveNav();
+    });
+  }
+
+  updateHash() {
+    // Skip if user is interacting with page manually
+    if (this.isScrolling) return;
+
+    const scrollPos = window.scrollY + window.innerHeight / 3;
+    let foundSection = '';
+
+    for (const section of this.sections) {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      
+      if (scrollPos >= top && scrollPos < bottom) {
+        foundSection = section.id;
+        break;
+      }
+    }
+
+    // Default to first section if at top of page
+    if (window.scrollY < 100 && this.sections.length > 0) {
+      foundSection = this.sections[0].id;
+    }
+
+    if (foundSection && foundSection !== this.currentHash) {
+      this.currentHash = foundSection;
+      
+      // Update URL without page reload
+      const newUrl = `#${foundSection}`;
+      history.replaceState(null, '', newUrl);
+      
+      // Update navigation
+      this.updateActiveNav();
+    }
+  }
+
+  updateActiveNav() {
+    // Update nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href && href === `#${this.currentHash}`) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  throttle(func, limit) {
+    let lastCall = 0;
+    return function(...args) {
+      const now = Date.now();
+      if (now - lastCall >= limit) {
+        lastCall = now;
+        return func.apply(this, args);
+      }
+    };
+  }
+
+  // Called when user manually clicks a nav link
+  onManualScrollStart() {
+    this.isScrolling = true;
+    clearTimeout(this.scrollTimeout);
+  }
+
+  onManualScrollEnd() {
+    clearTimeout(this.scrollTimeout);
+    this.scrollTimeout = setTimeout(() => {
+      this.isScrolling = false;
+      this.updateHash();
+    }, 300);
   }
 }
 
@@ -1406,5 +2649,6 @@ document.addEventListener('DOMContentLoaded', () => {
   new MobileMenu();
   new ScrollAnimations();
   new SmoothScroll();
+  window.urlHashOnScroll = new UrlHashOnScroll();
   new FormHandler();
 });

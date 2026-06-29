@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="none">
+  <style>
+    .chart-bg { fill: var(--bg-primary, #ffffff); }
+    .chart-text { fill: var(--text-primary, #2056bC); }
+    .chart-text-muted { fill: var(--text-muted, #133151); font-size:15}
+    .chart-grid { stroke: var(--border, #10161D); }
+    .chart-accent { fill: var(--accent, #58A6FF); }
+    .chart-accent-text { fill: var(--accent, #1876dF); font-weight:600 }
+    .chart-success { fill: var(--success, #10B981); }
+    .chart-box { fill: var(--bg-secondary, #c61B22dd); stroke: var(--border, #30363D33); }
+    .chart-box-text {  fill: var(--text-muted, #fBf4fE); }
+  </style>
+  
+  <!-- Background -->
+  <rect class="chart-bg" width="800" height="400"/>
+  
+  <!-- Title -->
+  <text x="350" y="40" text-anchor="middle" class="chart-text" font-family="IBM Plex Sans, sans-serif" font-size="20" font-weight="600">Глобальный рынок приложений для похудения</text>
+  
+  <!-- Grid lines -->
+  <line x1="100" y1="60" x2="100" y2="350" class="chart-grid" stroke-width="1"/>
+  <line x1="100" y1="350" x2="750" y2="350" class="chart-grid" stroke-width="1"/>
+  
+  <!-- Y-axis labels -->
+  
+  <text x="240" y="70" text-anchor="end" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >Market, USD bn</text>
+  <text x="90" y="90" text-anchor="end" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >3</text>
+  <text x="90" y="170" text-anchor="end" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >2</text>
+  <text x="90" y="255" text-anchor="end" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >1</text>
+  <text x="90" y="355" text-anchor="end" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >0</text>
+  
+  <!-- X-axis labels -->
+  <text x="120" y="375" text-anchor="middle" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >2020</text>
+  <text x="285" y="375" text-anchor="middle" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >2023</text>
+  <text x="395" y="375" text-anchor="middle" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >2025</text>
+  <text x="560" y="375" text-anchor="middle" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >2028</text>
+  <text x="670" y="375" text-anchor="middle" class="chart-text-muted" font-family="IBM Plex Mono, monospace" >2030</text>
+  
+  <!-- Data bars -->
+  <rect x="100" y="322" width="40" height="28" class="chart-accent" rx="2"/>
+  <text x="120" y="305" text-anchor="middle"  class="chart-accent-text" font-family="IBM Plex Mono, monospace" font-size="20" >0.4</text>
+  
+  <rect x="155" y="310" width="40" height="40" class="chart-accent" rx="2"/>
+  <rect x="210" y="288" width="40" height="62" class="chart-accent" rx="2"/>
+  <rect x="265" y="270" width="40" height="80" class="chart-accent" rx="2"/>
+  <text x="285" y="235" text-anchor="middle" class="chart-accent-text" font-family="IBM Plex Mono, monospace" font-size="20">0.86</text>
+  
+  <rect x="320" y="240" width="40" height="110" class="chart-accent" rx="2"/>
+  <rect x="375" y="222" width="40" height="128" class="chart-success"  rx="2"/>
+  <text x="393" y="185" text-anchor="middle" class="chart-accent-text" font-family="IBM Plex Mono, monospace" font-size="20">1.15</text>
+  
+  <rect x="430" y="186" width="40" height="164" class="chart-accent" rx="2"/>
+  <rect x="485" y="160" width="40" height="190" class="chart-accent" rx="2"/>
+  <rect x="540" y="126" width="40" height="224" class="chart-accent" rx="2"/>
+  <rect x="595" y="92" width="40" height="258" class="chart-accent" rx="2"/>
+  <rect x="650" y="50" width="40" height="300" class="chart-accent" rx="2"/>
+  <text x="670" y="32" text-anchor="middle" class="chart-accent-text" font-family="IBM Plex Mono, monospace" font-size="20">2.6-3.4</text>
+  
+  
+  <!-- Trend line -->
+<path 
+  d="M120 322 Q185 308 240 285 T385 220"
+  fill="none"
+  stroke="#15dae0"
+  stroke-width="7"
+  stroke-dasharray="21,0"
+  stroke-linecap="butt"
+/>
+ 
+<path 
+  d="M390 215  T425 195 T490 160 T560 120 T670 60 T745 15"
+  fill="none"
+  stroke="#ff7a5a"
+  stroke-width="7"
+  stroke-dasharray="21,14"
+  stroke-linecap="butt"
+/>
+
+ 
+
+  <!-- CAGR annotation -->
+  <rect x="128" y="100" width="180" height="60" class="chart-box" rx="10"/>
+  <text x="220" y="125" text-anchor="middle" class="chart-box-text" font-family="IBM Plex Sans, sans-serif" font-size="20">CAGR: 17.9%</text>
+  <text x="220" y="150" text-anchor="middle" class="chart-box-text" font-family="IBM Plex Mono, monospace" font-size="17">2025 → 2032</text>
+  
+  <!-- Source -->
+  <text x="750" y="390" text-anchor="end" fill="var(--text-muted, #6E7681)" font-family="IBM Plex Sans, sans-serif" font-size="10">Источник: Market Research, Coherent Market Insights</text>
+</svg>

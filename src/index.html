@@ -106,6 +106,7 @@
     <section class="hero" id="hero" data-el-id="section-hero">
       <div class="container" data-el-id="hero-container">
         <div class="hero-content" id="heroContent" data-el-id="hero-content">
+          <div data-component="diet-radar"></div>
           <h1 data-content="hero-title" data-el-id="hero-title">Загрузка...</h1>
           <p class="subtitle" data-content="hero-subtitle" data-el-id="hero-subtitle"></p>
           <div class="hero-badges" id="heroBadges" data-el-id="hero-badges">
@@ -139,6 +140,145 @@
       </div>
     </section>
 
+    <!-- Market Sankey Section -->
+    <section class="diseases-section" id="markets" data-el-id="section-markets">
+      <div class="diseases-container" data-el-id="markets-container">
+        <div class="diseases-header" data-el-id="markets-header">
+          <h2 data-content="markets-heading">Рынок longevity в потоке</h2>
+          <p data-content="markets-subtitle">От науки к рынку: где GliaTwin AI получает деньги</p>
+        </div>
+        
+        <div class="diseases-layout" id="layoutMarket" style="display:flex;">
+          <div class="diseases-widgets diseases-widgets-left" id="marketWidgetsLeft"></div>
+          <div class="sankey-center">
+            <div class="sankey-chart-wrapper">
+              <canvas id="marketSankeyChart" width="900" height="450" style="max-height:450px;"></canvas>
+            </div>
+          </div>
+          <div class="diseases-widgets diseases-widgets-right" id="marketWidgetsRight"></div>
+        </div>
+        
+        <div class="diseases-legend" id="marketLegend">
+          <span class="legend-item" style="--color:#3b82f6;">🔬 Наука</span>
+          <span class="legend-item" style="--color:#8b5cf6;">🏢 BigTech</span>
+          <span class="legend-item" style="--color:#10b981;">⭐ SME (GliaTwin)</span>
+          <span class="legend-item" style="--color:#f59e0b;">🎯 Рынки</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diseases Section -->
+    <section class="diseases-section" id="diseases" data-el-id="section-diseases">
+      <div class="diseases-container" data-el-id="diseases-container">
+        <div class="diseases-header" data-el-id="diseases-header">
+          <h2 data-content="diseases-heading" data-el-id="diseases-heading">Заболевания, связанные с питанием</h2>
+          <p data-content="diseases-subtitle" data-el-id="diseases-subtitle">Ожирение и неправильное питание увеличивают риск развития более 200 хронических заболеваний</p>
+        </div>
+        
+        <div class="diseases-view-switcher" data-el-id="diseases-view-switcher">
+          <button class="view-btn active" data-view="bubble" data-el-id="view-bubble">Риски</button>
+          <button class="view-btn" data-view="sankey" data-el-id="view-sankey">Факторы</button>
+          <button class="view-btn" data-view="tile" data-el-id="view-tile">Тренды</button>
+        </div>
+        
+        <div class="diseases-legend" id="diseasesLegend" data-el-id="diseases-legend">
+        </div>
+        
+        <div class="diseases-layout diseases-layout-bubble" id="layoutBubble" data-el-id="diseases-layout-bubble">
+          <div class="diseases-widgets diseases-widgets-left" id="bubbleWidgetsLeft"></div>
+          <div class="bubble-center">
+            <div class="bubble-chart-wrapper">
+              <canvas id="diseasesBubbleChart" data-el-id="diseases-bubble-chart"></canvas>
+            </div>
+            <div class="diseases-sources" data-el-id="diseases-sources">
+              <h3 class="diseases-sources-title" data-el-id="diseases-sources-title">Источники</h3>
+              <ul class="diseases-sources-list" data-el-id="diseases-sources-list">
+                <li data-el-id="source-who">
+                  <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO — Obesity and overweight</a>
+                </li>
+                <li data-el-id="source-idf">
+                  <a href="https://www.who.int/news-room/fact-sheets/detail/diabetes" target="_blank" rel="noopener">WHO — Diabetes</a>
+                </li>
+                <li data-el-id="source-lancet">
+                  <a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(17)31038-2/fulltext" target="_blank" rel="noopener">The Lancet — Worldwide trends in body-mass index</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="diseases-widgets diseases-widgets-right" id="bubbleWidgetsRight"></div>
+        </div>
+        
+        <div class="diseases-layout diseases-layout-sankey" id="layoutSankey" style="display:none;">
+          <div class="diseases-widgets diseases-widgets-left" id="sankeyWidgetsLeft"></div>
+          <div class="sankey-center">
+            <div class="sankey-chart-wrapper">
+              <canvas id="diseasesSankeyChart" width="688" height="420" style="max-height:420px;"></canvas>
+            </div>
+            <div class="diseases-sources" data-el-id="sankey-sources">
+              <h3 class="diseases-sources-title">Источники</h3>
+              <ul class="diseases-sources-list">
+                <li><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">WHO — Obesity and overweight</a></li>
+                <li><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO — Healthy diet</a></li>
+                <li><a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">WHO — Physical activity</a></li>
+                <li><a href="https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(17)31038-2/fulltext" target="_blank" rel="noopener">The Lancet — Worldwide trends in BMI</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="diseases-widgets diseases-widgets-right" id="sankeyWidgetsRight"></div>
+        </div>
+        
+        <div class="diseases-layout diseases-layout-tile" id="layoutTile" style="display:none;">
+          <div class="diseases-widgets diseases-widgets-left" id="tileWidgetsLeft"></div>
+          <div class="forecast-center">
+            <div class="forecast-chart-wrapper">
+              <canvas id="diseasesForecastChart"></canvas>
+            </div>
+            <div class="diseases-sources" data-el-id="forecast-sources">
+              <h3 class="diseases-sources-title">Источники</h3>
+              <ul class="diseases-sources-list">
+                <li><a href="https://www.alliedmarketresearch.com/healthtech-market-A325651" target="_blank" rel="noopener">Allied Market Research — HealthTech Market 2033 ($3.1 Tn, CAGR 13.1%)</a></li>
+                <li><a href="https://www.precedenceresearch.com/wellness-technology-market" target="_blank" rel="noopener">Precedence Research — Wellness Technology Market 2035 ($208 Bn, CAGR 13.8%)</a></li>
+                <li><a href="https://www.coherentmarketinsights.com/industry-reports/healthtech-market" target="_blank" rel="noopener">Coherent Market Insights — HealthTech Market 2033 ($3.07 Tn, CAGR 13.7%)</a></li>
+                <li><a href="https://www.towardshealthcare.com/insights/digital-health-and-wellness-market-sizing" target="_blank" rel="noopener">Towards Healthcare — Digital Health & Wellness 2034 ($3.57 Tn, CAGR 21.9%)</a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="diseases-widgets diseases-widgets-right" id="tileWidgetsRight"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="section" id="product" style="background-color: var(--bg-secondary);" data-el-id="section-product">
+      <div class="container" data-el-id="product-container">
+        <div class="section-header" data-el-id="product-header">
+          <h2 data-content="product-heading" data-el-id="product-heading">Система Нутричат</h2>
+          <p class="subtitle" data-content="product-description" data-el-id="product-description"></p>
+        </div>
+        
+        <div class="product-badges" id="productBadges" data-el-id="product-badges">
+        </div>
+        
+        <div class="grid grid-3" id="productFeatures" data-el-id="product-features">
+        </div>
+        
+        <div class="section-header mt-lg" id="projects-header" data-el-id="projects-header">
+          <h2 data-content="projects-heading" data-el-id="projects-heading">Проекты</h2>
+          <p class="subtitle" data-content="projects-description" data-el-id="projects-description"></p>
+        </div>
+        
+        <div id="productPromoBanners" data-el-id="product-promo-banners">
+        </div>
+        
+        <div id="experimentSection" data-el-id="experiment-section">
+        </div>
+        
+        <div class="text-center mt-lg" data-el-id="product-cta-wrapper">
+          <a href="#contact" class="btn btn-primary" data-content="product-cta" data-el-id="product-cta">Связаться с нами</a>
+        </div>
+      </div>
+    </section>
+
     <!-- About Section -->
     <section class="section" id="about" data-el-id="section-about">
       <div class="container" data-el-id="about-container">
@@ -158,11 +298,11 @@
               <h4>Исследование</h4>
               <p class="text-accent">User Research & Needs Assessment</p>
               <ul class="mt-sm">
-                <li>Persona Development</li>
-                <li>Job-to-be-Done Analysis</li>
-                <li>Pain Points Mapping</li>
-                <li>Hypothesis Validation</li>
-                <li>Feedback Loop</li>
+                <li>Разработка персон</li>
+                <li>Анализ задач пользователя</li>
+                <li>Карта болей</li>
+                <li>Валидация гипотез</li>
+                <li>Обратная связь</li>
               </ul>
               <div class="badges mt-sm">
                 <span class="badge badge-pill" title="User Modeling">User Modeling</span>
@@ -176,11 +316,11 @@
               <h4>Наука</h4>
               <p class="text-accent">AI/ML & Behavioral Analytics</p>
               <ul class="mt-sm">
-                <li>Neural Networks</li>
-                <li>Computer Vision</li>
-                <li>Reinforcement Learning</li>
-                <li>Predictive Modeling</li>
-                <li>Behavioral Interventions</li>
+                <li>Нейросети</li>
+                <li>Компьютерное зрение</li>
+                <li>Обучение с подкреплением</li>
+                <li>Предиктивные модели</li>
+                <li>Поведенческие интервенции</li>
               </ul>
               <div class="badges mt-sm">
                 <span class="badge badge-pill" title="Deep Learning">Deep Learning</span>
@@ -194,11 +334,11 @@
               <h4>Бизнес</h4>
               <p class="text-accent">Business Intelligence & Analytics</p>
               <ul class="mt-sm">
-                <li>LTV Modeling</li>
-                <li>Churn Prediction</li>
-                <li>Revenue Optimization</li>
-                <li>Customer Segmentation</li>
-                <li>Product Genotype</li>
+                <li>Модели LTV</li>
+                <li>Прогнозирование оттока</li>
+                <li>Оптимизация выручки</li>
+                <li>Сегментация клиентов</li>
+                <li>Продуктовый генотип</li>
               </ul>
               <div class="badges mt-sm">
                 <span class="badge badge-pill" title="Customer Lifetime Value">CLV</span>
@@ -211,11 +351,11 @@
               <h4>Инженерия</h4>
               <p class="text-accent">System Architecture & DevOps</p>
               <ul class="mt-sm">
-                <li>Microservices</li>
-                <li>Event-Driven Architecture</li>
-                <li>Cloud Infrastructure</li>
+                <li>Микросервисы</li>
+                <li>Событийная архитектура</li>
+                <li>Облачная инфраструктура</li>
                 <li>API Gateway</li>
-                <li>High Load Systems</li>
+                <li>Высокие нагрузки</li>
               </ul>
               <div class="badges mt-sm">
                 <span class="badge badge-pill" title="Microservices Architecture">MSA</span>
@@ -276,32 +416,6 @@
         
         <div class="grid grid-3" id="servicesGrid" data-el-id="services-grid">
           <!-- Services loaded from JSON -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Product Section -->
-    <section class="section" id="product" style="background-color: var(--bg-secondary);" data-el-id="section-product">
-      <div class="container" data-el-id="product-container">
-        <div class="section-header" data-el-id="product-header">
-          <h2 data-content="product-heading" data-el-id="product-heading">Система Нутричат</h2>
-          <p class="subtitle" data-content="product-description" data-el-id="product-description"></p>
-        </div>
-        
-        <div class="product-badges" id="productBadges" data-el-id="product-badges">
-          <!-- Badges loaded from JSON -->
-        </div>
-        
-        <div class="grid grid-3" id="productFeatures" data-el-id="product-features">
-          <!-- Product features loaded from JSON -->
-        </div>
-        
-        <div id="experimentSection" data-el-id="experiment-section">
-          <!-- Experiment section loaded from JSON -->
-        </div>
-        
-        <div class="text-center mt-lg" data-el-id="product-cta-wrapper">
-          <a href="#contact" class="btn btn-primary" data-content="product-cta" data-el-id="product-cta">Связаться с нами</a>
         </div>
       </div>
     </section>
@@ -416,6 +530,20 @@
         </div>
       </div>
       
+      <div class="footer-support">
+        <div class="footer-support-inner">
+          <a href="#header" class="footer-support-logo-link">
+            <img src="img/bmitech-logo.svg" alt="BMITECH" class="footer-support-logo-lg" style="height:48px;">
+          </a>
+          <span class="footer-support-divider"></span>
+          <img src="img/fasie-logo.png" alt="Фонд содействия инновациям" class="footer-support-logo">
+          <img src="img/platforma-utp-logo.svg" alt="Платформа университетского технологического предпринимательства" class="footer-support-logo-lg">
+        </div>
+        <p class="footer-support-text">
+          Проект реализован при поддержке Фонда содействия инновациям в рамках программы «Студенческий стартап» мероприятия «Платформа университетского технологического предпринимательства» федерального проекта «Технологии».
+        </p>
+      </div>
+
       <div class="footer-bottom" data-el-id="footer-bottom">
         <p class="footer-requisites" id="footerRequisites" data-el-id="footer-requisites">
           <!-- Requisites loaded from JSON -->

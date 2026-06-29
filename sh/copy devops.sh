@@ -16,15 +16,6 @@ BLUE='\033[0;34m'
 CYAN='\033[0;36m'
 NC='\033[0m'
 
-# Путь к источнику для экспорта (опция 6)
-EXPORT_SOURCE="E:/_dev/57.BMITECH/www/versions/v0.2/web/content"
-# Конвертация пути Windows в формат Git Bash, если нужно
-if [[ "$EXPORT_SOURCE" =~ ^[A-Za-z]:\\ ]]; then
-    drive=$(echo "$EXPORT_SOURCE" | cut -d: -f1 | tr '[:upper:]' '[:lower:]')
-    path=$(echo "$EXPORT_SOURCE" | cut -d: -f2- | sed 's/\\/\//g')
-    EXPORT_SOURCE="/$drive$path"
-fi
-
 echo -e "${BLUE}╔════════════════════════════════════════╗${NC}"
 echo -e "${BLUE}║     DevOps Menu - BMITECH          ║${NC}"
 echo -e "${BLUE}╚════════════════════════════════════════╝${NC}"
@@ -41,7 +32,7 @@ show_menu() {
     echo ""
     echo -e "${CYAN}=== DATABASE ===${NC}"
     echo "5) 📥 Import    - Импорт из content/ в БД"
-    echo "6) 📤 Export    - Копирование из $EXPORT_SOURCE в web/content/"
+    echo "6) 📤 Export    - Экспорт из БД в web/content/"
     echo ""
     echo -e "${CYAN}=== DEPLOY ===${NC}"
     echo "7) 🌐 Deploy    - bmitech.ru"
@@ -77,29 +68,13 @@ print('✅ Импорт завершен')
 
 export_db() {
     cd "$PROJECT_DIR"
-    echo -e "${YELLOW}📤 Копирование из $EXPORT_SOURCE в web/content/...${NC}"
-    
-    if [ ! -d "$EXPORT_SOURCE" ]; then
-        echo -e "${RED}❌ Источник не найден: $EXPORT_SOURCE${NC}"
-        return 1
-    fi
-    
-    # Создаём целевую папку
-    mkdir -p web/content
-    
-    # Копируем файлы
-    local count=0
-    for file in $(find "$EXPORT_SOURCE" -name "*.json" -type f 2>/dev/null); do
-        local rel_path="${file#$EXPORT_SOURCE/}"
-        local dest_dir="web/content/$(dirname "$rel_path")"
-        mkdir -p "$dest_dir"
-        cp "$file" "$dest_dir/"
-        count=$((count + 1))
-        echo -e "${GREEN}✓ $rel_path${NC}"
-    done
-    
-    echo ""
-    echo -e "${GREEN}✅ Скопировано $count файлов в web/content/${NC}"
+    echo -e "${YELLOW}📤 Экспорт блоков из базы данных в web/content/...${NC}"
+    python3 -c "
+import cms_db
+cms_db.init_db()
+files = cms_db.export_to_static('web/content')
+print(f'✅ Экспортировано {len(files)} файлов')
+"
 }
 
 build_and_preview() {

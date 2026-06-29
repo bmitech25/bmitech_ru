@@ -9,6 +9,45 @@ else
     PROJECT_DIR="$SCRIPT_DIR"
 fi
 
+# Fix PATH for Windows/Git Bash — find npm and node via NVM
+NVM_DIR="/c/Users/$(whoami)/AppData/Local/nvm"
+NVM_NODE_DIR="$NVM_DIR/v20.17.0"
+
+if [ -f "$NVM_NODE_DIR/node.exe" ]; then
+  export PATH="$NVM_NODE_DIR:$NVM_NODE_DIR/node_modules/npm/bin:$PATH"
+fi
+
+# Fallback: common install paths
+if ! command -v node &>/dev/null; then
+  for p in \
+    "/c/Program Files/nodejs" \
+    "/c/Program Files (x86)/nodejs"; do
+    if [ -f "$p/node.exe" ]; then
+      export PATH="$p:$PATH"
+      break
+    fi
+  done
+fi
+
+if ! command -v npm &>/dev/null; then
+  for p in \
+    "/c/Users/$(whoami)/AppData/Roaming/npm" \
+    "/c/Program Files/nodejs" \
+    "/c/Program Files (x86)/nodejs"; do
+    if [ -f "$p/npm" ] || [ -f "$p/npm.cmd" ]; then
+      export PATH="$p:$PATH"
+      break
+    fi
+  done
+fi
+
+# Final check
+if ! command -v node &>/dev/null || ! command -v npm &>/dev/null; then
+  echo -e "\033[0;31m❌ Node.js или npm не найдены. Установите Node.js: https://nodejs.org\033[0m"
+  echo "   Или добавьте в PATH: C:\\Program Files\\nodejs"
+  exit 1
+fi
+
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -31,12 +70,14 @@ show_menu() {
     echo "5) 🍕 Food Admin - Food Data Management (localhost:9000/food)"
     echo ""
     echo -e "${CYAN}=== DEPLOY ===${NC}"
-    echo "6) 🌐 Deploy    - bmitech.ru"
-    echo "7) 📱 Deploy    - dev.bmitech.ru"
+    echo "6) 🌐 Deploy    - bmitech.ru (только changed)"
+    echo "7) 🌐 Deploy    - bmitech.ru (full)"
+    echo "8) 📱 Deploy    - dev.bmitech.ru (changed)"
+    echo "9) 📱 Deploy    - dev.bmitech.ru (full)"
     echo ""
     echo -e "${CYAN}=== TOOLS ===${NC}"
-    echo "8) ✅ Validate  - Проверить JSON"
-    echo "9) 🔍 Check     - Проверить страницы"
+    echo "a) ✅ Validate - Проверить JSON"
+    echo "b) 🔍 Check    - Проверить страницы"
     echo "0) ❌ Выход"
     echo ""
 }
@@ -146,12 +187,13 @@ run_food_admin() {
     python3 cms_server.py
 }
 
-deploy_prod() {
+deploy_prod_changed() {
     local host="217.114.8.5"
     local user="root"
     local path="/var/www/bmitech.ru"
     
-    echo -e "${YELLOW}🌐 Деплой на bmitech.ru...${NC}"
+    echo -e "${YELLOW}🌐 Деплой (changed) на bmitech.ru...${NC}"
+    echo -e "${CYAN}💡 Только изменённые файлы${NC}"
     
     if ! ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no $user@$host "echo 'OK'" 2>/dev/null; then
         echo -e "${RED}❌ Не удалось подключиться к серверу${NC}"
@@ -161,22 +203,22 @@ deploy_prod() {
     cd "$PROJECT_DIR"
     build_project
     
-    echo -e "${CYAN}📁 Копирование web/ на сервер...${NC}"
-    ssh $user@$host "rm -rf $path/*"
-    scp -o StrictHostKeyChecking=no -r web/. "$user@$host:$path/" 2>/dev/null
+    echo -e "${CYAN}📁 rsync web/ на сервер (changed)...${NC}"
+    rsync -avz --delete -e "ssh -o StrictHostKeyChecking=no" web/. "$user@$host:$path/" 2>/dev/null
     
-    ssh $user@$host "cd $path && find . -type f -exec chmod 644 {} \; && find . -type d -exec chmod 755 {} \;"
+    ssh $user@$host "cd $path && find . -type f -exec chmod 644 {} \; && find . -type d -exec chmod 755 {} \;" 2>/dev/null
     
     echo -e "${GREEN}✅ Деплой завершён${NC}"
     echo -e "${YELLOW}🌐 https://bmitech.ru${NC}"
 }
 
-deploy_dev() {
+deploy_prod_full() {
     local host="217.114.8.5"
     local user="root"
-    local path="/var/www/dev.bmitech.ru"
+    local path="/var/www/bmitech.ru"
     
-    echo -e "${YELLOW}📱 Деплой на dev.bmitech.ru...${NC}"
+    echo -e "${YELLOW}🌐 Деплой (full) на bmitech.ru...${NC}"
+    echo -e "${CYAN}💡 Все файлы${NC}"
     
     if ! ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no $user@$host "echo 'OK'" 2>/dev/null; then
         echo -e "${RED}❌ Не удалось подключиться к серверу${NC}"
@@ -186,14 +228,71 @@ deploy_dev() {
     cd "$PROJECT_DIR"
     build_project
     
-    echo -e "${CYAN}📁 Копирование web/ на сервер...${NC}"
+    echo -e "${CYAN}📁 Удаление старых файлов...${NC}"
     ssh $user@$host "rm -rf $path/*"
+    
+    echo -e "${CYAN}📁 Копирование web/ на сервер...${NC}"
     scp -o StrictHostKeyChecking=no -r web/. "$user@$host:$path/" 2>/dev/null
+    
+    ssh $user@$host "cd $path && find . -type f -exec chmod 644 {} \; && find . -type d -exec chmod 755 {} \;" 2>/dev/null
+    
+    echo -e "${GREEN}✅ Деплой завершён${NC}"
+    echo -e "${YELLOW}🌐 https://bmitech.ru${NC}"
+}
+
+deploy_dev_changed() {
+    local host="217.114.8.5"
+    local user="root"
+    local path="/var/www/dev.bmitech.ru"
+    
+    echo -e "${YELLOW}📱 Деплой (changed) на dev.bmitech.ru...${NC}"
+    echo -e "${CYAN}💡 Только изменённые файлы${NC}"
+    
+    if ! ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no $user@$host "echo 'OK'"; then
+        echo -e "${RED}❌ Не удалось подключиться к серверу${NC}"
+        return 1
+    fi
+    
+    cd "$PROJECT_DIR"
+    build_project
+    
+    echo -e "${CYAN}📁 Копирование web/ на $user@$host:$path ...${NC}"
+    scp -o StrictHostKeyChecking=no -r web/. "$user@$host:$path/"
     
     ssh $user@$host "cd $path && find . -type f -exec chmod 644 {} \; && find . -type d -exec chmod 755 {} \;"
     
     echo -e "${GREEN}✅ Деплой завершён${NC}"
     echo -e "${YELLOW}🌐 https://dev.bmitech.ru${NC}"
+    echo -e "${CYAN}📁 Путь: $user@$host:$path${NC}"
+}
+
+deploy_dev_full() {
+    local host="217.114.8.5"
+    local user="root"
+    local path="/var/www/dev.bmitech.ru"
+    
+    echo -e "${YELLOW}📱 Деплой (full) на dev.bmitech.ru...${NC}"
+    echo -e "${CYAN}💡 Все файлы${NC}"
+    
+    if ! ssh -o ConnectTimeout=5 -o StrictHostKeyChecking=no $user@$host "echo 'OK'"; then
+        echo -e "${RED}❌ Не удалось подключиться к серверу${NC}"
+        return 1
+    fi
+    
+    cd "$PROJECT_DIR"
+    build_project
+    
+    echo -e "${CYAN}📁 Удаление старых файлов...${NC}"
+    ssh $user@$host "rm -rf $path/*"
+    
+    echo -e "${CYAN}📁 Копирование web/ на $user@$host:$path ...${NC}"
+    scp -o StrictHostKeyChecking=no -r web/. "$user@$host:$path/"
+    
+    ssh $user@$host "cd $path && find . -type f -exec chmod 644 {} \; && find . -type d -exec chmod 755 {} \;"
+    
+    echo -e "${GREEN}✅ Деплой завершён${NC}"
+    echo -e "${YELLOW}🌐 https://dev.bmitech.ru${NC}"
+    echo -e "${CYAN}📁 Путь: $user@$host:$path${NC}"
 }
 
 validate_json() {
@@ -246,10 +345,12 @@ while true; do
         3) run_cms_server ;;
         4) run_cms_dev ;;
         5) run_food_admin ;;
-        6) deploy_prod ;;
-        7) deploy_dev ;;
-        8) validate_json ;;
-        9) check_pages ;;
+        6) deploy_prod_changed ;;
+        7) deploy_prod_full ;;
+        8) deploy_dev_changed ;;
+        9) deploy_dev_full ;;
+        a) validate_json ;;
+        b) check_pages ;;
         0)
             echo -e "${GREEN}До свидания! 👋${NC}"
             exit 0

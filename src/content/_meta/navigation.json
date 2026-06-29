@@ -9,6 +9,7 @@
       { "id": "about", "text": "О нас", "link": "#about" },
       { "id": "research", "text": "Исследования", "link": "#research" },
       { "id": "services", "text": "Услуги", "link": "#services" },
+      { "id": "projects", "text": "Проекты", "link": "#projects-header" },
       { "id": "product", "text": "Продукт", "link": "#product" },
       { "id": "partners", "text": "Партнёры", "link": "#partners" },
       { "id": "contact", "text": "Контакты", "link": "#contact" }

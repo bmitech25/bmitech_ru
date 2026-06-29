@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMITECH — Аналитика продуктов питания</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./analytics-foods-data.cjs"></script>
+  <script>
+    let allFoods = [];
+    let charts = {};
+
+    function loadData() {
+      allFoods = typeof foodData !== 'undefined' ? foodData : [];
+      if (allFoods.length === 0) {
+        console.warn('No food data loaded');
+        return;
+      }
+      analyzeData();
+    }
+
+    function showTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelector(`.tab[onclick="showTab('${tab}')"]`).classList.add('active');
+      document.getElementById(`panel-${tab}`).classList.add('active');
+    }
+    
+    let retryCount = 0;
+    
+    function analyzeData() {
+      const el = document.getElementById('totalFoods');
+      if (!el || !allFoods.length) {
+        if (retryCount++ < 50) requestAnimationFrame(analyzeData);
+        return;
+      }
+      retryCount = 0;
+      
+      el.textContent = allFoods.length;
+      
+      const categories = {};
+      allFoods.forEach(f => {
+        if (!categories[f.category]) categories[f.category] = { count: 0, ndiSum: 0, protein: 0, fat: 0, carbs: 0, calories: 0 };
+        categories[f.category].count++;
+        categories[f.category].ndiSum += f.ndi || 0;
+        categories[f.category].protein += f.macros.protein;
+        categories[f.category].fat += f.macros.fat;
+        categories[f.category].carbs += f.macros.carbs;
+        categories[f.category].calories += f.macros.calories;
+      });
+      
+      document.getElementById('totalCategories').textContent = Object.keys(categories).length;
+      
+      const avgNdi = allFoods.reduce((s, f) => s + (f.ndi || 0), 0) / allFoods.length;
+      document.getElementById('avgNdi').textContent = Math.round(avgNdi);
+      
+      renderCategoryTable(categories);
+      renderTopProducts();
+      renderCharts(categories);
+      renderNutrition();
+      renderSources();
+    }
+    
+    function renderCategoryTable(categories) {
+      const sorted = Object.entries(categories)
+        .map(([name, data]) => ({
+          name,
+          ...data,
+          avgNdi: Math.round(data.ndiSum / data.count)
+        }))
+        .sort((a, b) => b.count - a.count);
+      
+      const maxCount = Math.max(...sorted.map(s => s.count));
+      
+      document.getElementById('categoryTable').innerHTML = sorted.map(s => {
+        const pct = (s.count / maxCount) * 100;
+        const ndiClass = s.avgNdi >= 85 ? 'high' : s.avgNdi >= 70 ? 'medium' : 'low';
+        return `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td class="num">${s.count}</td>
+            <td class="num"><span class="product-ndi ${ndiClass}">${s.avgNdi}</span></td>
+            <td class="progress-cell">
+              <div class="progress-bg">
+                <div class="progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    
+    function renderTopProducts() {
+      const sorted = [...allFoods].sort((a, b) => b.ndi - a.ndi).slice(0, 10);
+      
+      document.getElementById('topProducts').innerHTML = sorted.map(f => {
+        const ndiClass = f.ndi >= 85 ? 'high' : f.ndi >= 70 ? 'medium' : 'low';
+        return `
+          <div class="product-row">
+            <span class="product-name">${f.name}</span>
+            <span class="product-ndi" style="background: ${ndiClass === 'high' ? '#dcfce7' : ndiClass === 'medium' ? '#fef3c7' : '#fee2e2'}; color: ${ndiClass === 'high' ? '#166534' : ndiClass === 'medium' ? '#92400e' : '#991b1b'}">NDI ${f.ndi}</span>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderCharts(categories) {
+      const sorted = Object.entries(categories)
+        .map(([name, data]) => ({ name, avgNdi: Math.round(data.ndiSum / data.count) }))
+        .sort((a, b) => b.avgNdi - a.avgNdi)
+        .slice(0, 10);
+      
+      if (charts.category) charts.category.destroy();
+      charts.category = new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+        data: {
+          labels: sorted.map(s => s.name),
+          datasets: [{
+            label: 'Средний NDI',
+            data: sorted.map(s => s.avgNdi),
+            backgroundColor: sorted.map(s => s.avgNdi >= 85 ? '#22c55e' : s.avgNdi >= 70 ? '#f59e0b' : '#ef4444')
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+      
+      const catCal = Object.entries(categories)
+        .map(([name, data]) => ({ name, avgCal: Math.round(data.calories / data.count) }))
+        .sort((a, b) => b.avgCal - a.avgCal);
+      
+      if (charts.calories) charts.calories.destroy();
+      charts.calories = new Chart(document.getElementById('caloriesChart'), {
+        type: 'bar',
+        data: {
+          labels: catCal.slice(0, 10).map(c => c.name),
+          datasets: [{
+            label: 'Ккал на 100г',
+            data: catCal.slice(0, 10).map(c => c.avgCal),
+            backgroundColor: '#3b82f6'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+    
+    function renderNutrition() {
+      const totals = allFoods.reduce((acc, f) => ({
+        protein: acc.protein + f.macros.protein,
+        fat: acc.fat + f.macros.fat,
+        carbs: acc.carbs + f.macros.carbs,
+        calories: acc.calories + f.macros.calories
+      }), { protein: 0, fat: 0, carbs: 0, calories: 0 });
+      
+      document.getElementById('totalProtein').textContent = Math.round(totals.protein / allFoods.length * 10) / 10;
+      document.getElementById('totalFat').textContent = Math.round(totals.fat / allFoods.length * 10) / 10;
+      document.getElementById('totalCarbs').textContent = Math.round(totals.carbs / allFoods.length * 10) / 10;
+      document.getElementById('totalCalories').textContent = Math.round(totals.calories / allFoods.length);
+      
+      const highNdi = allFoods.filter(f => f.ndi >= 85).length;
+      const medNdi = allFoods.filter(f => f.ndi >= 70 && f.ndi < 85).length;
+      const lowNdi = allFoods.filter(f => f.ndi < 70).length;
+      
+      document.getElementById('highNdiCount').textContent = highNdi;
+      document.getElementById('medNdiCount').textContent = medNdi;
+      document.getElementById('lowNdiCount').textContent = lowNdi;
+      
+      if (charts.macro) charts.macro.destroy();
+      charts.macro = new Chart(document.getElementById('macroChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Белки', 'Жиры', 'Углеводы'],
+          datasets: [{
+            data: [
+              Math.round(totals.protein / allFoods.length * 10) / 10,
+              Math.round(totals.fat / allFoods.length * 10) / 10,
+              Math.round(totals.carbs / allFoods.length * 10) / 10
+            ],
+            backgroundColor: ['#58A6FF', '#D29922', '#3FB950']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+      
+      const categories = {};
+      allFoods.forEach(f => {
+        if (!categories[f.category]) categories[f.category] = { protein: 0, fat: 0, carbs: 0, count: 0 };
+        categories[f.category].protein += f.macros.protein;
+        categories[f.category].fat += f.macros.fat;
+        categories[f.category].carbs += f.macros.carbs;
+        categories[f.category].count++;
+      });
+      
+      document.getElementById('macroTable').innerHTML = Object.entries(categories)
+        .sort((a, b) => (b[1].protein / b[1].count) - (a[1].protein / a[1].count))
+        .slice(0, 10)
+        .map(([name, data]) => `
+          <tr>
+            <td><strong>${name}</strong></td>
+            <td class="num">${Math.round(data.protein / data.count * 10) / 10}</td>
+            <td class="num">${Math.round(data.fat / data.count * 10) / 10}</td>
+            <td class="num">${Math.round(data.carbs / data.count * 10) / 10}</td>
+          </tr>
+        `).join('');
+      
+      const diets = {};
+      allFoods.forEach(f => {
+        (f.diet || []).forEach(d => {
+          if (!diets[d]) diets[d] = { count: 0, ndiSum: 0 };
+          diets[d].count++;
+          diets[d].ndiSum += f.ndi || 0;
+        });
+      });
+      
+      if (charts.diet) charts.diet.destroy();
+      charts.diet = new Chart(document.getElementById('dietChart'), {
+        type: 'bar',
+        data: {
+          labels: Object.keys(diets),
+          datasets: [{
+            label: 'Количество продуктов',
+            data: Object.values(diets).map(d => d.count),
+            backgroundColor: '#8b5cf6'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+    
+    function renderSources() {
+      const countries = {};
+      allFoods.forEach(f => {
+        (f.country || 'Россия, мир').split(',').forEach(c => {
+          const cc = c.trim();
+          if (!countries[cc]) countries[cc] = { count: 0, ndiSum: 0 };
+          countries[cc].count++;
+          countries[cc].ndiSum += f.ndi || 0;
+        });
+      });
+      
+      const sortedCountries = Object.entries(countries)
+        .map(([name, data]) => ({ name, count: data.count, avgNdi: Math.round(data.ndiSum / data.count) }))
+        .sort((a, b) => b.count - a.count);
+      
+      document.getElementById('countryTable').innerHTML = sortedCountries.slice(0, 10).map(c => `
+        <tr>
+          <td><strong>${c.name}</strong></td>
+          <td class="num">${c.count}</td>
+          <td class="num">${c.avgNdi}</td>
+        </tr>
+      `).join('');
+      
+      if (charts.country) charts.country.destroy();
+      charts.country = new Chart(document.getElementById('countryChart'), {
+        type: 'pie',
+        data: {
+          labels: sortedCountries.slice(0, 8).map(c => c.name),
+          datasets: [{
+            data: sortedCountries.slice(0, 8).map(c => c.count),
+            backgroundColor: ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#ec4899', '#84cc16']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+      
+      const diets = {};
+      allFoods.forEach(f => {
+        (f.diet || []).forEach(d => {
+          if (!diets[d]) diets[d] = { count: 0, ndiSum: 0 };
+          diets[d].count++;
+          diets[d].ndiSum += f.ndi || 0;
+        });
+      });
+      
+      const sortedDiets = Object.entries(diets)
+        .map(([name, data]) => ({ name, count: data.count, avgNdi: Math.round(data.ndiSum / data.count) }))
+        .sort((a, b) => b.count - a.count);
+      
+      document.getElementById('dietTable').innerHTML = sortedDiets.map(d => `
+        <tr>
+          <td><strong>${d.name}</strong></td>
+          <td class="num">${d.count}</td>
+          <td class="num">${d.avgNdi}</td>
+        </tr>
+      `).join('');
+      
+      if (charts.dietPie) charts.dietPie.destroy();
+      charts.dietPie = new Chart(document.getElementById('dietPieChart'), {
+        type: 'doughnut',
+        data: {
+          labels: sortedDiets.slice(0, 6).map(d => d.name),
+          datasets: [{
+            data: sortedDiets.slice(0, 6).map(d => d.count),
+            backgroundColor: ['#3b82f6', '#22c55e', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+    }
+    
+    if (typeof foodData !== 'undefined') {
+      loadData();
+    } else {
+      window.addEventListener('load', loadData);
+    }
+  </script>
+</body>
+</html>

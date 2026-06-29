@@ -8,6 +8,7 @@ function copyContentPlugin() {
   return {
     name: 'copy-content',
     writeBundle() {
+      // Copy content directory
       const srcDir = join(__dirname, 'src', 'content');
       const destDir = join(__dirname, 'web', 'content');
       
@@ -29,6 +30,24 @@ function copyContentPlugin() {
       
       copyDir(srcDir, destDir);
       console.log('Content directory copied to web/content');
+      
+      // Copy images directory
+      const srcImages = join(__dirname, 'src', 'assets', 'images');
+      const destImages = join(__dirname, 'web', 'assets', 'images');
+      
+      if (statSync(srcImages).isDirectory()) {
+        copyDir(srcImages, destImages);
+        console.log('Images directory copied to web/assets/images');
+      }
+      
+      // Copy components directory
+      const srcComponents = join(__dirname, 'src', 'components');
+      const destComponents = join(__dirname, 'web', 'components');
+      
+      if (statSync(srcComponents).isDirectory()) {
+        copyDir(srcComponents, destComponents);
+        console.log('Components directory copied to web/components');
+      }
     }
   };
 }

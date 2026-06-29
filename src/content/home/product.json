@@ -2,7 +2,7 @@
   "section": {
     "id": "product",
     "title": "Продукт Нутричат",
-    "order": 5,
+    "order": 2,
     "status": "published"
   },
   "content": {
@@ -46,43 +46,90 @@
       },
       {
         "id": "experiment",
-        "title": "Эксперимент",
-        "description": "Симуляционная модель для оценки эффективности AI-интервенций. A/B-тестирование на 17 виртуальных аватарах с 30-дневной симуляцией. Сравнение стандартных и AI-модулированных поведенческих интервенций.",
-        "icon": "flask",
-        "link": "https://r1.nutrichat.ru/",
-        "isExternal": true,
-        "badge": "A/B тест"
+        "title": "Healora",
+        "description": "AI-платформа для персонализированной медицины и анализа биомаркеров. Интеграция с лабораторными данными, генетическими тестами и носимыми устройствами.",
+        "icon": "activity",
+        "link": "#",
+        "isExternal": false,
+        "badge": "AI Health"
       }
     ],
     "badges": [
       { "text": "Мобильное приложение", "link": "/download" },
       { "text": "Веб-версия", "link": "/app" },
-      { "text": "Эксперимент", "link": "https://r1.nutrichat.ru/", "isExternal": true }
+      { "text": "Healora", "link": "#", "isExternal": false }
     ],
     "experiment": {
-      "title": "Экспериментальная модель",
-      "description": "Симуляционное исследование для оценки эффективности AI-модулированных поведенческих интервенций. Позволяет сравнивать стандартные интервенции (Группа A) с AI-персонализированными (Группа B) на виртуальных аватарах.",
+      "title": "Healora — AI-ассистент по здоровью с доказательным подходом",
+      "description": "Четырёхуровневая система промптинга (4L), RAG-база знаний с GRADE-доказательностью (24 000+ сущностей) и мультиагентная оркестрация для персонализированных рекомендаций по питанию и образу жизни на основе цифрового двойника.",
       "features": [
-        "17 аватаров с реалистичными персональными атрибутами",
-        "30 дней симуляции (1 день = 1 секунда)",
-        "10 интервенций в день с различными функциями",
-        "AI-модуляция с учётом мотивации, возраста, барьеров"
+        "4L Prompting с валидацией на CDC BRFSS (91% полноты, 87.6% точности)",
+        "Knowledge Agent — агент для поиска протоколов, практик и гайдлайнов",
+        "RAG Engine на доказательной базе GRADE (A–D уровни)",
+        "Цифровой двойник с 50+ параметрами здоровья",
+        "Оркестрация LLM (GigaChat + GPT + Qwen + DeepSeek)",
+        "Red Flag детекция с роутингом к профильным специалистам"
       ],
       "groups": {
         "a": {
-          "title": "Группа A — Стандартные",
-          "description": "Базовые функции приложения без персонализации",
-          "interventions": ["weight_tracking", "meal_logging", "calorie_counter", "water_intake", "exercise_tracking", "sleep_analysis"]
+          "title": "Модуль сбора знаний",
+          "description": "Knowledge Agent — поиск, структурирование, векторизация протоколов и клинических практик",
+          "interventions": ["protocol_mining", "entity_linking", "evidence_tagging", "vector_embedding"]
         },
         "b": {
-          "title": "Группа B — AI-модулированные",
-          "description": "Те же функции + AI-персонализация",
-          "interventions": ["goal_setting", "progress_cheering", "barrier_analysis", "ai_recommendations"]
+          "title": "Модуль рекомендаций",
+          "description": "Digital Twin + 4L Prompting + RAG — генерация персонализированных планов с учётом доказательной базы",
+          "interventions": ["digital_twin", "four_layer_prompt", "rag_injection", "red_flag_routing"]
         }
       },
-      "link": "https://r1.nutrichat.ru/",
-      "cta": "Открыть эксперимент"
+      "link": "#",
+      "cta": "Узнать больше"
     },
+    "promoBanners": [
+      {
+        "title": "NutriChat App",
+        "subtitle": "ИИ-платформа для персонализированного контроля питания и здоровья",
+        "logo": "/assets/images/logos/nutrichat.png",
+        "url": "https://nutrichat.ru",
+        "target": "_blank",
+        "badges": [
+          {"label": "AI Engine", "value": "GPT-4o + CV", "color": "green"},
+          {"label": "Технологии", "value": "Computer Vision", "color": "blue"},
+          {"label": "Моделирование", "value": "Simulation", "color": "yellow"},
+          {"label": "Voice", "value": "Speech-to-Text", "color": "purple"}
+        ],
+        "features": [
+          "Распознавание продуктов по фото (Computer Vision)",
+          "Голосовой ввод и анализ (Voice Recognition)",
+          "Симуляционное моделирование BMI и рисков",
+          "AI-ассистент с HITL (Human-in-the-Loop)",
+          "Персонализированные планы питания",
+          "Интеграция с лабораторными анализами"
+        ]
+      },
+      {
+        "title": "Healora",
+        "subtitle": "AI-нутрициолог с цифровым двойником. Мультиагентная платформа с 4-слойным промптингом и RAG на базе доказательной медицины",
+        "logo": "/assets/images/logos/healora-v3.svg",
+        "url": "#",
+        "target": "_self",
+        "badges": [
+          {"label": "4L Prompting", "value": "CDC BRFSS Validated", "color": "purple"},
+          {"label": "Knowledge Agent", "value": "Protocol Mining", "color": "blue"},
+          {"label": "RAG Engine", "value": "GRADE Knowledge Base", "color": "green"},
+          {"label": "Multi-LLM", "value": "GigaChat + GPT + Qwen", "color": "yellow"},
+          {"label": "Digital Twin", "value": "50+ Health Parameters", "color": "red"}
+        ],
+        "features": [
+          "4-слойный промптинг (L1–L4) с валидацией на CDC BRFSS — 91% полноты выявления факторов риска",
+          "Knowledge Agent — автоматический поиск и структурирование протоколов и клинических гайдлайнов",
+          "RAG на GRADE-базе знаний — 24 000+ сущностей с уровнями доказательности (A–D)",
+          "Оркестрация моделей — GigaChat, GPT, Qwen, DeepSeek с динамическим роутингом",
+          "Цифровой двойник — 50+ параметров: демография, лабы, генетика, lifestyle, витальные",
+          "Red Flag детекция — выявление отклонений с маршрутизацией к врачу"
+        ]
+      }
+    ],
     "cta": { "text": "Связаться с нами", "link": "#contact" }
   },
   "seo": {

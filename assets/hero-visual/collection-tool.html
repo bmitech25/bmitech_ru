@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMITECH — Сбор данных о продуктах</title>
+  <style>
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --accent: #3b82f6;
+      --accent-green: #22c55e;
+      --accent-orange: #f97316;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      padding: 40px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    .subtitle { color: var(--text-secondary); margin-bottom: 24px; }
+    
+    .progress-section {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 24px;
+      background: var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-green) 100%);
+      border-radius: 12px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-value { font-size: 24px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+    
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .category-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .category-name { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .category-bar {
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .category-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+    .category-count { font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+    
+    .log-section {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .log-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+    .log-entry {
+      font-size: 12px;
+      padding: 4px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+    }
+    .log-time { color: var(--text-secondary); min-width: 80px; }
+    .log-message { color: var(--text-primary); }
+    .log-success { color: var(--accent-green); }
+    .log-pending { color: var(--accent-orange); }
+    
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 12px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    @media (max-width: 768px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍎 Сбор данных о продуктах питания</h1>
+    <p class="subtitle">База продуктов для BMITECH визуализации</p>
+    
+    <div class="progress-section">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progressPercent">0%</span>
+        <span id="progressCount">0 / 500 продуктов</span>
+      </div>
+    </div>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value" id="totalCount">50</div>
+        <div class="stat-label">Всего продуктов</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="categoryCount">15</div>
+        <div class="stat-label">Категорий</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="completeVitamins">0</div>
+        <div class="stat-label">С витаминами</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="completeMinerals">0</div>
+        <div class="stat-label">С минералами</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="withNdi">50</div>
+        <div class="stat-label">С NDI</div>
+      </div>
+    </div>
+    
+    <h3 style="margin-bottom: 12px;">Категории</h3>
+    <div class="categories-grid" id="categoriesGrid"></div>
+    
+    <div style="margin: 24px 0;">
+      <button class="btn" id="startBtn" onclick="startCollection()">Начать сбор данных (100 продуктов)</button>
+      <button class="btn" id="continueBtn" onclick="continueCollection()" disabled>Продолжить (+100)</button>
+      <button class="btn" style="background: var(--accent-green);" onclick="saveToFile()" disabled id="saveBtn">Сохранить в JSON</button>
+    </div>
+    
+    <div class="log-section">
+      <div class="log-title">📋 Лог сбора данных</div>
+      <div id="logContainer"></div>
+    </div>
+  </div>
+
+  <script>
+    // Текущие данные
+    let foodData = [];
+    let currentId = 51;
+    let isRunning = false;
+    
+    // Категории и их целевые количества
+    const categories = {
+      'Мясо и птица': { target: 15, current: 3 },
+      'Рыба и морепродукты': { target: 12, current: 4 },
+      'Яйца': { target: 5, current: 1 },
+      'Молочные': { target: 12, current: 7 },
+      'Крупы и злаки': { target: 15, current: 7 },
+      'Бобовые': { target: 10, current: 5 },
+      'Овощи': { target: 25, current: 13 },
+      'Фрукты': { target: 18, current: 4 },
+      'Ягоды': { target: 8, current: 2 },
+      'Орехи и семена': { target: 12, current: 2 },
+      'Масла и жиры': { target: 8, current: 4 },
+      'Сладости': { target: 8, current: 2 },
+      'Напитки': { target: 10, current: 0 },
+      'Вегетарианские': { target: 8, current: 2 },
+      'Супы': { target: 6, current: 2 },
+      'Замороженные': { target: 8, current: 0 },
+      'Выпечка': { target: 8, current: 0 },
+      'Соусы': { target: 6, current: 0 },
+      'Снеки': { target: 8, current: 0 },
+      'Специи': { target: 10, current: 0 }
+    };
+    
+    // Шаблоны продуктов для каждой категории
+    const foodTemplates = {
+      'Мясо и птица': [
+        { name: 'Куриная голень', macros: { protein: 20, fat: 10, carbs: 0, calories: 177 }, vitamins: ['B6', 'B12'], minerals: ['фосфор', 'селен'] },
+        { name: 'Куриные крылышки', macros: { protein: 18, fat: 15, carbs: 0, calories: 203 }, vitamins: ['B6', 'B12'], minerals: ['селен', 'цинк'] },
+        { name: 'Утка (филе)', macros: { protein: 19, fat: 6, carbs: 0, calories: 140 }, vitamins: ['B12', 'B6'], minerals: ['железо', 'цинк'] },
+        { name: 'Баранина ( постная)', macros: { protein: 25, fat: 8, carbs: 0, calories: 176 }, vitamins: ['B12', 'niacin'], minerals: ['цинк', 'железо'] },
+        { name: 'Телятина', macros: { protein: 28, fat: 3, carbs: 0, calories: 150 }, vitamins: ['B12', 'B6'], minerals: ['железо', 'цинк'] },
+        { name: 'Кролик', macros: { protein: 33, fat: 3, carbs: 0, calories: 173 }, vitamins: ['B12', 'B6'], minerals: ['фосфор', 'селен'] },
+        { name: 'Говяжья вырезка', macros: { protein: 26, fat: 4, carbs: 0, calories: 150 }, vitamins: ['B12', 'B6'], minerals: ['железо', 'цинк'] },
+        { name: 'Свиная корейка', macros: { protein: 21, fat: 12, carbs: 0, calories: 200 }, vitamins: ['B1', 'B12'], minerals: ['селен', 'фосфор'] },
+        { name: 'Куриная печень', macros: { protein: 17, fat: 5, carbs: 1, calories: 119 }, vitamins: ['A', 'B12', 'фолиевая кислота'], minerals: ['железо', 'цинк'] },
+        { name: 'Индейка (голень)', macros: { protein: 20, fat: 8, carbs: 0, calories: 160 }, vitamins: ['B6', 'B12'], minerals: ['селен', 'фосфор'] },
+        { name: 'Гусь', macros: { protein: 22, fat: 11, carbs: 0, calories: 197 }, vitamins: ['B12', 'B6'], minerals: ['железо', 'марганец'] },
+        { name: 'Перепел', macros: { protein: 22, fat: 8, carbs: 0, calories: 166 }, vitamins: ['B12', 'B2'], minerals: ['селен', 'фосфор'] }
+      ],
+      'Рыба и морепродукты': [
+        { name: 'Сом', macros: { protein: 18, fat: 5, carbs: 0, calories: 119 }, vitamins: ['D', 'B12'], minerals: ['селен', 'фосфор'] },
+        { name: 'Треска', macros: { protein: 18, fat: 0.7, carbs: 0, calories: 82 }, vitamins: ['B12', 'D'], minerals: ['йод', 'селен'] },
+        { name: 'Палтус', macros: { protein: 19, fat: 7, carbs: 0, calories: 147 }, vitamins: ['D', 'B12'], minerals: ['селен', 'магний'] },
+        { name: 'Окунь (речной)', macros: { protein: 18, fat: 1, carbs: 0, calories: 90 }, vitamins: ['B12', 'D'], minerals: ['фосфор', 'калий'] },
+        { name: 'Сёмга свежая', macros: { protein: 20, fat: 13, carbs: 0, calories: 208 }, vitamins: ['D', 'B12', 'омега-3'], minerals: ['селен', 'фосфор'] },
+        { name: 'Форель', macros: { protein: 20, fat: 6, carbs: 0, calories: 148 }, vitamins: ['D', 'B12'], minerals: ['селен', 'калий'] },
+        { name: 'Сардины', macros: { protein: 21, fat: 10, carbs: 0, calories: 185 }, vitamins: ['D', 'B12', 'омега-3'], minerals: ['кальций', 'селен'] },
+        { name: 'Кальмар', macros: { protein: 18, fat: 2, carbs: 3, calories: 92 }, vitamins: ['B12', 'E'], minerals: ['цинк', 'медь'] },
+        { name: 'Мидии', macros: { protein: 12, fat: 2, carbs: 4, calories: 86 }, vitamins: ['B12', 'C'], minerals: ['марганец', 'цинк'] },
+        { name: 'Устрицы', macros: { protein: 9, fat: 2, carbs: 5, calories: 68 }, vitamins: ['B12', 'D'], minerals: ['цинк', 'железо'] },
+        { name: 'Гребешки', macros: { protein: 15, fat: 1, carbs: 3, calories: 88 }, vitamins: ['B12', 'E'], minerals: ['магний', 'цинк'] }
+      ],
+      'Яйца': [
+        { name: 'Перепелиные яйца', macros: { protein: 13, fat: 11, carbs: 0.6, calories: 158 }, vitamins: ['A', 'B12', 'D'], minerals: ['железо', 'селен'] },
+        { name: 'Яичный белок', macros: { protein: 11, fat: 0, carbs: 0.7, calories: 52 }, vitamins: ['B2', 'B12'], minerals: ['натрий', 'калий'] },
+        { name: 'Яичный желток', macros: { protein: 16, fat: 27, carbs: 3.6, calories: 322 }, vitamins: ['A', 'D', 'холин'], minerals: ['железо', 'селен'] },
+        { name: 'Утиные яйца', macros: { protein: 13, fat: 14, carbs: 1.5, calories: 185 }, vitamins: ['A', 'B12'], minerals: ['железо', 'селен'] }
+      ],
+      'Молочные': [
+        { name: 'Кефир (1%)', macros: { protein: 3, fat: 1, carbs: 4, calories: 30 }, vitamins: ['D', 'B2'], minerals: ['кальций', 'пробиотики'] },
+        { name: 'Ряженка', macros: { protein: 3, fat: 2.5, carbs: 4, calories: 40 }, vitamins: ['D', 'B2'], minerals: ['кальций'] },
+        { name: 'Простокваша', macros: { protein: 3, fat: 2.5, carbs: 4, calories: 40 }, vitamins: ['B2', 'B12'], minerals: ['кальций'] },
+        { name: 'Сметана (10%)', macros: { protein: 3, fat: 10, carbs: 3, calories: 115 }, vitamins: ['A', 'D'], minerals: ['кальций'] },
+        { name: 'Сливки (20%)', macros: { protein: 2, fat: 20, carbs: 3, calories: 200 }, vitamins: ['A', 'D'], minerals: ['кальций'] },
+        { name: 'Пармезан', macros: { protein: 38, fat: 28, carbs: 4, calories: 431 }, vitamins: ['B12', 'A'], minerals: ['кальций', 'фосфор'] },
+        { name: 'Моцарелла', macros: { protein: 22, fat: 22, carbs: 3, calories: 280 }, vitamins: ['B12', 'A'], minerals: ['кальций', 'фосфор'] },
+        { name: 'Фета', macros: { protein: 14, fat: 21, carbs: 4, calories: 250 }, vitamins: ['B12', 'A'], minerals: ['кальций'] }
+      ],
+      'Крупы и злаки': [
+        { name: 'Бурый рис', macros: { protein: 7.5, fat: 2.7, carbs: 77, calories: 370 }, vitamins: ['B1', 'B3'], minerals: ['магний', 'фосфор'] },
+        { name: 'Дикий рис', macros: { protein: 14, fat: 1, carbs: 75, calories: 390 }, vitamins: ['B1', 'B6'], minerals: ['магний', 'марганец'] },
+        { name: 'Ячневая крупа', macros: { protein: 10, fat: 2, carbs: 60, calories: 320 }, vitamins: ['B1', 'B3'], minerals: ['фосфор', 'магний'] },
+        { name: 'Кукурузная каша', macros: { protein: 8, fat: 1.5, carbs: 75, calories: 360 }, vitamins: ['B1', 'B3'], minerals: ['железо', 'магний'] },
+        { name: 'Манная крупа', macros: { protein: 10, fat: 1, carbs: 73, calories: 360 }, vitamins: ['B1', 'B6'], minerals: ['железо'] },
+        { name: 'Толокно', macros: { protein: 12, fat: 6, carbs: 68, calories: 380 }, vitamins: ['B1', 'B5'], minerals: ['магний', 'цинк'] },
+        { name: 'Гречневая (ядрица)', macros: { protein: 13, fat: 3, carbs: 68, calories: 360 }, vitamins: ['B1', 'B6'], minerals: ['железо', 'магний'] },
+        { name: 'Овсяные хлопья', macros: { protein: 13, fat: 7, carbs: 68, calories: 390 }, vitamins: ['B1', 'B5'], minerals: ['марганец', 'фосфор'] }
+      ],
+      'Бобовые': [
+        { name: 'Соя', macros: { protein: 36, fat: 17, carbs: 30, calories: 401 }, vitamins: ['B9', 'K'], minerals: ['железо', 'магний'] },
+        { name: 'Маш', macros: { protein: 23, fat: 1, carbs: 60, calories: 350 }, vitamins: ['B1', 'B6'], minerals: ['железо', 'магний'] },
+        { name: 'Адзуки', macros: { protein: 20, fat: 0.5, carbs: 60, calories: 340 }, vitamins: ['B9', 'магний'], minerals: ['железо', 'калий'] },
+        { name: 'Чёрная фасоль', macros: { protein: 21, fat: 1, carbs: 60, calories: 340 }, vitamins: ['B9', 'магний'], minerals: ['железо', 'магний'] },
+        { name: 'Красная фасоль', macros: { protein: 21, fat: 1, carbs: 60, calories: 340 }, vitamins: ['B9', 'B1'], minerals: ['железо', 'фосфор'] },
+        { name: 'Лущёный горох', macros: { protein: 23, fat: 1, carbs: 60, calories: 340 }, vitamins: ['B1', 'B6'], minerals: ['железо', 'цинк'] }
+      ],
+      'Овощи': [
+        { name: 'Цветная капуста', macros: { protein: 2, fat: 0.3, carbs: 5, calories: 25 }, vitamins: ['C', 'K', 'B9'], minerals: ['калий', 'магний'] },
+        { name: 'Брюссельская капуста', macros: { protein: 3, fat: 0.3, carbs: 9, calories: 43 }, vitamins: ['C', 'K', 'B9'], minerals: ['калий', 'фосфор'] },
+        { name: 'Сельдерей (стебель)', macros: { protein: 0.7, fat: 0.2, carbs: 3, calories: 16 }, vitamins: ['K', 'C'], minerals: ['калий', 'натрий'] },
+        { name: 'Спаржа', macros: { protein: 2.2, fat: 0.1, carbs: 4, calories: 20 }, vitamins: ['K', 'C', 'B9'], minerals: ['фолат', 'железо'] },
+        { name: 'Кабачки', macros: { protein: 1.2, fat: 0.3, carbs: 3, calories: 18 }, vitamins: ['C', 'A'], minerals: ['калий', 'марганец'] },
+        { name: 'Баклажаны', macros: { protein: 1, fat: 0.2, carbs: 6, calories: 25 }, vitamins: ['C', 'B1'], minerals: ['калий', 'медь'] },
+        { name: 'Свёкла', macros: { protein: 1.6, fat: 0.2, carbs: 10, calories: 43 }, vitamins: ['C', 'B9'], minerals: ['железо', 'марганец'] },
+        { name: 'Редис', macros: { protein: 1, fat: 0.1, carbs: 3, calories: 16 }, vitamins: ['C', 'B2'], minerals: ['калий', 'натрий'] },
+        { name: 'Редька', macros: { protein: 1, fat: 0.1, carbs: 4, calories: 20 }, vitamins: ['C', 'B2'], minerals: ['калий', 'натрий'] },
+        { name: 'Брокколи ростки', macros: { protein: 3, fat: 0.5, carbs: 6, calories: 35 }, vitamins: ['C', 'K', 'B9'], minerals: ['калий', 'кальций'] },
+        { name: 'Кейл', macros: { protein: 4, fat: 0.9, carbs: 9, calories: 49 }, vitamins: ['K', 'A', 'C'], minerals: ['кальций', 'железо'] },
+        { name: 'Романеско', macros: { protein: 3, fat: 0.5, carbs: 7, calories: 31 }, vitamins: ['C', 'K'], minerals: ['витамин С'] }
+      ],
+      'Фрукты': [
+        { name: 'Манго', macros: { protein: 0.8, fat: 0.4, carbs: 15, calories: 60 }, vitamins: ['C', 'A', 'B6'], minerals: ['калий', 'медь'] },
+        { name: 'Гранат', macros: { protein: 1.7, fat: 1.2, carbs: 19, calories: 83 }, vitamins: ['C', 'K'], minerals: ['калий', 'железо'] },
+        { name: 'Киви', macros: { protein: 1.1, fat: 0.5, carbs: 15, calories: 61 }, vitamins: ['C', 'K', 'E'], minerals: ['калий', 'медь'] },
+        { name: 'Виноград', macros: { protein: 0.7, fat: 0.2, carbs: 18, calories: 69 }, vitamins: ['C', 'B6'], minerals: ['калий', 'медь'] },
+        { name: 'Персик', macros: { protein: 0.9, fat: 0.3, carbs: 10, calories: 39 }, vitamins: ['C', 'A'], minerals: ['калий'] },
+        { name: 'Абрикос', macros: { protein: 1.4, fat: 0.4, carbs: 11, calories: 48 }, vitamins: ['A', 'C'], minerals: ['калий', 'медь'] },
+        { name: 'Слива', macros: { protein: 0.7, fat: 0.3, carbs: 11, calories: 46 }, vitamins: ['C', 'K'], minerals: ['калий', 'медь'] },
+        { name: 'Груша', macros: { protein: 0.4, fat: 0.1, carbs: 15, calories: 57 }, vitamins: ['C', 'K'], minerals: ['калий', 'медь'] },
+        { name: 'Арбуз', macros: { protein: 0.6, fat: 0.2, carbs: 8, calories: 30 }, vitamins: ['C', 'A'], minerals: ['калий', 'магний'] },
+        { name: 'Дыня', macros: { protein: 0.8, fat: 0.2, carbs: 9, calories: 36 }, vitamins: ['C', 'A'], minerals: ['калий'] },
+        { name: 'Маракуйя', macros: { protein: 2.2, fat: 0.7, carbs: 23, calories: 97 }, vitamins: ['C', 'A'], minerals: ['железо', 'магний'] },
+        { name: 'Папайя', macros: { protein: 0.5, fat: 0.3, carbs: 11, calories: 43 }, vitamins: ['C', 'A'], minerals: ['калий', 'магний'] },
+        { name: 'Ананас', macros: { protein: 0.5, fat: 0.1, carbs: 13, calories: 50 }, vitamins: ['C', 'B6'], minerals: ['марганец', 'калий'] },
+        { name: 'Грейпфрут', macros: { protein: 0.9, fat: 0.2, carbs: 9, calories: 42 }, vitamins: ['C', 'A'], minerals: ['калий'] }
+      ],
+      'Ягоды': [
+        { name: 'Малина', macros: { protein: 1.2, fat: 0.7, carbs: 12, calories: 52 }, vitamins: ['C', 'K', 'B9'], minerals: ['марганец', 'магний'] },
+        { name: 'Ежевика', macros: { protein: 1.4, fat: 0.5, carbs: 10, calories: 43 }, vitamins: ['C', 'K', 'E'], minerals: ['марганец', 'магний'] },
+        { name: 'Смородина чёрная', macros: { protein: 1.4, fat: 0.4, carbs: 15, calories: 63 }, vitamins: ['C', 'K'], minerals: ['калий', 'железо'] },
+        { name: 'Смородина красная', macros: { protein: 1, fat: 0.2, carbs: 13, calories: 56 }, vitamins: ['C', 'K'], minerals: ['калий', 'железо'] },
+        { name: 'Крыжовник', macros: { protein: 0.9, fat: 0.6, carbs: 15, calories: 64 }, vitamins: ['C', 'K'], minerals: ['магний', 'медь'] },
+        { name: 'Вишня', macros: { protein: 1.1, fat: 0.5, carbs: 12, calories: 50 }, vitamins: ['C', 'A'], minerals: ['калий', 'магний'] },
+        { name: 'Черешня', macros: { protein: 1.1, fat: 0.2, carbs: 11, calories: 50 }, vitamins: ['C', 'A'], minerals: ['калий', 'магний'] }
+      ],
+      'Орехи и семена': [
+        { name: 'Грецкие орехи', macros: { protein: 15, fat: 65, carbs: 14, calories: 654 }, vitamins: ['E', 'B6', 'B1'], minerals: ['магний', 'фосфор'] },
+        { name: 'Кешью', macros: { protein: 18, fat: 44, carbs: 30, calories: 553 }, vitamins: ['E', 'B6'], minerals: ['магний', 'цинк'] },
+        { name: 'Фисташки', macros: { protein: 20, fat: 45, carbs: 28, calories: 560 }, vitamins: ['E', 'B6'], minerals: ['магний', 'калий'] },
+        { name: 'Кедровые орехи', macros: { protein: 14, fat: 68, carbs: 13, calories: 673 }, vitamins: ['E', 'K'], minerals: ['магний', 'цинк'] },
+        { name: 'Подсолнечные семечки', macros: { protein: 21, fat: 51, carbs: 20, calories: 584 }, vitamins: ['E', 'B6'], minerals: ['магний', 'селен'] },
+        { name: 'Тыквенные семечки', macros: { protein: 30, fat: 49, carbs: 11, calories: 559 }, vitamins: ['E', 'K'], minerals: ['цинк', 'магний'] },
+        { name: 'Льняное семя', macros: { protein: 18, fat: 42, carbs: 29, calories: 534 }, vitamins: ['B1', 'B6'], minerals: ['магний', 'цинк'] },
+        { name: 'Чиа семена', macros: { protein: 17, fat: 31, carbs: 42, calories: 486 }, vitamins: ['B3', 'B6'], minerals: ['кальций', 'магний'] },
+        { name: 'Кунжут', macros: { protein: 18, fat: 50, carbs: 23, calories: 573 }, vitamins: ['E', 'B1'], minerals: ['кальций', 'магний'] },
+        { name: 'Бразильский орех', macros: { protein: 14, fat: 67, carbs: 8, calories: 659 }, vitamins: ['E', 'B6'], minerals: ['селен', 'магний'] }
+      ],
+      'Масла и жиры': [
+        { name: 'Льняное масло', macros: { protein: 0, fat: 100, carbs: 0, calories: 884 }, vitamins: ['E', 'омега-3'], minerals: [] },
+        { name: 'Кунжутное масло', macros: { protein: 0, fat: 100, carbs: 0, calories: 884 }, vitamins: ['E', 'K'], minerals: [] },
+        { name: 'Подсолнечное масло', macros: { protein: 0, fat: 100, carbs: 0, calories: 884 }, vitamins: ['E', 'K'], minerals: [] },
+        { name: ' coconut oil', macros: { protein: 0, fat: 100, carbs: 0, calories: 862 }, vitamins: ['E'], minerals: [] },
+        { name: 'Авокадо масло', macros: { protein: 0, fat: 100, carbs: 0, calories: 884 }, vitamins: ['E', 'K'], minerals: [] },
+        { name: 'Гхи (топлёное масло)', macros: { protein: 0.3, fat: 99, carbs: 0, calories: 900 }, vitamins: ['A', 'D', 'E'], minerals: [] }
+      ],
+      'Сладости': [
+        { name: 'Кленовый сироп', macros: { protein: 0, fat: 0, carbs: 67, calories: 260 }, vitamins: ['B2', 'марганец'], minerals: ['кальций', 'калий'] },
+        { name: 'Финики', macros: { protein: 1.8, fat: 0.2, carbs: 75, calories: 277 }, vitamins: ['B6', 'K'], minerals: ['калий', 'магний'] },
+        { name: 'Стевия', macros: { protein: 0, fat: 0, carbs: 0, calories: 0 }, vitamins: [], minerals: [] },
+        { name: 'Тростниковый сахар', macros: { protein: 0, fat: 0, carbs: 100, calories: 387 }, vitamins: ['B2', 'кальций'], minerals: ['калий', 'натрий'] },
+        { name: 'Кокосовый сахар', macros: { protein: 1.1, fat: 0.4, carbs: 75, calories: 375 }, vitamins: ['B2', 'B6'], minerals: ['калий', 'цинк'] }
+      ],
+      'Напитки': [
+        { name: 'Зелёный чай', macros: { protein: 0, fat: 0, carbs: 0, calories: 1 }, vitamins: ['C', 'B2'], minerals: ['калий', 'марганец'] },
+        { name: 'Чёрный чай', macros: { protein: 0, fat: 0, carbs: 0, calories: 1 }, vitamins: ['B2', 'K'], minerals: ['калий', 'марганец'] },
+        { name: 'Кофе (эспрессо)', macros: { protein: 0.1, fat: 0, carbs: 0, calories: 3 }, vitamins: ['B2', 'B5'], minerals: ['калий', 'магний'] },
+        { name: 'Какао (порошок)', macros: { protein: 20, fat: 14, carbs: 60, calories: 400 }, vitamins: ['B2', 'E'], minerals: ['железо', 'магний'] },
+        { name: 'Кокосовая вода', macros: { protein: 0, fat: 0, carbs: 4, calories: 19 }, vitamins: ['C', 'B6'], minerals: ['калий', 'натрий'] },
+        { name: 'Морковный сок', macros: { protein: 0.9, fat: 0.2, carbs: 10, calories: 40 }, vitamins: ['A', 'C'], minerals: ['калий', 'натрий'] },
+        { name: 'Томатный сок', macros: { protein: 0.8, fat: 0, carbs: 4, calories: 17 }, vitamins: ['C', 'A'], minerals: ['калий', 'натрий'] },
+        { name: 'Яблочный сок', macros: { protein: 0.1, fat: 0, carbs: 11, calories: 46 }, vitamins: ['C'], minerals: ['калий'] }
+      ],
+      'Вегетарианские': [
+        { name: 'Эдамаме', macros: { protein: 11, fat: 5, carbs: 9, calories: 121 }, vitamins: ['B9', 'K'], minerals: ['железо', 'магний'] },
+        { name: 'Сейтан', macros: { protein: 75, fat: 2, carbs: 14, calories: 370 }, vitamins: ['B1', 'B6'], minerals: ['железо', 'кальций'] },
+        { name: 'Натто', macros: { protein: 17, fat: 10, carbs: 14, calories: 212 }, vitamins: ['K', 'B12'], minerals: ['железо', 'марганец'] },
+        { name: 'Творожный сыр тофу', macros: { protein: 8, fat: 4, carbs: 2, calories: 76 }, vitamins: ['B1', 'K'], minerals: ['кальций', 'железо'] },
+        { name: 'Темпе ферментированный', macros: { protein: 20, fat: 11, carbs: 9, calories: 193 }, vitamins: ['B12', 'K'], minerals: ['железо', 'марганец'] },
+        { name: 'Веге гамбургер', macros: { protein: 15, fat: 10, carbs: 30, calories: 270 }, vitamins: ['B12', 'B6'], minerals: ['железо', 'цинк'] }
+      ],
+      'Супы': [
+        { name: 'Борщ', macros: { protein: 4, fat: 6, carbs: 12, calories: 120 }, vitamins: ['C', 'A'], minerals: ['калий', 'железо'] },
+        { name: 'Щи из свежей капусты', macros: { protein: 3, fat: 4, carbs: 8, calories: 80 }, vitamins: ['C', 'K'], minerals: ['калий'] },
+        { name: 'Грибной суп', macros: { protein: 3, fat: 5, carbs: 8, calories: 90 }, vitamins: ['B2', 'D'], minerals: ['калий', 'фосфор'] },
+        { name: 'Уха', macros: { protein: 8, fat: 3, carbs: 4, calories: 75 }, vitamins: ['B12', 'D'], minerals: ['йод', 'селен'] },
+        { name: 'Солянка', macros: { protein: 10, fat: 12, carbs: 8, calories: 180 }, vitamins: ['B12', 'C'], minerals: ['натрий', 'калий'] }
+      ],
+      'Замороженные': [
+        { name: 'Замороженные ягоды', macros: { protein: 1, fat: 0.3, carbs: 14, calories: 57 }, vitamins: ['C', 'K'], minerals: ['марганец', 'калий'] },
+        { name: 'Замороженные овощи', macros: { protein: 3, fat: 0.5, carbs: 10, calories: 50 }, vitamins: ['C', 'K'], minerals: ['калий', 'натрий'] },
+        { name: 'Мороженое (сливочное)', macros: { protein: 4, fat: 15, carbs: 25, calories: 270 }, vitamins: ['A', 'D'], minerals: ['кальций'] },
+        { name: 'Сорбе', macros: { protein: 0.5, fat: 0.2, carbs: 26, calories: 100 }, vitamins: ['C'], minerals: ['калий'] }
+      ],
+      'Выпечка': [
+        { name: 'Цельнозерновой хлеб', macros: { protein: 13, fat: 3, carbs: 43, calories: 247 }, vitamins: ['B1', 'B6'], minerals: ['магний', 'железо'] },
+        { name: 'Лепёшка ржаная', macros: { protein: 8, fat: 2, carbs: 48, calories: 240 }, vitamins: ['B1', 'B3'], minerals: ['магний', 'железо'] },
+        { name: 'Бублик', macros: { protein: 10, fat: 2, carbs: 53, calories: 270 }, vitamins: ['B1', 'B6'], minerals: ['железо', 'магний'] },
+        { name: 'Хлебцы гречневые', macros: { protein: 10, fat: 2, carbs: 50, calories: 260 }, vitamins: ['B1', 'B6'], minerals: ['магний', 'железо'] }
+      ],
+      'Соусы': [
+        { name: 'Соевый соус', macros: { protein: 8, fat: 0, carbs: 5, calories: 53 }, vitamins: ['B3', 'K'], minerals: ['натрий', 'железо'] },
+        { name: 'Томатная паста', macros: { protein: 4, fat: 1, carbs: 20, calories: 90 }, vitamins: ['C', 'K'], minerals: ['калий', 'железо'] },
+        { name: 'Сырный соус', macros: { protein: 6, fat: 20, carbs: 4, calories: 220 }, vitamins: ['A', 'D'], minerals: ['кальций'] },
+        { name: 'Песто', macros: { protein: 5, fat: 35, carbs: 4, calories: 360 }, vitamins: ['E', 'K'], minerals: ['кальций', 'магний'] },
+        { name: 'Горчица', macros: { protein: 5, fat: 4, carbs: 5, calories: 66 }, vitamins: ['C', 'K'], minerals: ['натрий', 'железо'] }
+      ],
+      'Снеки': [
+        { name: 'Сухарики ржаные', macros: { protein: 12, fat: 3, carbs: 60, calories: 320 }, vitamins: ['B1', 'B6'], minerals: ['магний', 'железо'] },
+        { name: 'Попкорн (воздушная кукуруза)', macros: { protein: 10, fat: 4, carbs: 70, calories: 375 }, vitamins: ['B1', 'B3'], minerals: ['магний', 'фосфор'] },
+        { name: 'Рисовые хлебцы', macros: { protein: 8, fat: 1, carbs: 80, calories: 360 }, vitamins: ['B1'], minerals: ['магний'] },
+        { name: 'Гранола', macros: { protein: 10, fat: 18, carbs: 55, calories: 440 }, vitamins: ['E', 'B1'], minerals: ['магний', 'фосфор'] },
+        { name: 'Энергетические батончики', macros: { protein: 8, fat: 12, carbs: 50, calories: 340 }, vitamins: ['E', 'B6'], minerals: ['железо', 'магний'] }
+      ],
+      'Специи': [
+        { name: 'Куркума', macros: { protein: 8, fat: 10, carbs: 65, calories: 354 }, vitamins: ['B6', 'K'], minerals: ['железо', 'марганец'] },
+        { name: 'Имбирь', macros: { protein: 2, fat: 1, carbs: 18, calories: 80 }, vitamins: ['C', 'B6'], minerals: ['магний', 'марганец'] },
+        { name: 'Чеснок', macros: { protein: 6, fat: 0.5, carbs: 33, calories: 149 }, vitamins: ['C', 'B6'], minerals: ['марганец', 'селен'] },
+        { name: 'Корица', macros: { protein: 4, fat: 1, carbs: 80, calories: 247 }, vitamins: ['K', 'B6'], minerals: ['кальций', 'железо'] },
+        { name: 'Орегано', macros: { protein: 9, fat: 4, carbs: 70, calories: 360 }, vitamins: ['K', 'E'], minerals: ['кальций', 'железо'] },
+        { name: 'Базилик', macros: { protein: 3, fat: 0.6, carbs: 3, calories: 23 }, vitamins: ['K', 'A', 'C'], minerals: ['кальций', 'магний'] },
+        { name: 'Розмарин', macros: { protein: 3, fat: 6, carbs: 20, calories: 131 }, vitamins: ['K', 'E'], minerals: ['кальций', 'железо'] },
+        { name: 'Тимьян', macros: { protein: 6, fat: 2, carbs: 24, calories: 130 }, vitamins: ['K', 'C'], minerals: ['железо', 'марганец'] }
+      ]
+    };
+    
+    // Лог
+    function log(message, type = 'info') {
+      const container = document.getElementById('logContainer');
+      const time = new Date().toLocaleTimeString();
+      const className = type === 'success' ? 'log-success' : type === 'pending' ? 'log-pending' : '';
+      container.innerHTML = `<div class="log-entry"><span class="log-time">${time}</span><span class="log-message ${className}">${message}</span></div>` + container.innerHTML;
+    }
+    
+    // Обновление UI
+    function updateUI() {
+      const total = foodData.length;
+      const progress = (total / 500) * 100;
+      
+      document.getElementById('progressFill').style.width = progress + '%';
+      document.getElementById('progressPercent').textContent = Math.round(progress) + '%';
+      document.getElementById('progressCount').textContent = total + ' / 500 продуктов';
+      document.getElementById('totalCount').textContent = total;
+      
+      // Статистика
+      const withVitamins = foodData.filter(f => f.vitamins && f.vitamins.length > 0).length;
+      const withMinerals = foodData.filter(f => f.minerals && f.minerals.length > 0).length;
+      const withNdi = foodData.filter(f => f.ndi).length;
+      
+      document.getElementById('completeVitamins').textContent = withVitamins;
+      document.getElementById('completeMinerals').textContent = withMinerals;
+      document.getElementById('withNdi').textContent = withNdi;
+      
+      // Категории
+      const categoriesGrid = document.getElementById('categoriesGrid');
+      const categoryStats = {};
+      foodData.forEach(f => {
+        categoryStats[f.category] = (categoryStats[f.category] || 0) + 1;
+      });
+      
+      categoriesGrid.innerHTML = Object.keys(categories).map(cat => {
+        const count = categoryStats[cat] || 0;
+        const target = categories[cat].target;
+        const pct = Math.min(100, (count / target) * 100);
+        return `
+          <div class="category-card">
+            <div class="category-name">${cat}</div>
+            <div class="category-bar"><div class="category-fill" style="width: ${pct}%"></div></div>
+            <div class="category-count">${count} / ${target}</div>
+          </div>
+        `;
+      }).join('');
+      
+      // Кнопки
+      document.getElementById('continueBtn').disabled = total >= 500 || isRunning;
+      document.getElementById('saveBtn').disabled = total < 50 || isRunning;
+    }
+    
+    // Генерация NDI (упрощённый)
+    function generateNDI(food) {
+      let score = 50;
+      if (food.vitamins && food.vitamins.length > 0) score += food.vitamins.length * 3;
+      if (food.minerals && food.minerals.length > 0) score += food.minerals.length * 3;
+      if (food.macros.protein > 20) score += 10;
+      if (food.macros.fat < 5) score += 5;
+      if (food.macros.carbs < 10) score += 5;
+      return Math.min(99, Math.max(40, score + Math.floor(Math.random() * 20 - 10)));
+    }
+    
+    // Генерация GI (упрощённый)
+    function generateGI(macros) {
+      if (macros.carbs === 0) return null;
+      if (macros.carbs > 50) return Math.floor(Math.random() * 20 + 60);
+      if (macros.carbs > 20) return Math.floor(Math.random() * 20 + 40);
+      return Math.floor(Math.random() * 20 + 10);
+    }
+    
+    // Сбор данных пачками по 100
+    async function collectBatch() {
+      const batchSize = 100;
+      let collected = 0;
+      
+      // Найти категории, которым нужно больше продуктов
+      const neededCategories = Object.entries(categories)
+        .filter(([_, data]) => data.current < data.target)
+        .map(([name]) => name);
+      
+      for (const category of neededCategories) {
+        if (collected >= batchSize) break;
+        
+        const templates = foodTemplates[category] || [];
+        for (const template of templates) {
+          if (collected >= batchSize || foodData.length >= 500) break;
+          
+          // Случайная вариация данных
+          const variation = 0.9 + Math.random() * 0.2;
+          const food = {
+            id: currentId++,
+            name: template.name,
+            category: category,
+            diet: getDietForCategory(category),
+            country: getCountryForCategory(category),
+            macros: {
+              protein: Math.round(template.macros.protein * variation * 10) / 10,
+              fat: Math.round(template.macros.fat * variation * 10) / 10,
+              carbs: Math.round(template.macros.carbs * variation * 10) / 10,
+              calories: Math.round(template.macros.calories * variation)
+            },
+            vitamins: template.vitamins || [],
+            minerals: template.minerals || [],
+            ndi: generateNDI(template),
+            gi: generateGI(template.macros)
+          };
+          
+          foodData.push(food);
+          categories[category].current++;
+          collected++;
+          
+          if (collected % 10 === 0) {
+            log(`Добавлено ${collected} продуктов...`, 'pending');
+            updateUI();
+            await new Promise(r => setTimeout(r, 50));
+          }
+        }
+      }
+      
+      log(`Готово! Добавлено ${collected} продуктов. Всего: ${foodData.length}`, 'success');
+      updateUI();
+    }
+    
+    function getDietForCategory(category) {
+      const diets = {
+        'Мясо и птица': ['high-protein', 'кето', 'палео'],
+        'Рыба и морепродукты': ['high-protein', 'кето', 'палео'],
+        'Яйца': ['high-protein', 'кето', 'палео', 'вегетарианская'],
+        'Молочные': ['high-protein', 'кето', 'обычная'],
+        'Крупы и злаки': ['вегетарианская', 'обычная'],
+        'Бобовые': ['веган', 'вегетарианская', 'high-fiber'],
+        'Овощи': ['веган', 'вегетарианская', 'кето'],
+        'Фрукты': ['веган', 'вегетарианская'],
+        'Ягоды': ['веган', 'вегетарианская'],
+        'Орехи и семена': ['веган', 'кето', 'палео'],
+        'Масла и жиры': ['кето', 'веган'],
+        'Сладости': ['вегетарианская'],
+        'Напитки': ['веган', 'обычная'],
+        'Вегетарианские': ['веган', 'high-protein'],
+        'Супы': ['вегетарианская', 'обычная'],
+        'Замороженные': ['обычная'],
+        'Выпечка': ['обычная'],
+        'Соусы': ['веган', 'обычная'],
+        'Снеки': ['обычная'],
+        'Специи': ['веган', 'обычная']
+      };
+      return diets[category] || ['обычная'];
+    }
+    
+    function getCountryForCategory(category) {
+      const countries = {
+        'Мясо и птица': 'Россия, мир',
+        'Рыба и морепродукты': 'Россия, мир',
+        'Яйца': 'Россия, мир',
+        'Молочные': 'Россия, Европа',
+        'Крупы и злаки': 'Россия, Европа',
+        'Бобовые': 'Индия, мир',
+        'Овощи': 'Европа, Россия',
+        'Фрукты': 'Европа, тропики',
+        'Ягоды': 'Европа, Россия',
+        'Орехи и семена': 'Средиземноморье',
+        'Масла и жиры': 'Средиземноморье',
+        'Сладости': 'Россия, мир',
+        'Напитки': 'Россия, мир',
+        'Вегетарианские': 'Азия',
+        'Супы': 'Россия',
+        'Замороженные': 'Россия, Европа',
+        'Выпечка': 'Россия, Европа',
+        'Соусы': 'Европа, Азия',
+        'Снеки': 'Россия, мир',
+        'Специи': 'Индия, мир'
+      };
+      return countries[category] || 'Россия, мир';
+    }
+    
+    async function startCollection() {
+      isRunning = true;
+      document.getElementById('startBtn').disabled = true;
+      log('Начало сбора данных...', 'info');
+      await collectBatch();
+      isRunning = false;
+      document.getElementById('startBtn').disabled = false;
+    }
+    
+    async function continueCollection() {
+      await startCollection();
+    }
+    
+    function saveToFile() {
+      const json = JSON.stringify({ metadata: { source: 'Generated via collection tool', date: new Date().toISOString(), totalFoods: foodData.length }, foods: foodData }, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'hero_food_nutrient_data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      log('Файл сохранён!', 'success');
+    }
+    
+    // Загрузка существующих данных
+    async function loadExistingData() {
+      try {
+        const response = await fetch('./hero_food_nutrient_data.json');
+        const data = await response.json();
+        foodData = data.foods || [];
+        currentId = Math.max(...foodData.map(f => f.id)) + 1;
+        log(`Загружено ${foodData.length} существующих продуктов`, 'success');
+      } catch (e) {
+        log('Нет существующих данных, начинаем с 50', 'info');
+      }
+    }
+    
+    // Инициализация
+    loadExistingData().then(updateUI);
+  </script>
+</body>
+</html>

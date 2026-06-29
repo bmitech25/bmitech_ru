@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <defs>
+    <linearGradient id="gradA" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="gradB" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#a78bfa"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Line A -->
+  <line x1="30" y1="40" x2="170" y2="40" stroke="url(#gradA)" stroke-width="8" stroke-linecap="round"/>
+  <text x="100" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3b82f6">Group A</text>
+  
+  <!-- Line B -->
+  <line x1="30" y1="90" x2="170" y2="90" stroke="url(#gradB)" stroke-width="8" stroke-linecap="round"/>
+  <text x="100" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#8b5cf6">Group B (AI)</text>
+  
+  <!-- Intervention dots - Line A (slower, fewer) -->
+  <circle r="5" fill="#10b981">
+    <animateMotion dur="4s" repeatCount="indefinite" path="M30,40 L170,40"/>
+  </circle>
+  <circle r="5" fill="#f59e0b">
+    <animateMotion dur="4s" repeatCount="indefinite" begin="1.3s" path="M30,40 L170,40"/>
+  </circle>
+  <circle r="5" fill="#ef4444">
+    <animateMotion dur="4s" repeatCount="indefinite" begin="2.6s" path="M30,40 L170,40"/>
+  </circle>
+  
+  <!-- Intervention dots - Line B (faster, more) -->
+  <circle r="5" fill="#10b981">
+    <animateMotion dur="2.5s" repeatCount="indefinite" path="M30,90 L170,90"/>
+  </circle>
+  <circle r="5" fill="#3b82f6">
+    <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.4s" path="M30,90 L170,90"/>
+  </circle>
+  <circle r="5" fill="#f59e0b">
+    <animateMotion dur="2.5s" repeatCount="indefinite" begin="0.8s" path="M30,90 L170,90"/>
+  </circle>
+  <circle r="5" fill="#ef4444">
+    <animateMotion dur="2.5s" repeatCount="indefinite" begin="1.2s" path="M30,90 L170,90"/>
+  </circle>
+  <circle r="5" fill="#8b5cf6">
+    <animateMotion dur="2.5s" repeatCount="indefinite" begin="1.6s" path="M30,90 L170,90"/>
+  </circle>
+  <circle r="5" fill="#ec4899">
+    <animateMotion dur="2.5s" repeatCount="indefinite" begin="2.0s" path="M30,90 L170,90"/>
+  </circle>
+  
+  <!-- Labels -->
+  <text x="15" y="44" font-family="Arial, sans-serif" font-size="10" fill="#64748b">Старт</text>
+  <text x="175" y="44" font-family="Arial, sans-serif" font-size="10" fill="#64748b">→</text>
+  <text x="175" y="94" font-family="Arial, sans-serif" font-size="10" fill="#64748b">→</text>
+</svg>

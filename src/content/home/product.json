@@ -110,7 +110,7 @@
       {
         "title": "Healora",
         "subtitle": "AI-нутрициолог с цифровым двойником. Мультиагентная платформа с 4-слойным промптингом и RAG на базе доказательной медицины",
-        "logo": "/assets/images/logos/healora-v3.svg",
+        "logo": "/assets/images/logos/healora-v3.png",
         "url": "#",
         "target": "_self",
         "badges": [

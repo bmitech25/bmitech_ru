@@ -2193,7 +2193,6 @@ class ContentRenderer {
       this.renderAbout(),
       this.renderResearch(),
       this.renderDiseases(),
-      this.renderMarketSankey(),
       this.renderCharts(),
       this.renderServices(),
       this.renderAdvantages(),
@@ -2232,7 +2231,7 @@ class ContentRenderer {
     const smeItems = [
       { name: 'Human Longevity', value: 0.05 },
       { name: 'InsideTracker', value: 0.02 },
-      { name: 'GliaTwin AI ⭐', value: 0.01, highlight: true },
+      { name: 'GliaTwin AI', value: 0.01, highlight: true },
       { name: 'TruDiagnostic', value: 0.01 },
       { name: 'BioAge Labs', value: 0.03 }
     ];
